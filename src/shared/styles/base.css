@@ -1,0 +1,46 @@
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+
+  body:lang(ar) {
+    --font-site: var(--font-ar);
+  }
+
+  body:lang(en) {
+    --font-site: var(--font-en);
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+
+    font-family: var(--font-site), sans-serif;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+    }
+  }
+}

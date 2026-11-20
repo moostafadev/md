@@ -1,0 +1,51 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+:root:not([data-theme-reveal])::view-transition-old(root) {
+  animation: 240ms cubic-bezier(0.4, 0, 1, 1) both locale-out;
+}
+
+:root:not([data-theme-reveal])::view-transition-new(root) {
+  animation: 420ms cubic-bezier(0.16, 1, 0.3, 1) both locale-in;
+}
+
+@keyframes locale-out {
+  to {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+}
+
+@keyframes locale-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+:root[data-theme-reveal]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+:root[data-theme-reveal]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  z-index: 2;
+
+  animation: theme-reveal-hold 700ms linear both;
+
+  clip-path: circle(
+    var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)
+  );
+}
+
+@keyframes theme-reveal-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
