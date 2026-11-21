@@ -3,4 +3,5 @@
 @import "../shared/styles/theme.css";
 @import "../shared/styles/base.css";
 @import "../shared/styles/components.css";
+@import "../shared/styles/hero.css";
 @import "../shared/styles/view-transition.css";

@@ -13,12 +13,44 @@ const ar = {
   },
 
   home: {
-    greeting: "مرحباً، أنا مصطفى أحمد",
     title: "أحوّل الأفكار إلى تجارب رقمية واضحة ومفيدة",
+    titleHighlight: "تجارب رقمية",
     description:
       "أصمم وأطوّر مواقع ومنتجات رقمية تساعد المشاريع على الوصول إلى جمهورها وتقديم خدماتها بوضوح.",
     cta: "استكشف أعمالي",
-    availability: "متاح لمشاريع جديدة",
+    chipFast: "سريع",
+    chipSeo: "جاهز لمحركات البحث",
+    chipBilingual: "عربي وإنجليزي",
+    visualStatus: "نبني شيئًا مميزًا",
+    servicesEyebrow: "ما أقدمه",
+    servicesTitle: "الخدمات",
+    servicesDescription:
+      "حلول رقمية مبنية حسب نشاطك وفكرتك، من موقع تعريفي بسيط إلى نظام متكامل.",
+    serviceOneTitle: "مواقع ترويجية",
+    serviceOneDescription:
+      "مواقع تعرّف بمؤسستك أو شركتك أو مكتبك، مثل مكاتب المحاماة والمحاسبة وغيرها، وتعرض خدماتك بوضوح.",
+    serviceTwoTitle: "متاجر إلكترونية",
+    serviceTwoDescription:
+      "متاجر مخصصة لفكرتك ونشاطك، تسهّل على عملائك اكتشاف المنتجات وإتمام الطلب.",
+    serviceThreeTitle: "أنظمة SaaS للربح",
+    serviceThreeDescription:
+      "أنظمة بنظام الاشتراك تُبنى لتحويل فكرتك إلى منتج رقمي يحقق دخلًا.",
+    serviceFourTitle: "أنظمة إلكترونية",
+    serviceFourDescription:
+      "أنظمة مخصصة للمؤسسات أو لأي احتياج آخر تريد إدارته إلكترونيًا.",
+    productsEyebrow: "أنظمة متخصصة",
+    productsTitle: "المنتجات",
+    productsDescription:
+      "أنظمة لإدارة المنشآت الطبية، تنظّم العمل اليومي في مكان واحد.",
+    productOneTitle: "نظام لإدارة العيادات",
+    productOneDescription:
+      "نظام يساعد العيادة على تنظيم عملها اليومي وإدارته بسهولة.",
+    productTwoTitle: "نظام لإدارة المراكز الطبية",
+    productTwoDescription:
+      "نظام يجمع أقسام المركز الطبي وأعماله في منصة واحدة منظمة.",
+    productThreeTitle: "نظام لإدارة المستشفيات",
+    productThreeDescription:
+      "نظام لإدارة العمل داخل المستشفى بشكل متكامل وواضح.",
     featuredEyebrow: "نماذج من الأعمال",
     featuredTitle: "مشاريع وتجارب رقمية",
     featuredDescription:

@@ -1,40 +1,42 @@
+import { ArrowRight } from "lucide-react";
+
 import { ButtonLink } from "@/components/custom/button";
-import { Logo } from "@/components/custom/logo";
-import { Badge } from "@/components/custom/badge";
 import { getT } from "@/shared/i18n/dictionaries";
 
 import type { HeroProps } from "../types";
+import { HeroBackground } from "./HeroBackground";
+import { HeroItem, HeroStagger, HeroTitle } from "./HeroMotion";
+import { HeroVisual } from "./HeroVisual";
 
 export function Hero({ locale }: HeroProps) {
   const t = getT(locale);
 
   return (
-    <section className="relative isolate flex flex-1 items-center overflow-hidden">
-      <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
+    <section className="relative isolate flex flex-1 flex-col overflow-hidden">
+      <HeroBackground />
 
-      <div className="container grid items-center gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
-        <div className="flex flex-col items-start gap-6">
-          <Badge tone="primary" pulse delay={150} className="normal-case tracking-normal">
-            {t.home.availability}
-          </Badge>
+      <div className="container grid flex-1 items-center gap-12 py-12 md:grid-cols-[1.1fr_1fr] md:py-20">
+        <HeroStagger className="flex flex-col items-start gap-6">
+          <HeroTitle
+            text={t.home.title}
+            highlight={t.home.titleHighlight}
+            className="text-4xl font-bold leading-tight md:text-6xl md:leading-[1.15]"
+          />
 
-          <div className="flex flex-col gap-3">
-            <p className="text-lg font-medium text-primary">
-              {t.home.greeting}
-            </p>
-
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
-              {t.home.title}
-            </h1>
-
-            <p className="max-w-xl text-base text-muted-foreground md:text-lg">
+          <HeroItem>
+            <p className="max-w-xl text-base leading-8 text-muted-foreground md:text-lg">
               {t.home.description}
             </p>
-          </div>
+          </HeroItem>
 
-          <div className="flex flex-wrap gap-4 pe-1.5 pb-1.5">
+          <HeroItem className="flex flex-wrap gap-4 pe-1.5 pb-1.5">
             <ButtonLink href="/projects" color="MAIN" size="lg" shadow>
               {t.home.cta}
+
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 rtl:rotate-180"
+              />
             </ButtonLink>
 
             <ButtonLink
@@ -46,15 +48,17 @@ export function Hero({ locale }: HeroProps) {
             >
               {t.common.getInTouch}
             </ButtonLink>
-          </div>
-        </div>
+          </HeroItem>
+        </HeroStagger>
 
-        <div
-          aria-hidden="true"
-          className="surface hidden aspect-square items-center justify-center md:flex"
-        >
-          <Logo size="xl" />
-        </div>
+        <HeroVisual
+          labels={{
+            fast: t.home.chipFast,
+            seo: t.home.chipSeo,
+            bilingual: t.home.chipBilingual,
+            status: t.home.visualStatus,
+          }}
+        />
       </div>
     </section>
   );

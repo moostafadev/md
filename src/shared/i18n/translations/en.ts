@@ -15,12 +15,44 @@ const en = {
   },
 
   home: {
-    greeting: "Hello, I'm Mostafa Ahmed",
     title: "Turning ideas into clear, useful digital experiences",
+    titleHighlight: "digital experiences",
     description:
       "I design and build websites and digital products that help projects reach their audience and communicate their services clearly.",
     cta: "Explore My Work",
-    availability: "Available for new projects",
+    chipFast: "Fast",
+    chipSeo: "SEO ready",
+    chipBilingual: "Arabic & English",
+    visualStatus: "Building something great",
+    servicesEyebrow: "What I offer",
+    servicesTitle: "Services",
+    servicesDescription:
+      "Digital solutions built around your business and idea, from a simple promotional site to a complete system.",
+    serviceOneTitle: "Promotional websites",
+    serviceOneDescription:
+      "Websites that introduce your organization, company, or office, such as law and accounting firms, and present your services clearly.",
+    serviceTwoTitle: "Online stores",
+    serviceTwoDescription:
+      "Stores tailored to your idea and business that make it easy for customers to discover products and order.",
+    serviceThreeTitle: "SaaS systems for profit",
+    serviceThreeDescription:
+      "Subscription-based systems built to turn your idea into a digital product that earns revenue.",
+    serviceFourTitle: "Custom web systems",
+    serviceFourDescription:
+      "Custom systems for organizations or any need you want to manage online.",
+    productsEyebrow: "Specialized systems",
+    productsTitle: "Products",
+    productsDescription:
+      "Management systems for medical facilities that bring daily operations into one place.",
+    productOneTitle: "Clinic management system",
+    productOneDescription:
+      "A system that helps a clinic organize and manage its daily work with ease.",
+    productTwoTitle: "Medical center management system",
+    productTwoDescription:
+      "A system that brings a medical center's departments and operations into one organized platform.",
+    productThreeTitle: "Hospital management system",
+    productThreeDescription:
+      "A system for managing hospital operations in a complete and clear way.",
     featuredEyebrow: "Selected work",
     featuredTitle: "Digital projects and experiences",
     featuredDescription:
