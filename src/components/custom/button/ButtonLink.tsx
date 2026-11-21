@@ -8,12 +8,19 @@ export function ButtonLink({
   color,
   variant,
   size,
+  shadow,
   ...props
 }: ButtonLinkProps) {
   return (
     <LocaleLink
       {...props}
-      className={getButtonClassName({ color, variant, size, className })}
+      className={getButtonClassName({
+        color,
+        variant,
+        size,
+        shadow,
+        className,
+      })}
     />
   );
 }

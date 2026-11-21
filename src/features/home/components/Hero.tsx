@@ -1,7 +1,7 @@
+import { ButtonLink } from "@/components/custom/button";
 import { Logo } from "@/components/custom/logo";
 import { getT } from "@/shared/i18n/dictionaries";
 
-import { ButtonLink } from "@/components/custom/button";
 import type { HeroProps } from "../types";
 
 export function Hero({ locale }: HeroProps) {
@@ -33,8 +33,8 @@ export function Hero({ locale }: HeroProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/projects" color="MAIN" size="lg">
+          <div className="flex flex-wrap gap-4 pe-1.5 pb-1.5">
+            <ButtonLink href="/projects" color="MAIN" size="lg" shadow>
               {t.home.cta}
             </ButtonLink>
 
@@ -43,11 +43,11 @@ export function Hero({ locale }: HeroProps) {
               color="NEUTRAL"
               variant="outline"
               size="lg"
+              shadow
             >
               {t.common.getInTouch}
             </ButtonLink>
           </div>
-
         </div>
 
         <div

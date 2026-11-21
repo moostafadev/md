@@ -25,8 +25,8 @@ export function FeaturedProjects({ locale }: HomePageProps) {
 
         <ButtonLink
           href="/projects"
-          color="NEUTRAL"
-          variant="outline"
+          color="MAIN"
+          variant="link"
           size="md"
           className="w-fit"
         >

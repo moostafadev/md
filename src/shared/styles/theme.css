@@ -46,6 +46,9 @@
   --border: #e5e7eb;
   --input: #e5e7eb;
   --ring: #2563eb;
+
+  --edge: #000000;
+  --edge-neutral: #3b4150;
 }
 
 :root.dark {
@@ -87,6 +90,9 @@
   --border: #2a2e37;
   --input: #2a2e37;
   --ring: #4a80e4;
+
+  --edge: #0b0c10;
+  --edge-neutral: #0b0c10;
 }
 
 @theme inline {
@@ -126,6 +132,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  --color-edge: var(--edge);
+  --color-edge-neutral: var(--edge-neutral);
 
   --font-sans: var(--font-site);
 }

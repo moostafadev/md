@@ -2,12 +2,12 @@
 
 import { usePathname } from "next/navigation";
 
+import { ButtonLink } from "@/components/custom/button";
 import {
   getAlternateLocale,
   localeLabels,
   localeNames,
 } from "@/shared/i18n/config";
-import { LocaleLink } from "@/shared/i18n/navigation";
 import { stripLocale } from "@/shared/i18n/path";
 
 import type { LanguageSwitcherProps } from "./types";
@@ -17,13 +17,14 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
   const target = getAlternateLocale(locale);
 
   return (
-    <LocaleLink
+    <ButtonLink
       locale={target}
       href={stripLocale(pathname)}
       aria-label={localeNames[target]}
-      className="icon-button"
+      variant="outline"
+      size="icon"
     >
       {localeLabels[target]}
-    </LocaleLink>
+    </ButtonLink>
   );
 }

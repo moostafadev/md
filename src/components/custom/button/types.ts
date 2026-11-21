@@ -11,7 +11,13 @@ export type ButtonColor =
   | "INFO"
   | "NEUTRAL";
 
-export type ButtonVariant = "solid" | "soft" | "outline" | "ghost" | "card";
+export type ButtonVariant =
+  | "solid"
+  | "soft"
+  | "outline"
+  | "ghost"
+  | "link"
+  | "card";
 
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon";
 
@@ -22,6 +28,7 @@ export type ButtonStyleOptions = {
   variant?: ButtonVariant;
   size?: ButtonSize;
   selected?: boolean;
+  shadow?: boolean;
   className?: string;
 };
 
@@ -37,4 +44,5 @@ export type ButtonLinkProps = Omit<
   color?: ButtonColor;
   variant?: ButtonColorVariant;
   size?: ButtonSize;
+  shadow?: boolean;
 };

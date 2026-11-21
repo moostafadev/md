@@ -9,10 +9,12 @@ export function Button({
   color,
   variant = "solid",
   size,
+  shadow,
   loading = false,
   selected = false,
   type = "button",
   disabled,
+  "aria-pressed": ariaPressed,
   ...props
 }: ButtonProps) {
   const isCard = variant === "card";
@@ -23,12 +25,13 @@ export function Button({
       type={type}
       disabled={loading || disabled}
       aria-busy={loading || undefined}
-      aria-pressed={isCard ? selected : undefined}
+      aria-pressed={isCard ? selected : ariaPressed}
       className={getButtonClassName({
         color,
         variant,
         size,
         selected,
+        shadow,
         className,
       })}
     >

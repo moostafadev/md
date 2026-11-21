@@ -21,7 +21,13 @@ export function ContactPage({ locale }: ContactPageProps) {
         <p className="max-w-2xl leading-8 text-muted-foreground">
           {t.contact.statusDescription}
         </p>
-        <ButtonLink href="/projects" color="MAIN" size="lg">
+        <ButtonLink
+          href="/projects"
+          color="MAIN"
+          size="lg"
+          shadow
+          className="mb-1.5 me-1.5"
+        >
           {t.contact.projectsLink}
         </ButtonLink>
       </section>

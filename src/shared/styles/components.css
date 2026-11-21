@@ -19,22 +19,6 @@
     @apply text-muted-foreground;
   }
 
-  .button-primary {
-    @apply inline-flex items-center justify-center bg-primary px-4 py-2 text-primary-foreground transition-opacity hover:opacity-90;
-  }
-
-  .icon-button {
-    @apply inline-flex size-10 shrink-0 cursor-pointer items-center justify-center border border-border bg-card text-base font-semibold text-foreground transition duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95;
-  }
-
-  .icon-button:disabled {
-    @apply cursor-not-allowed opacity-60;
-  }
-
-  .icon-button svg {
-    @apply size-5;
-  }
-
   .nav-link {
     @apply relative inline-flex items-center px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground;
   }
@@ -57,5 +41,72 @@
       linear-gradient(to bottom, var(--border) 1px, transparent 1px);
     background-size: 3rem 3rem;
     mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+  }
+
+  .btn-shadow {
+    --btn-shadow: 6px;
+    --btn-shadow-dir: 1;
+    --btn-shadow-offset: var(--btn-shadow);
+    --btn-edge: var(--edge);
+
+    touch-action: manipulation;
+    transform: translate(
+      calc(
+        (var(--btn-shadow) - var(--btn-shadow-offset)) * var(--btn-shadow-dir)
+      ),
+      calc(var(--btn-shadow) - var(--btn-shadow-offset))
+    );
+    box-shadow: calc(var(--btn-shadow-offset) * var(--btn-shadow-dir))
+      var(--btn-shadow-offset) 0 0 var(--btn-edge);
+    transition:
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  [dir="rtl"] .btn-shadow {
+    --btn-shadow-dir: -1;
+  }
+
+  .btn-shadow:hover:not(:disabled),
+  .btn-shadow:focus-visible:not(:disabled) {
+    --btn-shadow-offset: calc(var(--btn-shadow) / 2);
+  }
+
+  .btn-shadow:active:not(:disabled) {
+    --btn-shadow-offset: 0px;
+  }
+
+  .btn-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 1.25rem 2px;
+    touch-action: manipulation;
+    transition:
+      background-size 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease;
+  }
+
+  [dir="rtl"] .btn-link {
+    background-position: right bottom;
+  }
+
+  .btn-link:hover:not(:disabled),
+  .btn-link:focus-visible:not(:disabled) {
+    background-size: 100% 2px;
+  }
+
+  .btn-link:active:not(:disabled) {
+    background-size: 100% 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-shadow,
+    .btn-link {
+      transition: none;
+    }
   }
 }
