@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/custom/button";
 import { Logo } from "@/components/custom/logo";
+import { Badge } from "@/components/custom/badge";
 import { getT } from "@/shared/i18n/dictionaries";
 
 import type { HeroProps } from "../types";
@@ -13,11 +14,9 @@ export function Hero({ locale }: HeroProps) {
 
       <div className="container grid items-center gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
         <div className="flex flex-col items-start gap-6">
-          <span className="surface inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-muted-foreground">
-            <span className="size-2 bg-success" aria-hidden="true" />
-
+          <Badge tone="primary" pulse delay={150} className="normal-case tracking-normal">
             {t.home.availability}
-          </span>
+          </Badge>
 
           <div className="flex flex-col gap-3">
             <p className="text-lg font-medium text-primary">

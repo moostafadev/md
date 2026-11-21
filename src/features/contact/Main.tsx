@@ -1,3 +1,4 @@
+import { Card } from "@/components/custom/card";
 import { ButtonLink } from "@/components/custom/button";
 import { PageHeading } from "@/components/custom/PageHeading";
 import { getT } from "@/shared/i18n/dictionaries";
@@ -13,9 +14,10 @@ export function ContactPage({ locale }: ContactPageProps) {
         eyebrow={t.contact.eyebrow}
         title={t.contact.title}
         description={t.contact.description}
+        breadcrumbs={[{ label: t.common.contact }]}
       />
 
-      <section className="surface flex flex-col items-start gap-5 p-6 md:p-10">
+      <Card className="flex flex-col items-start gap-5 p-6 md:p-10">
         <span className="size-2 bg-primary" aria-hidden="true" />
         <h2 className="text-2xl font-semibold">{t.contact.status}</h2>
         <p className="max-w-2xl leading-8 text-muted-foreground">
@@ -30,7 +32,7 @@ export function ContactPage({ locale }: ContactPageProps) {
         >
           {t.contact.projectsLink}
         </ButtonLink>
-      </section>
+      </Card>
     </main>
   );
 }

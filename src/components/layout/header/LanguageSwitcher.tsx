@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { ButtonLink } from "@/components/custom/button";
+import { Tooltip } from "@/components/custom/tooltip";
 import {
   getAlternateLocale,
   localeLabels,
@@ -17,14 +18,16 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
   const target = getAlternateLocale(locale);
 
   return (
-    <ButtonLink
-      locale={target}
-      href={stripLocale(pathname)}
-      aria-label={localeNames[target]}
-      variant="outline"
-      size="icon"
-    >
-      {localeLabels[target]}
-    </ButtonLink>
+    <Tooltip content={localeNames[target]} focusable={false}>
+      <ButtonLink
+        locale={target}
+        href={stripLocale(pathname)}
+        aria-label={localeNames[target]}
+        variant="outline"
+        size="icon"
+      >
+        {localeLabels[target]}
+      </ButtonLink>
+    </Tooltip>
   );
 }

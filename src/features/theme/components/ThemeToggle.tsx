@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/custom/button";
+import { Tooltip } from "@/components/custom/tooltip";
 
 import { useTheme } from "../context";
 
@@ -9,22 +10,23 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === "dark";
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
+    <Tooltip content={isDark ? "Light theme" : "Dark theme"} focusable={false}>
+      <Button
+        variant="outline"
+        size="icon"
+        onClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
 
-        toggleTheme({
-          x: rect.left + rect.width / 2,
-          y: rect.top + rect.height / 2,
-        });
-      }}
-      aria-label="Toggle theme"
-      aria-pressed={isDark}
-      suppressHydrationWarning
-    >
-      <svg
+          toggleTheme({
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+          });
+        }}
+        aria-label="Toggle theme"
+        aria-pressed={isDark}
+        suppressHydrationWarning
+      >
+        <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -42,7 +44,8 @@ export function ThemeToggle() {
           className="dark:hidden"
           d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.003.803.401"
         />
-      </svg>
-    </Button>
+        </svg>
+      </Button>
+    </Tooltip>
   );
 }

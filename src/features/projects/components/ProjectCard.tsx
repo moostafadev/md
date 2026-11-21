@@ -1,3 +1,6 @@
+import { Card } from "@/components/custom/card";
+import { Tag } from "@/components/custom/tag";
+
 import type { ProjectCardData } from "../types";
 
 type ProjectCardProps = {
@@ -7,7 +10,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, conceptLabel }: ProjectCardProps) {
   return (
-    <article className="surface flex flex-col overflow-hidden">
+    <Card as="article" shadow className="flex h-full flex-col overflow-hidden">
       <div
         aria-hidden="true"
         className={`flex aspect-[16/10] items-end justify-between p-5 ${project.accent}`}
@@ -17,14 +20,14 @@ export function ProjectCard({ project, conceptLabel }: ProjectCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <span className="w-fit border border-border px-2.5 py-1 text-xs text-muted-foreground">
+        <Tag variant="outline" size="sm" className="px-2.5">
           {conceptLabel}
-        </span>
+        </Tag>
         <h2 className="text-xl font-semibold">{project.title}</h2>
         <p className="text-sm leading-7 text-muted-foreground">
           {project.description}
         </p>
       </div>
-    </article>
+    </Card>
   );
 }

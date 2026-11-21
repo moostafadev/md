@@ -1,4 +1,8 @@
+import { Accordion, AccordionItem } from "@/components/custom/accordion";
+import { Badge } from "@/components/custom/badge";
+import { Card } from "@/components/custom/card";
 import { PageHeading } from "@/components/custom/PageHeading";
+import { Tag } from "@/components/custom/tag";
 import { getT } from "@/shared/i18n/dictionaries";
 
 import type { BlogPageProps } from "./types";
@@ -17,13 +21,14 @@ export function BlogPage({ locale }: BlogPageProps) {
         eyebrow={t.blog.eyebrow}
         title={t.blog.title}
         description={t.blog.description}
+        breadcrumbs={[{ label: t.common.blog }]}
       />
 
-      <section className="surface flex flex-col gap-8 p-6 md:p-10">
+      <Card className="flex flex-col gap-8 p-6 md:p-10">
         <div className="flex flex-col gap-3">
-          <span className="w-fit border border-border px-2.5 py-1 text-xs font-medium text-primary">
+          <Badge tone="neutral" pulse={false} animate={false}>
             {t.blog.status}
-          </span>
+          </Badge>
           <h2 className="text-2xl font-semibold">{t.blog.comingSoon}</h2>
           <p className="max-w-2xl leading-8 text-muted-foreground">
             {t.blog.statusDescription}
@@ -32,21 +37,28 @@ export function BlogPage({ locale }: BlogPageProps) {
 
         <div className="flex flex-col gap-4">
           <h3 className="text-sm font-semibold">{t.blog.topicsTitle}</h3>
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <Accordion allowMultiple>
             {topics.map((topic, index) => (
-              <li
+              <AccordionItem
                 key={topic}
-                className="flex items-center gap-3 border border-border p-4 text-sm"
-              >
-                <span className="text-xs font-semibold text-primary">
+                value={`topic-${index}`}
+                trigger={
+                  <span className="flex items-center gap-3 text-sm">
+                    <Tag color="MAIN" variant="soft" size="xs">
                   0{index + 1}
-                </span>
-                <span>{topic}</span>
-              </li>
+                    </Tag>
+                    <span>{topic}</span>
+                  </span>
+                }
+              >
+                <p className="px-4 py-3 text-sm leading-7 text-muted-foreground">
+                  {topic}
+                </p>
+              </AccordionItem>
             ))}
-          </ul>
+          </Accordion>
         </div>
-      </section>
+      </Card>
     </main>
   );
 }

@@ -15,6 +15,7 @@ export function ProjectsPage({ locale }: ProjectsPageProps) {
         eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         description={t.projects.description}
+        breadcrumbs={[{ label: t.common.projects }]}
       />
 
       <section

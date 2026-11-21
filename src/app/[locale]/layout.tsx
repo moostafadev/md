@@ -8,6 +8,8 @@ import { isLocale, locales } from "@/shared/i18n/config";
 import { getMetadata } from "@/shared/i18n/metadata";
 import { Header } from "@/components/layout/header";
 import { ThemeInit, ThemeProvider } from "@/features/theme/components";
+import { DialogProvider } from "@/providers/dialog";
+import { ToastProvider } from "@/providers/toast";
 
 type Props = {
   children: React.ReactNode;
@@ -45,11 +47,15 @@ export default async function LocaleLayout({ children, params }: Props) {
 
       <body className={`${arabicFont.variable} ${englishFont.variable}`}>
         <ThemeProvider>
-          <div className="flex min-h-screen flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
-            <Header locale={locale} />
+          <ToastProvider>
+            <DialogProvider>
+              <div className="flex min-h-screen flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
+                <Header locale={locale} />
 
-            {children}
-          </div>
+                {children}
+              </div>
+            </DialogProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>
