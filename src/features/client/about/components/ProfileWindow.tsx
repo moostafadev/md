@@ -10,17 +10,17 @@ export function ProfileWindow() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto w-full max-w-md py-5 md:max-w-none"
+      className="relative mx-auto w-full max-w-md py-7 sm:py-5 md:max-w-none"
     >
       <Card className="flex flex-col overflow-hidden">
-        <div className="flex items-center gap-2 border-b-2 border-(--edge) bg-secondary px-3 py-2">
+        <div className="flex items-center gap-1.5 border-b-2 border-(--edge) bg-secondary px-2 py-2 sm:gap-2 sm:px-3">
           {WINDOW_DOTS.map((dot) => (
-            <span key={dot} className={`size-2.5 ${dot}`} />
+            <span key={dot} className={`size-2 shrink-0 sm:size-2.5 ${dot}`} />
           ))}
 
           <span
             dir="ltr"
-            className="ms-auto font-mono text-xs text-muted-foreground"
+            className="ms-auto truncate font-mono text-[10px] text-muted-foreground sm:text-xs"
           >
             developer.ts
           </span>
@@ -28,7 +28,7 @@ export function ProfileWindow() {
 
         <pre
           dir="ltr"
-          className="overflow-x-auto p-5 text-left font-mono text-xs leading-7 sm:text-sm"
+          className="overflow-x-auto p-3 text-left font-mono text-[11px] leading-6 sm:p-5 sm:text-sm sm:leading-7"
         >
           <code>
             <CodeLine order={0}>
