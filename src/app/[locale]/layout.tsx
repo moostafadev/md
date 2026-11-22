@@ -7,7 +7,7 @@ import "../globals.css";
 import { isLocale, locales } from "@/shared/i18n/config";
 import { getMetadata } from "@/shared/i18n/metadata";
 import { Header } from "@/components/layout/header";
-import { ThemeInit, ThemeProvider } from "@/features/theme/components";
+import { ThemeInit, ThemeProvider } from "@/shared/theme/components";
 import { DialogProvider } from "@/providers/dialog";
 import { ToastProvider } from "@/providers/toast";
 

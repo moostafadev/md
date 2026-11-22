@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/custom/button";
 import { getT } from "@/shared/i18n/dictionaries";
-import { ProjectCard, getProjects } from "@/features/projects";
+import { ProjectCard, getProjects } from "@/features/client/projects";
 
 import { SECTION_TONE_CLASSES } from "../constants";
 import type { HomePageProps } from "../types";

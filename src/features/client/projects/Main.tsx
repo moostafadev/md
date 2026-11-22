@@ -1,4 +1,4 @@
-import { PageHeading } from "@/components/custom/PageHeading";
+import { PageHeading } from "@/features/client/PageHeading";
 import { getT } from "@/shared/i18n/dictionaries";
 
 import { ProjectCard } from "./components/ProjectCard";
@@ -10,17 +10,16 @@ export function ProjectsPage({ locale }: ProjectsPageProps) {
   const projects = getProjects(locale);
 
   return (
-    <main className="container flex flex-1 flex-col gap-10 py-12 md:gap-14 md:py-20">
+    <main className="container flex flex-1 flex-col gap-4 py-6 md:gap-6 md:py-8">
       <PageHeading
         eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         description={t.projects.description}
-        breadcrumbs={[{ label: t.common.projects }]}
       />
 
       <section
         aria-label={t.projects.title}
-        className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+        className="grid gap-3 md:gap-4 md:grid-cols-2 xl:grid-cols-3"
       >
         {projects.map((project) => (
           <ProjectCard

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { BlogPage } from "@/features/blog";
+import { BlogPage } from "@/features/client/blog";
 import { isLocale } from "@/shared/i18n/config";
 import { getT } from "@/shared/i18n/dictionaries";
 import { getMetadata } from "@/shared/i18n/metadata";

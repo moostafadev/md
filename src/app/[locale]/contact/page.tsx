@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { ContactPage } from "@/features/contact";
+import { ContactPage } from "@/features/client/contact";
 import { isLocale } from "@/shared/i18n/config";
 import { getT } from "@/shared/i18n/dictionaries";
 import { getMetadata } from "@/shared/i18n/metadata";

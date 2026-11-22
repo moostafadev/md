@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { ProjectsPage } from "@/features/projects";
+import { ProjectsPage } from "@/features/client/projects";
 import { isLocale } from "@/shared/i18n/config";
 import { getT } from "@/shared/i18n/dictionaries";
 import { getMetadata } from "@/shared/i18n/metadata";

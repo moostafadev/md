@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getT } from "@/shared/i18n/dictionaries";
 import { isLocale } from "@/shared/i18n/config";
 import { getMetadata } from "@/shared/i18n/metadata";
-import { AboutPage } from "@/features/about";
+import { AboutPage } from "@/features/client/about";
 
 type Props = {
   params: Promise<{ locale: string }>;

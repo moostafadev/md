@@ -1,5 +1,5 @@
 import { Logo } from "@/components/custom/logo";
-import { ThemeToggle } from "@/features/theme/components";
+import { ThemeToggle } from "@/shared/theme/components";
 import { getT } from "@/shared/i18n/dictionaries";
 import { LocaleLink } from "@/shared/i18n/navigation";
 
