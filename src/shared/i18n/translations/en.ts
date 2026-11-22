@@ -12,6 +12,15 @@ const en = {
     viewAll: "View All",
     getInTouch: "Get in Touch",
     mainNavigation: "Main navigation",
+    footerNavigation: "Footer navigation",
+    legalNavigation: "Legal",
+    privacyPolicy: "Privacy policy",
+    termsOfUse: "Terms of use",
+    cookiePolicy: "Cookies",
+    footerDescription:
+      "I design and build clear, easy-to-use websites and digital products.",
+    copyrightName: "Mostafa Ahmed",
+    allRightsReserved: "All rights reserved",
   },
 
   home: {

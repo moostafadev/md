@@ -10,6 +10,15 @@ const ar = {
     viewAll: "عرض الكل",
     getInTouch: "تواصل معي",
     mainNavigation: "التنقل الرئيسي",
+    footerNavigation: "تنقل الفوتر",
+    legalNavigation: "معلومات قانونية",
+    privacyPolicy: "سياسة الخصوصية",
+    termsOfUse: "شروط الاستخدام",
+    cookiePolicy: "ملفات تعريف الارتباط",
+    footerDescription:
+      "أصمم وأطوّر مواقع ومنتجات رقمية واضحة وسهلة الاستخدام.",
+    copyrightName: "مصطفى أحمد",
+    allRightsReserved: "جميع الحقوق محفوظة",
   },
 
   home: {

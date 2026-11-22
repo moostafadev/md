@@ -1,4 +1,5 @@
 export type SocialPlatform =
+  | "github"
   | "instagram"
   | "x"
   | "telegram"

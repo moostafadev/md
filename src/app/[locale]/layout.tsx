@@ -7,6 +7,7 @@ import "../globals.css";
 import { isLocale, locales } from "@/shared/i18n/config";
 import { getMetadata } from "@/shared/i18n/metadata";
 import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import { ThemeInit, ThemeProvider } from "@/shared/theme/components";
 import { DialogProvider } from "@/providers/dialog";
 import { ToastProvider } from "@/providers/toast";
@@ -53,6 +54,8 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <Header locale={locale} />
 
                 {children}
+
+                <Footer locale={locale} />
               </div>
             </DialogProvider>
           </ToastProvider>
