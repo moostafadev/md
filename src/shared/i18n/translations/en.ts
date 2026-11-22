@@ -70,8 +70,67 @@ const en = {
   },
 
   about: {
+    eyebrow: "About me",
     title: "About Me",
-    description: "Learn more about me and my web development experience.",
+    description:
+      "Meet Mostafa Ahmed, a Full-stack Next.js developer building modern web applications with React, Next.js, and TypeScript.",
+    heroTitle: "I'm Mostafa Ahmed, building fast, scalable web applications",
+    heroHighlight: "web applications",
+    role: "Full-stack Next.js Developer",
+    summary:
+      "I build modern, responsive interfaces and Next.js full-stack features with reusable components, clean architecture, and strong performance.",
+    statExperience: "Years of freelance work",
+    statSkills: "Technologies & skills",
+    statAreas: "Technical areas",
+    principlesEyebrow: "How I work",
+    principlesTitle: "How I build projects",
+    principlesDescription:
+      "Four principles I rely on in every project, from the first line of code to delivery.",
+    principleOneTitle: "Clean architecture",
+    principleOneDescription:
+      "I organize every project into clear modules so it stays easy to maintain and grow as the project evolves.",
+    principleTwoTitle: "Reusable components",
+    principleTwoDescription:
+      "I build interfaces from independent components that keep the design consistent and reduce repetition.",
+    principleThreeTitle: "Performance first",
+    principleThreeDescription:
+      "I care about application speed and performance optimization across both the frontend and the server.",
+    principleFourTitle: "Direct communication",
+    principleFourDescription:
+      "I work directly with clients to turn requirements into production-ready applications.",
+    skillsEyebrow: "Tools & technologies",
+    skillsTitle: "Technical skills",
+    skillsDescription:
+      "The technologies I use to build interfaces and full-stack systems.",
+    skillLanguagesTitle: "Programming languages",
+    skillFrontendTitle: "Frontend development",
+    skillBackendTitle: "Backend development",
+    skillDataTitle: "Databases & ORM",
+    skillStylingTitle: "UI libraries & styling",
+    skillToolsTitle: "Tools & version control",
+    experienceEyebrow: "Experience",
+    experienceTitle: "Professional experience",
+    experienceDescription:
+      "My journey building web applications and working directly with clients.",
+    experienceRole: "Freelance Full-stack Next.js Developer",
+    experienceType: "Freelance",
+    experienceStart: "April 2023",
+    experiencePresent: "Present",
+    experienceItemOne:
+      "Developed modern, responsive web applications using React.js and Next.js across multiple freelance projects.",
+    experienceItemTwo:
+      "Applied component-based architecture to build reusable, maintainable UI components for frontend and full-stack applications.",
+    experienceItemThree:
+      "Implemented full-stack functionality using Next.js Server Actions and Route Handlers to manage application logic and data flow.",
+    experienceItemFour:
+      "Integrated data sources using Prisma ORM and MongoDB across project builds.",
+    experienceItemFive:
+      "Structured applications for maintainability, scalability, and long-term code organization.",
+    experienceItemSix:
+      "Collaborated directly with clients to translate requirements into functional, production-ready web applications.",
+    ctaTitle: "Have an idea or a project?",
+    ctaDescription:
+      "Tell me about it and I'll get back to you on WhatsApp with what fits your request.",
   },
 
   projects: {

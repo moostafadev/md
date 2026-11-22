@@ -1,22 +1,35 @@
-import { Card } from "@/components/custom/card";
-import { PageHeading } from "@/features/client/PageHeading";
 import { getT } from "@/shared/i18n/dictionaries";
+
+import {
+  AboutCta,
+  AboutHero,
+  ExperienceSection,
+  PersonJsonLd,
+  PrinciplesSection,
+  SkillsSection,
+  StatsStrip,
+} from "./components";
+import { ALL_SKILLS } from "./constants";
 import type { AboutPageProps } from "./types";
 
 export function AboutPage({ locale }: AboutPageProps) {
   const t = getT(locale);
 
   return (
-    <main className="container flex flex-1 flex-col gap-4 py-6 md:gap-6 md:py-8">
-      <PageHeading
-        eyebrow={t.common.about}
-        title={t.about.title}
+    <main className="flex flex-1 flex-col">
+      <PersonJsonLd
+        name={t.common.copyrightName}
+        jobTitle={t.about.role}
         description={t.about.description}
+        knowsAbout={ALL_SKILLS}
       />
 
-      <Card className="p-3 md:p-4">
-        <p className="leading-8 text-muted-foreground">{t.about.description}</p>
-      </Card>
+      <AboutHero locale={locale} />
+      <StatsStrip locale={locale} />
+      <PrinciplesSection locale={locale} />
+      <SkillsSection locale={locale} />
+      <ExperienceSection locale={locale} />
+      <AboutCta locale={locale} />
     </main>
   );
 }

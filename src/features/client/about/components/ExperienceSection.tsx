@@ -1,0 +1,97 @@
+import { Card } from "@/components/custom/card";
+import { Tag } from "@/components/custom/tag";
+import { Check } from "@/components/icons";
+import { getT } from "@/shared/i18n/dictionaries";
+
+import { getExperience } from "../data";
+import type { AboutSectionProps } from "../types";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+export function ExperienceSection({ locale }: AboutSectionProps) {
+  const t = getT(locale);
+  const experience = getExperience(locale);
+
+  return (
+    <section aria-labelledby="experience-heading" className="bg-background">
+      <div className="container flex flex-col gap-6 py-12 md:gap-8 md:py-16">
+        <Reveal>
+          <SectionHeading
+            id="experience-heading"
+            eyebrow={t.about.experienceEyebrow}
+            title={t.about.experienceTitle}
+            description={t.about.experienceDescription}
+          />
+        </Reveal>
+
+        <ol className="relative flex flex-col gap-3 md:gap-4 before:absolute before:inset-y-3 before:start-0 before:w-0.5 before:bg-linear-to-b before:from-primary before:to-border">
+          {[
+            {
+              key: "frontend",
+              title:
+                locale === "ar" ? "Frontend Developer" : "Frontend Developer",
+              period: experience.frontendPeriod,
+              items: experience.frontendItems,
+            },
+            {
+              key: "fullstack",
+              title:
+                locale === "ar"
+                  ? "Full-stack Developer متخصص في Next.js"
+                  : "Full-stack Next.js Developer",
+              period: experience.fullstackPeriod,
+              items: experience.fullstackItems,
+            },
+          ].map((entry, index) => (
+            <li key={entry.key} className="relative ps-4 md:ps-6">
+              <span
+                aria-hidden="true"
+                className="absolute start-px top-7 size-3 border-2 border-(--edge) bg-primary ltr:-translate-x-1/2 rtl:translate-x-1/2"
+              />
+
+              <Reveal delay={index * 0.08}>
+                <Card
+                  as="article"
+                  className="flex flex-col gap-3 md:gap-4 p-3 md:p-4"
+                >
+                  <div className="flex flex-col gap-2 md:gap-3">
+                    <Tag
+                      color="MAIN"
+                      variant="soft"
+                      size="sm"
+                      className="w-fit"
+                    >
+                      {entry.period}
+                    </Tag>
+
+                    <h3 className="text-xl font-semibold md:text-2xl">
+                      {entry.title}
+                    </h3>
+
+                    <span className="text-sm text-muted-foreground">
+                      {experience.type}
+                    </span>
+                  </div>
+
+                  <ul className="grid gap-2 md:gap-3">
+                    {entry.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 md:gap-3"
+                      >
+                        <Check className="mt-2 size-3.5 shrink-0 text-primary" />
+                        <span className="text-sm leading-7 text-muted-foreground md:text-base">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

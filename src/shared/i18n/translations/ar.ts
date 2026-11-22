@@ -67,8 +67,66 @@ const ar = {
   },
 
   about: {
+    eyebrow: "من أنا",
     title: "من أنا",
-    description: "تعرف على المزيد عني وعن خبراتي في تطوير الويب.",
+    description:
+      "تعرّف على مصطفى أحمد، مطوّر Full-stack متخصص في Next.js أبني تطبيقات ويب حديثة باستخدام React وNext.js وTypeScript.",
+    heroTitle: "أنا مصطفى أحمد، أبني تطبيقات ويب سريعة وقابلة للتطوير",
+    heroHighlight: "تطبيقات ويب",
+    role: "مطوّر Full-stack متخصص في Next.js",
+    summary:
+      "أبني واجهات متجاوبة حديثة وميزات Next.js متكاملة بمكونات قابلة لإعادة الاستخدام وبنية نظيفة وأداء عالٍ.",
+    statExperience: "سنوات من العمل الحر",
+    statSkills: "تقنية ومهارة",
+    statAreas: "مجالات تقنية",
+    principlesEyebrow: "طريقة عملي",
+    principlesTitle: "كيف أبني المشاريع",
+    principlesDescription:
+      "أربعة مبادئ أعتمد عليها في كل مشروع، من أول سطر كود حتى التسليم.",
+    principleOneTitle: "بنية نظيفة",
+    principleOneDescription:
+      "أنظّم كل مشروع في وحدات واضحة ليبقى سهل الصيانة والتوسع مع نمو المشروع.",
+    principleTwoTitle: "مكونات قابلة لإعادة الاستخدام",
+    principleTwoDescription:
+      "أبني الواجهات من مكونات مستقلة تحافظ على اتساق التصميم وتقلل التكرار.",
+    principleThreeTitle: "الأداء أولًا",
+    principleThreeDescription:
+      "أهتم بسرعة التطبيق وتحسين الأداء في الواجهة والخادم معًا.",
+    principleFourTitle: "تواصل مباشر",
+    principleFourDescription:
+      "أعمل مع العميل مباشرة لأحوّل المتطلبات إلى تطبيق جاهز للإنتاج.",
+    skillsEyebrow: "الأدوات والتقنيات",
+    skillsTitle: "مهاراتي التقنية",
+    skillsDescription:
+      "التقنيات التي أعمل بها لبناء الواجهات والأنظمة المتكاملة.",
+    skillLanguagesTitle: "لغات البرمجة",
+    skillFrontendTitle: "تطوير الواجهات",
+    skillBackendTitle: "تطوير الخلفية",
+    skillDataTitle: "قواعد البيانات وORM",
+    skillStylingTitle: "المكتبات والتنسيق",
+    skillToolsTitle: "الأدوات وإدارة الإصدارات",
+    experienceEyebrow: "الخبرات",
+    experienceTitle: "خبرتي العملية",
+    experienceDescription:
+      "رحلتي في تطوير تطبيقات الويب والعمل مع العملاء بشكل مباشر.",
+    experienceRole: "مطوّر Full-stack متخصص في Next.js",
+    experienceType: "عمل حر",
+    experienceStart: "أبريل 2023",
+    experiencePresent: "حتى الآن",
+    experienceItemOne:
+      "طوّرت تطبيقات ويب حديثة ومتجاوبة باستخدام React.js وNext.js في عدة مشاريع.",
+    experienceItemTwo:
+      "طبّقت البنية المعتمدة على المكونات لبناء مكونات واجهة قابلة لإعادة الاستخدام وسهلة الصيانة.",
+    experienceItemThree:
+      "نفّذت ميزات متكاملة باستخدام Server Actions وRoute Handlers لإدارة منطق التطبيق وتدفق البيانات.",
+    experienceItemFour:
+      "ربطت مصادر بيانات باستخدام Prisma ORM وMongoDB.",
+    experienceItemFive:
+      "نظّمت التطبيقات لتكون قابلة للصيانة والتوسع وسهلة التنظيم على المدى الطويل.",
+    experienceItemSix:
+      "تعاملت مع العملاء مباشرة لتحويل المتطلبات إلى تطبيقات ويب عملية جاهزة للإنتاج.",
+    ctaTitle: "عندك فكرة أو مشروع؟",
+    ctaDescription: "احكِ لي عنه وسأرد عليك على واتساب بما يناسب طلبك.",
   },
 
   projects: {
