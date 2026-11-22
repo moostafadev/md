@@ -15,8 +15,7 @@ const ar = {
     privacyPolicy: "سياسة الخصوصية",
     termsOfUse: "شروط الاستخدام",
     cookiePolicy: "ملفات تعريف الارتباط",
-    footerDescription:
-      "أصمم وأطوّر مواقع ومنتجات رقمية واضحة وسهلة الاستخدام.",
+    footerDescription: "أصمم وأطوّر مواقع ومنتجات رقمية واضحة وسهلة الاستخدام.",
     copyrightName: "مصطفى أحمد",
     allRightsReserved: "جميع الحقوق محفوظة",
   },
@@ -111,11 +110,122 @@ const ar = {
     eyebrow: "لنتحدث عن مشروعك",
     title: "تواصل معي",
     description:
-      "إذا كانت لديك فكرة أو مشروع قيد التنفيذ، ستجد هنا قريبًا طرق التواصل المناسبة.",
-    status: "قنوات التواصل قيد الإضافة",
-    statusDescription:
-      "أعمل على تجهيز تفاصيل التواصل. إلى ذلك الحين، يمكنك الاطلاع على نماذج المشاريع التصورية في صفحة أعمالي.",
-    projectsLink: "استكشف المشاريع",
+      "أجب عن بضعة أسئلة سريعة، وسأعود إليك على واتساب بما يناسب طلبك.",
+    wizard: {
+      stepOf: "الخطوة {current} من {total}",
+      next: "التالي",
+      back: "السابق",
+      submit: "إرسال الطلب",
+      required: "هذا الحقل مطلوب",
+      invalidWhatsapp: "اكتب رقم واتساب صحيحًا مع كود الدولة",
+      notesTooLong: "الحد الأقصى 1000 حرف",
+      greeting: {
+        type: "أهلًا بك! خلّينا نبدأ بالتعارف.",
+        companyIntro: "أهلًا بك! يسعدني أن شركتكم فكّرت بي، عرّفني بها.",
+        infoCustomer: "أهلًا بك! يسعدني أن أخدمك، عرّفني بنفسك.",
+        infoCustomerNamed: "أهلًا بك يا {name}! أكمل بياناتك لأتواصل معك.",
+        infoCompany: "أهلًا بك من {company}! عرّفني بنفسك.",
+        infoCompanyNamed:
+          "أهلًا بك يا {name} من {company}! أكمل بياناتك لأتواصل معك.",
+        interest: "تشرفت بمعرفتك يا {name}! ماذا تحتاج؟",
+        choiceService: "اختيار موفق يا {name}! أي خدمة تناسبك؟",
+        choiceProduct: "رائع يا {name}! أي نظام يهمك؟",
+        job: "شكرًا يا {name}! احكِ لي عن الوظيفة المعروضة من {company}.",
+        notesService: "وصلنا للنهاية يا {name}! أضف أي تفاصيل عن «{choice}».",
+        notesProduct: "وصلنا للنهاية يا {name}! أضف أي تفاصيل عن «{choice}».",
+        notesJob: "آخر خطوة يا {name}! أي تفاصيل أخرى عن عرض {company}؟",
+      },
+      type: {
+        title: "أهلًا بك، من أنت؟",
+        description: "اختر ما يصفك ليكون الطلب مناسبًا لك.",
+        customer: "عميل",
+        customerDescription: "أطلب خدمة أو منتجًا لنفسي.",
+        company: "شركة",
+        companyDescription: "أمثّل شركة وأعرض عليك فرصة عمل.",
+      },
+      company: {
+        title: "بيانات الشركة",
+        description: "عرّفني بشركتك لأتعرف على الجهة صاحبة العرض.",
+        name: "اسم الشركة",
+        namePlaceholder: "مثال: شركة النور",
+        jobTitle: "منصبك في الشركة",
+        jobTitlePlaceholder: "مثال: مدير الموارد البشرية",
+        size: "حجم الشركة",
+        sizePlaceholder: "اختر حجم الشركة",
+        sizeSmall: "من 1 إلى 10 موظفين",
+        sizeMedium: "من 11 إلى 50 موظفًا",
+        sizeLarge: "من 51 إلى 200 موظف",
+        sizeEnterprise: "أكثر من 200 موظف",
+      },
+      info: {
+        title: "بياناتك الشخصية",
+        description: "سأستخدمها للتواصل معك فقط.",
+        firstName: "الاسم الأول",
+        firstNamePlaceholder: "مثال: أحمد",
+        lastName: "الاسم الأخير",
+        lastNamePlaceholder: "مثال: محمد",
+        whatsapp: "رقم الواتساب",
+        whatsappPlaceholder: "201012345678",
+        whatsappHint:
+          "اكتب الرقم مع كود الدولة وبدون علامة +، ويجب أن يكون عليه واتساب.",
+      },
+      interest: {
+        title: "ماذا تحتاج؟",
+        description: "اختر ما يناسب طلبك.",
+        service: "خدمة",
+        serviceDescription: "موقع أو متجر أو نظام مخصص.",
+        product: "منتج",
+        productDescription: "نظام جاهز لإدارة عيادة أو مركز طبي أو مستشفى.",
+      },
+      service: {
+        title: "اختر نوع الخدمة",
+        description: "حدد الخدمة الأقرب لما تريد تنفيذه.",
+      },
+      product: {
+        title: "اختر المنتج",
+        description: "حدد النظام الذي تريد معرفة المزيد عنه.",
+      },
+      job: {
+        title: "تفاصيل الوظيفة المعروضة",
+        description: "حدد الوظيفة وطبيعتها حتى أتمكن من تقييم العرض.",
+        offerTitle: "المسمى الوظيفي",
+        offerTitlePlaceholder: "مثال: مطوّر واجهات أمامية",
+        employmentType: "نوع التعاقد",
+        employmentTypePlaceholder: "اختر نوع التعاقد",
+        fullTime: "دوام كامل",
+        partTime: "دوام جزئي",
+        contract: "عقد مؤقت",
+        freelance: "فريلانس",
+        workMode: "نظام العمل",
+        workModePlaceholder: "اختر نظام العمل",
+        remote: "عن بعد",
+        onsite: "من مقر الشركة",
+        hybrid: "هجين",
+      },
+      notes: {
+        title: "أي ملاحظات إضافية؟",
+        description: "اختياري، لكنه يساعدني على تجهيز رد أدق.",
+        label: "ملاحظاتك",
+        servicePlaceholder:
+          "اكتب فكرتك أو المطلوب من الخدمة أو أي تفاصيل مهمة...",
+        productPlaceholder:
+          "اكتب احتياجاتك أو عدد الفروع والمستخدمين أو أي تفاصيل مهمة...",
+        jobPlaceholder:
+          "اكتب المهام المطلوبة أو الراتب المتوقع أو مكان العمل أو أي تفاصيل مهمة...",
+      },
+      success: {
+        title: "شكرًا لك يا {name}!",
+        description:
+          "سعدت جدًا بتواصلك معي، وسأعود إليك على واتساب في أقرب وقت.",
+        titleCompany: "شكرًا لك يا {name}!",
+        descriptionCompany:
+          "أقدّر أن {company} فكّرت بي لهذه الفرصة، وسأراجع العرض وأرد عليك على واتساب قريبًا.",
+        demoNote: "هذه نسخة تجريبية ولم يُرسل الطلب فعليًا بعد.",
+        toast: "تم تجهيز طلبك بنجاح",
+        again: "طلب جديد",
+        projects: "استكشف المشاريع",
+      },
+    },
   },
 
   metadata: {
@@ -126,10 +236,10 @@ const ar = {
   },
 } as const;
 
-export type Dictionary = {
-  [K in keyof typeof ar]: {
-    [P in keyof (typeof ar)[K]]: string;
-  };
+type DeepString<T> = {
+  [K in keyof T]: T[K] extends string ? string : DeepString<T[K]>;
 };
+
+export type Dictionary = DeepString<typeof ar>;
 
 export default ar;
