@@ -23,6 +23,10 @@ export const ADMIN_CONTENT = {
     homeLink: "لوحة التحكم",
     visitSite: "الصفحة الرئيسية",
     logout: "تسجيل الخروج",
+    breadcrumb: {
+      create: "إضافة",
+      edit: "تعديل",
+    },
   },
 
   home: {

@@ -1,12 +1,28 @@
-import { PRODUCT_KEYS, SERVICE_KEYS } from "@/features/client/home/constants";
+import { PRODUCT_KEYS } from "@/features/client/home/constants";
+import { getPublicServices } from "@/server/services/queries";
 import type { Locale } from "@/shared/i18n/config";
 import { getT } from "@/shared/i18n/dictionaries";
 
 import type { ContactWizardProps } from "./types";
 
-export function getWizardProps(locale: Locale): ContactWizardProps {
+export async function getWizardProps(
+  locale: Locale,
+): Promise<ContactWizardProps> {
   const t = getT(locale);
   const labels = t.contact.wizard;
+  const services = await getPublicServices(locale);
+
+  const serviceInterest = {
+    value: "service",
+    label: labels.interest.service,
+    description: labels.interest.serviceDescription,
+  };
+
+  const productInterest = {
+    value: "product",
+    label: labels.interest.product,
+    description: labels.interest.productDescription,
+  };
 
   return {
     labels,
@@ -24,22 +40,14 @@ export function getWizardProps(locale: Locale): ContactWizardProps {
           description: labels.type.companyDescription,
         },
       ],
-      interests: [
-        {
-          value: "service",
-          label: labels.interest.service,
-          description: labels.interest.serviceDescription,
-        },
-        {
-          value: "product",
-          label: labels.interest.product,
-          description: labels.interest.productDescription,
-        },
-      ],
-      services: SERVICE_KEYS.map((key) => ({
-        value: `service${key}`,
-        label: t.home[`service${key}Title` as const],
-        description: t.home[`service${key}Description` as const],
+      interests:
+        services.length > 0
+          ? [serviceInterest, productInterest]
+          : [productInterest],
+      services: services.map((service) => ({
+        value: service.id,
+        label: service.title,
+        description: service.description,
       })),
       products: PRODUCT_KEYS.map((key) => ({
         value: `product${key}`,

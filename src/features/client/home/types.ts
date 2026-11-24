@@ -25,6 +25,7 @@ export type OfferingItem = {
   number: string;
   title: string;
   description: string;
+  image?: string;
 };
 
 export type OfferingSectionProps = {

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Card } from "@/components/custom/card";
 import { Tag } from "@/components/custom/tag";
 
@@ -37,6 +39,17 @@ export function OfferingSection({
               as="article"
               className="flex h-full flex-col gap-4 p-5 md:p-6"
             >
+              {item.image && (
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-(--edge) bg-secondary">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(min-width: 1280px) 22rem, (min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <Tag color="MAIN" variant="soft" size="xs" className="w-fit">
                 {item.number}
               </Tag>

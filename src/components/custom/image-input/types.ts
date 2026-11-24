@@ -8,4 +8,7 @@ export interface ImageInputProps<T extends FieldValues> {
   accept?: string;
   onValueChange?: (file: File | null) => void;
   shadow?: boolean;
+  defaultPreview?: string;
+  chooseLabel?: string;
+  removeLabel?: string;
 }

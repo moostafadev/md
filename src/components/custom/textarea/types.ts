@@ -9,4 +9,5 @@ export interface TextareaProps<T extends FieldValues> {
   disabled?: boolean;
   rules?: RegisterOptions<T, Path<T>>;
   shadow?: boolean;
+  dir?: "ltr" | "rtl";
 }

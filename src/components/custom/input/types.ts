@@ -10,4 +10,5 @@ export interface InputProps<T extends FieldValues> {
   rules?: RegisterOptions<T, Path<T>>;
   onValueChange?: (value: string) => void;
   shadow?: boolean;
+  dir?: "ltr" | "rtl";
 }

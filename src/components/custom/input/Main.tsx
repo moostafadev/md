@@ -34,6 +34,7 @@ export default function Input<T extends FieldValues>({
   rules,
   onValueChange,
   shadow = true,
+  dir,
 }: InputProps<T>) {
   const { register, control } = useFormContext<T>();
   const { errors } = useFormState({ control, name });
@@ -93,6 +94,7 @@ export default function Input<T extends FieldValues>({
         <input
           id={name}
           type={inputType}
+          dir={dir}
           placeholder={placeholder}
           inputMode={isPhone || isNumber ? "decimal" : undefined}
           autoComplete={isNumber ? "off" : undefined}

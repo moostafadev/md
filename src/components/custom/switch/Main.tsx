@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { Controller, useFormContext, useFormState } from "react-hook-form";
 import type { FieldValues } from "react-hook-form";
 
@@ -25,7 +26,14 @@ export default function Switch<T extends FieldValues>({
     };
 
     return (
-      <SwitchUI checked={value} label={label} disabled={disabled} className={className} onChange={handleChange} shadow={shadow} />
+      <SwitchUI
+        checked={value}
+        label={label}
+        disabled={disabled}
+        className={className}
+        onChange={handleChange}
+        shadow={shadow}
+      />
     );
   }
 
@@ -51,21 +59,50 @@ interface SwitchUIProps {
   shadow?: boolean;
 }
 
-function SwitchUI({ checked, label, disabled = false, className = "", onChange, error = false, shadow = true }: SwitchUIProps) {
+function SwitchUI({
+  checked,
+  label,
+  disabled = false,
+  className = "",
+  onChange,
+  error = false,
+  shadow = true,
+}: SwitchUIProps) {
+  const id = useId();
+
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       <div className="flex items-center justify-between gap-4">
-        {label && <span className="select-none text-sm font-medium text-foreground">{label}</span>}
+        {label && (
+          <label
+            htmlFor={id}
+            className={`select-none text-sm font-medium text-foreground ${
+              disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+            }`}
+          >
+            {label}
+          </label>
+        )}
+
         <button
+          id={id}
           type="button"
           role="switch"
           aria-checked={checked}
-          aria-label={label}
           disabled={disabled}
           onClick={onChange}
-          className={`relative inline-flex h-6 w-11 shrink-0 items-center border-2 border-(--edge) p-0 outline-none transition-colors ${checked ? "bg-primary" : "bg-card"} disabled:cursor-not-allowed disabled:opacity-50 ${shadow ? "field-shadow" : ""} ${error ? "ring-2 ring-danger/20" : ""} focus-visible:ring-2 focus-visible:ring-ring`}
+          className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center border-2 border-(--edge) p-0.5 transition-[background-color,border-color,transform,box-shadow] duration-150 [--edge-shadow-size:3px] disabled:cursor-not-allowed disabled:opacity-50 ${
+            checked ? "bg-primary" : "bg-card"
+          } ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
         >
-          <span className={`block size-5 bg-background edge-shadow transition-transform ${checked ? "translate-x-5" : "translate-x-0"}`} />
+          <span
+            aria-hidden="true"
+            className={`block size-5 shrink-0 transition-transform duration-150 ${
+              checked
+                ? "translate-x-5 bg-primary-foreground rtl:-translate-x-5"
+                : "translate-x-0 bg-muted-foreground"
+            }`}
+          />
         </button>
       </div>
     </div>

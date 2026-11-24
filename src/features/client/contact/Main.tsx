@@ -5,8 +5,9 @@ import { ContactWizard } from "./components/ContactWizard";
 import { getWizardProps } from "./data";
 import type { ContactPageProps } from "./types";
 
-export function ContactPage({ locale }: ContactPageProps) {
+export async function ContactPage({ locale }: ContactPageProps) {
   const t = getT(locale);
+  const wizardProps = await getWizardProps(locale);
 
   return (
     <main className="container flex flex-1 flex-col gap-4 py-6 md:gap-6 md:py-8">
@@ -16,7 +17,7 @@ export function ContactPage({ locale }: ContactPageProps) {
         description={t.contact.description}
       />
 
-      <ContactWizard {...getWizardProps(locale)} />
+      <ContactWizard {...wizardProps} />
     </main>
   );
 }
