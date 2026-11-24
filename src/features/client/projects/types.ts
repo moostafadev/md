@@ -7,11 +7,25 @@ export type ProjectsPageProps = {
   locale: Locale;
 };
 
+export type ProjectCardData = {
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  accent: string;
+};
+
 export type ProjectCardProps = {
   project: PublicProject;
   labels: ProjectsLabels;
   headingAs?: "h2" | "h3";
   priority?: boolean;
+};
+
+export type ProjectGalleryProps = {
+  images: string[];
+  title: string;
+  altTemplate: string;
 };
 
 export type ProjectCoverProps = {
