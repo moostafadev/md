@@ -46,19 +46,11 @@ const ar = {
     serviceFourTitle: "أنظمة إلكترونية",
     serviceFourDescription:
       "أنظمة مخصصة للمؤسسات أو لأي احتياج آخر تريد إدارته إلكترونيًا.",
-    productsEyebrow: "أنظمة متخصصة",
+    productsEyebrow: "المنتجات الرقمية",
     productsTitle: "المنتجات",
     productsDescription:
-      "أنظمة لإدارة المنشآت الطبية، تنظّم العمل اليومي في مكان واحد.",
-    productOneTitle: "نظام لإدارة العيادات",
-    productOneDescription:
-      "نظام يساعد العيادة على تنظيم عملها اليومي وإدارته بسهولة.",
-    productTwoTitle: "نظام لإدارة المراكز الطبية",
-    productTwoDescription:
-      "نظام يجمع أقسام المركز الطبي وأعماله في منصة واحدة منظمة.",
-    productThreeTitle: "نظام لإدارة المستشفيات",
-    productThreeDescription:
-      "نظام لإدارة العمل داخل المستشفى بشكل متكامل وواضح.",
+      "منتجات رقمية صُممت لتسهّل العمل وتساعدك على إدارة احتياجاتك.",
+    productPreview: "معاينة المنتج",
     featuredEyebrow: "نماذج من الأعمال",
     featuredTitle: "مشاريع وتجارب رقمية",
     featuredDescription:
@@ -233,7 +225,7 @@ const ar = {
         service: "خدمة",
         serviceDescription: "موقع أو متجر أو نظام مخصص.",
         product: "منتج",
-        productDescription: "نظام جاهز لإدارة عيادة أو مركز طبي أو مستشفى.",
+        productDescription: "أرغب في معرفة المزيد عن أحد المنتجات الرقمية.",
       },
       service: {
         title: "اختر نوع الخدمة",
@@ -267,7 +259,7 @@ const ar = {
         servicePlaceholder:
           "اكتب فكرتك أو المطلوب من الخدمة أو أي تفاصيل مهمة...",
         productPlaceholder:
-          "اكتب احتياجاتك أو عدد الفروع والمستخدمين أو أي تفاصيل مهمة...",
+          "اكتب احتياجاتك أو أي تفاصيل تساعدني على فهم طلبك...",
         jobPlaceholder:
           "اكتب المهام المطلوبة أو الراتب المتوقع أو مكان العمل أو أي تفاصيل مهمة...",
       },

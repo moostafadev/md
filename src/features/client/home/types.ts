@@ -27,6 +27,9 @@ export type OfferingItem = {
   title: string;
   description: string;
   image?: string;
+  images?: string[];
+  previewUrl?: string | null;
+  previewLabel?: string;
 };
 
 export type OfferingSectionProps = {

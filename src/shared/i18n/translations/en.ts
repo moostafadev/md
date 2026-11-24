@@ -49,19 +49,11 @@ const en = {
     serviceFourTitle: "Custom web systems",
     serviceFourDescription:
       "Custom systems for organizations or any need you want to manage online.",
-    productsEyebrow: "Specialized systems",
+    productsEyebrow: "Digital products",
     productsTitle: "Products",
     productsDescription:
-      "Management systems for medical facilities that bring daily operations into one place.",
-    productOneTitle: "Clinic management system",
-    productOneDescription:
-      "A system that helps a clinic organize and manage its daily work with ease.",
-    productTwoTitle: "Medical center management system",
-    productTwoDescription:
-      "A system that brings a medical center's departments and operations into one organized platform.",
-    productThreeTitle: "Hospital management system",
-    productThreeDescription:
-      "A system for managing hospital operations in a complete and clear way.",
+      "Digital products designed to simplify work and help you manage your needs.",
+    productPreview: "Preview product",
     featuredEyebrow: "Selected work",
     featuredTitle: "Digital projects and experiences",
     featuredDescription:
@@ -241,8 +233,7 @@ const en = {
         service: "Service",
         serviceDescription: "A website, store, or custom system.",
         product: "Product",
-        productDescription:
-          "A ready system for a clinic, medical center, or hospital.",
+        productDescription: "I'd like to learn more about a digital product.",
       },
       service: {
         title: "Choose the service type",
@@ -277,7 +268,7 @@ const en = {
         servicePlaceholder:
           "Describe your idea, what you need from the service, or any important details...",
         productPlaceholder:
-          "Describe your needs, number of branches and users, or any important details...",
+          "Describe your needs or any details that help me understand your request...",
         jobPlaceholder:
           "Describe the responsibilities, expected salary, work location, or any important details...",
       },

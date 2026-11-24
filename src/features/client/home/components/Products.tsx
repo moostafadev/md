@@ -1,27 +1,37 @@
+import { getPublicProducts } from "@/server/products/queries";
 import { getT } from "@/shared/i18n/dictionaries";
 
-import { PRODUCT_KEYS } from "../constants";
 import type { HomePageProps } from "../types";
 import { OfferingSection } from "./OfferingSection";
+import { ProductsJsonLd } from "./ProductsJsonLd";
 
-export function Products({ locale }: HomePageProps) {
+export async function Products({ locale }: HomePageProps) {
   const t = getT(locale);
+  const products = await getPublicProducts(locale);
 
-  const items = PRODUCT_KEYS.map((key, index) => ({
-    number: `0${index + 1}`,
-    title: t.home[`product${key}Title` as const],
-    description: t.home[`product${key}Description` as const],
+  if (products.length === 0) return null;
+
+  const items = products.map((product, index) => ({
+    number: String(index + 1).padStart(2, "0"),
+    title: product.title,
+    description: product.description,
+    images: product.images.map((image) => image.url),
+    previewUrl: product.previewUrl,
+    previewLabel: t.home.productPreview,
   }));
 
   return (
-    <OfferingSection
-      id="products"
-      eyebrow={t.home.productsEyebrow}
-      title={t.home.productsTitle}
-      description={t.home.productsDescription}
-      items={items}
-      gridClassName="md:grid-cols-2 xl:grid-cols-3"
-      tone="default"
-    />
+    <>
+      <ProductsJsonLd locale={locale} products={products} />
+      <OfferingSection
+        id="products"
+        eyebrow={t.home.productsEyebrow}
+        title={t.home.productsTitle}
+        description={t.home.productsDescription}
+        items={items}
+        gridClassName="md:grid-cols-2 xl:grid-cols-3"
+        tone="default"
+      />
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { PRODUCT_KEYS } from "@/features/client/home/constants";
+import { getPublicProducts } from "@/server/products/queries";
 import { getPublicServices } from "@/server/services/queries";
 import type { Locale } from "@/shared/i18n/config";
 import { getT } from "@/shared/i18n/dictionaries";
@@ -11,6 +11,7 @@ export async function getWizardProps(
   const t = getT(locale);
   const labels = t.contact.wizard;
   const services = await getPublicServices(locale);
+  const products = await getPublicProducts(locale);
 
   const serviceInterest = {
     value: "service",
@@ -40,19 +41,19 @@ export async function getWizardProps(
           description: labels.type.companyDescription,
         },
       ],
-      interests:
-        services.length > 0
-          ? [serviceInterest, productInterest]
-          : [productInterest],
+      interests: [
+        ...(services.length > 0 ? [serviceInterest] : []),
+        ...(products.length > 0 ? [productInterest] : []),
+      ],
       services: services.map((service) => ({
         value: service.id,
         label: service.title,
         description: service.description,
       })),
-      products: PRODUCT_KEYS.map((key) => ({
-        value: `product${key}`,
-        label: t.home[`product${key}Title` as const],
-        description: t.home[`product${key}Description` as const],
+      products: products.map((product) => ({
+        value: product.id,
+        label: product.title,
+        description: product.description,
       })),
       companySizes: [
         { value: "small", label: labels.company.sizeSmall },

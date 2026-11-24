@@ -44,6 +44,34 @@ type ProjectImage {
   isMain   Boolean
 }
 
+type ProductImage {
+  url      String
+  publicId String
+  isMain   Boolean
+}
+
+model Product {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  titleAr          String
+  titleEn          String
+  descriptionAr    String
+  descriptionEn    String
+  previewUrl       String?
+  images           ProductImage[]
+  seoTitleAr       String?
+  seoTitleEn       String?
+  seoDescriptionAr String?
+  seoDescriptionEn String?
+  keywordsAr       String?
+  keywordsEn       String?
+  order            Int            @default(0)
+  active           Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([active, order])
+}
+
 model Project {
   id               String         @id @default(auto()) @map("_id") @db.ObjectId
   titleAr          String
