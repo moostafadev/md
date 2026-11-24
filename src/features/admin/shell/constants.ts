@@ -3,6 +3,7 @@ import {
   FolderKanban,
   Inbox,
   LayoutDashboard,
+  Newspaper,
   Package,
   Settings,
 } from "lucide-react";
@@ -39,6 +40,13 @@ export const ADMIN_NAV: Record<AdminNavKey, AdminNavItem> = {
     href: "/admin/projects",
     description: "إدارة المشاريع وأعمال المعرض.",
     Icon: FolderKanban,
+  },
+  blog: {
+    key: "blog",
+    label: "المدونة",
+    href: "/admin/blog",
+    description: "إدارة مقالات المدونة ومحتواها.",
+    Icon: Newspaper,
   },
   tickets: {
     key: "tickets",

@@ -1,6 +1,7 @@
 import type { SVGProps } from "react";
 
 export type LogoColor =
+  | "primary"
   | "blue"
   | "red"
   | "orange"

@@ -5,6 +5,7 @@ export type AdminNavKey =
   | "services"
   | "products"
   | "projects"
+  | "blog"
   | "tickets"
   | "settings";
 

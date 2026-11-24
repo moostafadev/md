@@ -9,6 +9,7 @@ const VIEWBOX_H = 887;
 const SLASH_START_X = 554;
 
 export const MD_LOGO_COLORS: Record<LogoColor, string> = {
+  primary: "var(--primary)",
   blue: "#2563eb",
   red: "#dc2626",
   orange: "#f97316",
@@ -80,7 +81,12 @@ export function Logo({
       </g>
 
       <g clipPath={`url(#${clipId})`}>
-        <path d={M_PATH} transform={flip} fill={accentColor} stroke="none" />
+        <path
+          d={M_PATH}
+          transform={flip}
+          stroke="none"
+          style={{ fill: accentColor }}
+        />
       </g>
     </svg>
   );

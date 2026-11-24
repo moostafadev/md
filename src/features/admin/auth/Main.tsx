@@ -11,7 +11,7 @@ export function LoginPage() {
     <main className="flex min-h-screen items-center justify-center px-5 py-10">
       <Card className="flex w-full max-w-md flex-col gap-6 p-5 md:p-6">
         <div dir="ltr" className="flex justify-center">
-          <Logo size="xl" accent="red" />
+          <Logo size="xl" accent="primary" />
         </div>
 
         <header className="flex flex-col gap-2 text-center">

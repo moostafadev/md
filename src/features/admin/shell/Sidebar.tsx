@@ -43,7 +43,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             onClick={onClose}
             className="inline-flex"
           >
-            <Logo size="lg" accent="red" />
+            <Logo size="lg" accent="primary" />
           </Link>
 
           <Button
