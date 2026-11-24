@@ -16,7 +16,7 @@ import { validateImageFile } from "@/shared/images/validate";
 import { serviceSchema } from "@/shared/services/schema";
 import type { ServiceInput } from "@/shared/services/schema";
 
-import { SERVICES_PATH } from "./constants";
+import { SERVICES_PATH, SERVICE_TEXT_FIELDS } from "./constants";
 import { SERVICES_CONTENT } from "./content";
 import type { ServiceActionResult } from "./types";
 
@@ -54,12 +54,15 @@ async function execute(
   return success;
 }
 
+function readTextFields(formData: FormData) {
+  return Object.fromEntries(
+    SERVICE_TEXT_FIELDS.map((field) => [field, formData.get(field) ?? ""]),
+  );
+}
+
 function parseServiceForm(formData: FormData): ParsedServiceForm {
   const parsed = serviceSchema.safeParse({
-    titleAr: formData.get("titleAr"),
-    titleEn: formData.get("titleEn"),
-    descriptionAr: formData.get("descriptionAr"),
-    descriptionEn: formData.get("descriptionEn"),
+    ...readTextFields(formData),
     active: formData.get("active") === "true",
   });
 

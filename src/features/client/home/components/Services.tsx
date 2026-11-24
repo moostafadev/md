@@ -3,6 +3,7 @@ import { getT } from "@/shared/i18n/dictionaries";
 
 import type { HomePageProps } from "../types";
 import { OfferingSection } from "./OfferingSection";
+import { ServicesJsonLd } from "./ServicesJsonLd";
 
 export async function Services({ locale }: HomePageProps) {
   const t = getT(locale);
@@ -18,14 +19,18 @@ export async function Services({ locale }: HomePageProps) {
   }));
 
   return (
-    <OfferingSection
-      id="services"
-      eyebrow={t.home.servicesEyebrow}
-      title={t.home.servicesTitle}
-      description={t.home.servicesDescription}
-      items={items}
-      gridClassName="md:grid-cols-2 xl:grid-cols-3"
-      tone="tinted"
-    />
+    <>
+      <ServicesJsonLd locale={locale} services={services} />
+
+      <OfferingSection
+        id="services"
+        eyebrow={t.home.servicesEyebrow}
+        title={t.home.servicesTitle}
+        description={t.home.servicesDescription}
+        items={items}
+        gridClassName="md:grid-cols-2 xl:grid-cols-3"
+        tone="tinted"
+      />
+    </>
   );
 }

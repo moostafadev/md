@@ -31,9 +31,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <div className="flex min-h-[calc(100vh-1.5rem)] min-w-0 flex-col gap-3 md:min-h-[calc(100vh-2rem)] md:gap-4">
         <AdminHeader onMenuClick={openMenu} />
 
-        <div className="flex flex-1 flex-col gap-3 md:gap-4 p-3 md:p-4">
-          {children}
-        </div>
+        <div className="flex flex-1 flex-col gap-3 md:gap-4">{children}</div>
       </div>
     </div>
   );

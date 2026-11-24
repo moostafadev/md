@@ -2,6 +2,7 @@ import type { AdminService } from "@/server/services/types";
 import { validateImageFile } from "@/shared/images/validate";
 import type { ImageProblem } from "@/shared/images/validate";
 
+import { SERVICE_TEXT_FIELDS } from "./constants";
 import type {
   OptimisticAction,
   ServiceFormValues,
@@ -9,13 +10,26 @@ import type {
   TextRuleMessages,
 } from "./types";
 
-export function getTextRules(limits: TextLimits, messages: TextRuleMessages) {
-  const length = messages.length
+function formatLength(message: string, limits: TextLimits) {
+  return message
     .replace("{min}", String(limits.min))
     .replace("{max}", String(limits.max));
+}
+
+export function getTextRules(limits: TextLimits, messages: TextRuleMessages) {
+  const length = formatLength(messages.length, limits);
 
   return {
     required: messages.required,
+    minLength: { value: limits.min, message: length },
+    maxLength: { value: limits.max, message: length },
+  };
+}
+
+export function getOptionalTextRules(limits: TextLimits, message: string) {
+  const length = formatLength(message, limits);
+
+  return {
     minLength: { value: limits.min, message: length },
     maxLength: { value: limits.max, message: length },
   };
@@ -41,10 +55,8 @@ export function toServiceFormData(
 ) {
   const data = new FormData();
 
-  data.set("titleAr", values.titleAr);
-  data.set("titleEn", values.titleEn);
-  data.set("descriptionAr", values.descriptionAr);
-  data.set("descriptionEn", values.descriptionEn);
+  for (const field of SERVICE_TEXT_FIELDS) data.set(field, values[field]);
+
   data.set("active", String(values.active));
   data.set("removeImage", String(removeImage));
 

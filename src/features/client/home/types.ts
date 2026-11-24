@@ -1,3 +1,4 @@
+import type { PublicService } from "@/server/services/types";
 import type { Locale } from "@/shared/i18n/config";
 
 export type SectionTone = "default" | "tinted";
@@ -36,4 +37,9 @@ export type OfferingSectionProps = {
   items: OfferingItem[];
   gridClassName: string;
   tone?: SectionTone;
+};
+
+export type ServicesJsonLdProps = {
+  locale: Locale;
+  services: PublicService[];
 };

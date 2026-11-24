@@ -20,6 +20,7 @@ import { SERVICES_PATH } from "../constants";
 import { SERVICES_CONTENT } from "../content";
 import { getImageRules, getTextRules, toServiceFormData } from "../lib";
 import type { ServiceFormProps, ServiceFormValues } from "../types";
+import { ServiceSeoFields } from "./ServiceSeoFields";
 
 export function ServiceForm({ service }: ServiceFormProps) {
   const content = SERVICES_CONTENT.form;
@@ -77,6 +78,12 @@ export function ServiceForm({ service }: ServiceFormProps) {
           titleEn: service?.titleEn ?? "",
           descriptionAr: service?.descriptionAr ?? "",
           descriptionEn: service?.descriptionEn ?? "",
+          seoTitleAr: service?.seoTitleAr ?? "",
+          seoTitleEn: service?.seoTitleEn ?? "",
+          seoDescriptionAr: service?.seoDescriptionAr ?? "",
+          seoDescriptionEn: service?.seoDescriptionEn ?? "",
+          keywordsAr: service?.keywordsAr ?? "",
+          keywordsEn: service?.keywordsEn ?? "",
           active: service?.active ?? true,
         }}
         className="flex flex-col gap-6"
@@ -136,7 +143,9 @@ export function ServiceForm({ service }: ServiceFormProps) {
           </section>
         </div>
 
-        <div className="flex flex-col gap-2">
+        <ServiceSeoFields />
+
+        <div className="flex flex-col gap-2 border-t border-border pt-6">
           <ImageInput<ServiceFormValues>
             name="image"
             label={content.image}

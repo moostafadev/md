@@ -39,7 +39,7 @@ export async function ServicesPage() {
       {services.length > 0 ? (
         <ServicesList services={services} />
       ) : (
-        <Card className="flex flex-col items-start gap-3 p-4 md:p-5">
+        <Card className="flex flex-col items-start gap-3">
           <h2 className="text-xl font-semibold">{content.emptyTitle}</h2>
           <p className="max-w-2xl leading-8 text-muted-foreground">
             {content.emptyDescription}

@@ -11,6 +11,12 @@ export function toAdminService(record: Service): AdminService {
     titleEn: record.titleEn,
     descriptionAr: record.descriptionAr,
     descriptionEn: record.descriptionEn,
+    seoTitleAr: record.seoTitleAr,
+    seoTitleEn: record.seoTitleEn,
+    seoDescriptionAr: record.seoDescriptionAr,
+    seoDescriptionEn: record.seoDescriptionEn,
+    keywordsAr: record.keywordsAr,
+    keywordsEn: record.keywordsEn,
     imageUrl: record.imageUrl,
     order: record.order,
     active: record.active,
@@ -27,6 +33,11 @@ export function toPublicService(
     id: record.id,
     title: isArabic ? record.titleAr : record.titleEn,
     description: isArabic ? record.descriptionAr : record.descriptionEn,
+    seoTitle: isArabic ? record.seoTitleAr : record.seoTitleEn,
+    seoDescription: isArabic
+      ? record.seoDescriptionAr
+      : record.seoDescriptionEn,
+    keywords: isArabic ? record.keywordsAr : record.keywordsEn,
     imageUrl: record.imageUrl,
   };
 }

@@ -17,17 +17,23 @@ model LoginAttempt {
 }
 
 model Service {
-  id            String   @id @default(auto()) @map("_id") @db.ObjectId
-  titleAr       String
-  titleEn       String
-  descriptionAr String
-  descriptionEn String
-  imageUrl      String?
-  imageId       String?
-  order         Int      @default(0)
-  active        Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  titleAr          String
+  titleEn          String
+  descriptionAr    String
+  descriptionEn    String
+  seoTitleAr       String?
+  seoTitleEn       String?
+  seoDescriptionAr String?
+  seoDescriptionEn String?
+  keywordsAr       String?
+  keywordsEn       String?
+  imageUrl         String?
+  imageId          String?
+  order            Int      @default(0)
+  active           Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   @@index([active, order])
 }

@@ -5,6 +5,12 @@ export type ServiceFormValues = {
   titleEn: string;
   descriptionAr: string;
   descriptionEn: string;
+  seoTitleAr: string;
+  seoTitleEn: string;
+  seoDescriptionAr: string;
+  seoDescriptionEn: string;
+  keywordsAr: string;
+  keywordsEn: string;
   active: boolean;
   image?: FileList;
 };
