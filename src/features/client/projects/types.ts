@@ -21,10 +21,15 @@ export type ProjectCoverProps = {
   priority?: boolean;
 };
 
-export type ProjectGalleryProps = {
-  images: string[];
-  title: string;
-  altTemplate: string;
+export type ProjectSliderProps = ProjectCoverProps;
+
+export type SliderControlsProps = {
+  index: number;
+  total: number;
+  labels: ProjectsLabels;
+  onPrev: () => void;
+  onNext: () => void;
+  onSelect: (index: number) => void;
 };
 
 export type ProjectsJsonLdProps = {
