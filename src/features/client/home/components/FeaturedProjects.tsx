@@ -1,13 +1,20 @@
 import { ButtonLink } from "@/components/custom/button";
+import { ProjectCard, getProjectsLabels } from "@/features/client/projects";
+import { getPublicProjects } from "@/server/projects/queries";
 import { getT } from "@/shared/i18n/dictionaries";
-import { ProjectCard, getProjects } from "@/features/client/projects";
 
-import { SECTION_TONE_CLASSES } from "../constants";
+import { FEATURED_PROJECTS_COUNT, SECTION_TONE_CLASSES } from "../constants";
 import type { HomePageProps } from "../types";
 
-export function FeaturedProjects({ locale }: HomePageProps) {
+export async function FeaturedProjects({ locale }: HomePageProps) {
   const t = getT(locale);
-  const projects = getProjects(locale);
+  const labels = getProjectsLabels(locale);
+  const projects = (await getPublicProjects(locale)).slice(
+    0,
+    FEATURED_PROJECTS_COUNT,
+  );
+
+  if (projects.length === 0) return null;
 
   return (
     <section
@@ -45,9 +52,10 @@ export function FeaturedProjects({ locale }: HomePageProps) {
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => (
             <ProjectCard
-              key={project.number}
+              key={project.id}
               project={project}
-              conceptLabel={t.projects.conceptLabel}
+              labels={labels}
+              headingAs="h3"
             />
           ))}
         </div>

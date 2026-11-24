@@ -1,12 +1,17 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { AdminPlaceholderPage } from "@/features/admin/placeholder";
-import { getAdminNavItem } from "@/features/admin/shell";
+import { ProjectsPage } from "@/features/admin/projects";
+import { AdminLoading, getAdminNavItem } from "@/features/admin/shell";
 
 export const metadata: Metadata = {
   title: getAdminNavItem("projects").label,
 };
 
 export default function AdminProjects() {
-  return <AdminPlaceholderPage section="projects" />;
+  return (
+    <Suspense fallback={<AdminLoading />}>
+      <ProjectsPage />
+    </Suspense>
+  );
 }

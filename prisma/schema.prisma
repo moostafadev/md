@@ -37,3 +37,33 @@ model Service {
 
   @@index([active, order])
 }
+
+type ProjectImage {
+  url      String
+  publicId String
+  isMain   Boolean
+}
+
+model Project {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  titleAr          String
+  titleEn          String
+  descriptionAr    String
+  descriptionEn    String
+  techs            String[]
+  githubUrl        String?
+  previewUrl       String?
+  images           ProjectImage[]
+  seoTitleAr       String?
+  seoTitleEn       String?
+  seoDescriptionAr String?
+  seoDescriptionEn String?
+  keywordsAr       String?
+  keywordsEn       String?
+  order            Int            @default(0)
+  active           Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([active, order])
+}

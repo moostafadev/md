@@ -1,32 +1,81 @@
+import { Code, ExternalLink } from "lucide-react";
+
+import { getButtonClassName } from "@/components/custom/button";
 import { Card } from "@/components/custom/card";
 import { Tag } from "@/components/custom/tag";
 
-import type { ProjectCardData } from "../types";
+import type { ProjectCardProps } from "../types";
+import { ProjectCover } from "./ProjectCover";
 
-type ProjectCardProps = {
-  project: ProjectCardData;
-  conceptLabel: string;
-};
+export function ProjectCard({
+  project,
+  labels,
+  headingAs: Heading = "h2",
+  priority = false,
+}: ProjectCardProps) {
+  const hasLinks = Boolean(project.githubUrl || project.previewUrl);
 
-export function ProjectCard({ project, conceptLabel }: ProjectCardProps) {
   return (
     <Card as="article" shadow className="flex h-full flex-col overflow-hidden">
-      <div
-        aria-hidden="true"
-        className={`flex aspect-[16/10] items-end justify-between p-5 ${project.accent}`}
-      >
-        <span className="text-sm font-medium">{project.category}</span>
-        <span className="text-4xl font-bold opacity-40">{project.number}</span>
-      </div>
+      <ProjectCover
+        images={project.images}
+        title={project.title}
+        labels={labels}
+        priority={priority}
+      />
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <Tag variant="outline" size="sm" className="px-2.5">
-          {conceptLabel}
-        </Tag>
-        <h2 className="text-xl font-semibold">{project.title}</h2>
+        <Heading className="text-xl font-semibold">{project.title}</Heading>
+
         <p className="text-sm leading-7 text-muted-foreground">
           {project.description}
         </p>
+
+        <ul dir="ltr" className="flex flex-wrap gap-1.5">
+          {project.techs.map((tech) => (
+            <li key={tech}>
+              <Tag variant="soft" color="NEUTRAL" size="xs">
+                {tech}
+              </Tag>
+            </li>
+          ))}
+        </ul>
+
+        {hasLinks && (
+          <div className="mt-auto flex flex-wrap gap-2 pt-2">
+            {project.previewUrl && (
+              <a
+                href={project.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={getButtonClassName({
+                  color: "MAIN",
+                  variant: "soft",
+                  size: "sm",
+                })}
+              >
+                <ExternalLink aria-hidden="true" className="size-4" />
+                {labels.preview}
+              </a>
+            )}
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={getButtonClassName({
+                  color: "NEUTRAL",
+                  variant: "outline",
+                  size: "sm",
+                })}
+              >
+                <Code aria-hidden="true" className="size-4" />
+                {labels.github}
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </Card>
   );
