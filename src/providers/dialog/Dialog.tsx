@@ -27,7 +27,7 @@ export default function Dialog({ title, children, size = "md", onClose }: Dialog
 
   return (
     <div onMouseDown={onClose} className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm">
-      <div onMouseDown={(event) => event.stopPropagation()} className={`relative w-full ${sizes[size]} border border-border bg-card p-4 shadow-lg sm:p-6`}>
+      <div onMouseDown={(event) => event.stopPropagation()} className={`relative w-full ${sizes[size]} border border-border bg-card p-4 edge-shadow sm:p-6`}>
         {title && (
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-bold text-foreground">{title}</h2>

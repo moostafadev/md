@@ -53,7 +53,7 @@ export default function OptionGrid<T extends FieldValues>({
                   }`}
                 >
                   {selected && (
-                    <span className="absolute -end-1.5 -top-1.5 flex size-5 items-center justify-center bg-primary text-primary-foreground shadow-sm">
+                    <span className="absolute -end-1.5 -top-1.5 flex size-5 items-center justify-center bg-primary text-primary-foreground edge-shadow">
                       <Check className="size-3" />
                     </span>
                   )}

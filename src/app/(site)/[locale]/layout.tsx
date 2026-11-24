@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 
 import { arabicFont, englishFont } from "@/shared/fonts";
-import "../globals.css";
+import "../../globals.css";
 
 import { isLocale, locales } from "@/shared/i18n/config";
 import { getMetadata } from "@/shared/i18n/metadata";

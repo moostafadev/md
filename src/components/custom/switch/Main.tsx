@@ -65,7 +65,7 @@ function SwitchUI({ checked, label, disabled = false, className = "", onChange, 
           onClick={onChange}
           className={`relative inline-flex h-6 w-11 shrink-0 items-center border-2 border-(--edge) p-0 outline-none transition-colors ${checked ? "bg-primary" : "bg-card"} disabled:cursor-not-allowed disabled:opacity-50 ${shadow ? "field-shadow" : ""} ${error ? "ring-2 ring-danger/20" : ""} focus-visible:ring-2 focus-visible:ring-ring`}
         >
-          <span className={`block size-5 bg-background shadow-sm transition-transform ${checked ? "translate-x-5" : "translate-x-0"}`} />
+          <span className={`block size-5 bg-background edge-shadow transition-transform ${checked ? "translate-x-5" : "translate-x-0"}`} />
         </button>
       </div>
     </div>

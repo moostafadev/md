@@ -60,7 +60,7 @@ export default function Select<T extends FieldValues>({
                 <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
               </button>
               {open && !disabled && (
-                <div role="listbox" className="absolute inset-x-0 top-full z-50 mt-2 max-h-60 overflow-y-auto border border-border bg-card p-1 shadow-lg">
+                <div role="listbox" className="absolute inset-x-0 top-full z-50 mt-2 max-h-60 overflow-y-auto border border-border bg-card p-1 edge-shadow">
                   {options.map((option) => {
                     const isSelected = option.value === field.value;
                     return (

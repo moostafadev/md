@@ -8,7 +8,7 @@ import type {
 const BASE_STYLES =
   "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-medium disabled:cursor-not-allowed disabled:opacity-60";
 
-const DEFAULT_STYLES = "transition-all duration-200 hover:shadow-sm";
+const DEFAULT_STYLES = "transition-all duration-200";
 
 const SHADOW_STYLES = "btn-shadow border-2! border-(--btn-edge)!";
 
@@ -84,17 +84,9 @@ const LINK_SIZE_STYLES: Record<ButtonSize, string> = {
   icon: "size-10 shrink-0 text-base font-semibold [&>svg]:size-5",
 };
 
-const SHADOW_SIZE_STYLES: Record<ButtonSize, string> = {
-  xs: "[--btn-shadow:4px]",
-  sm: "[--btn-shadow:4px]",
-  md: "",
-  lg: "",
-  icon: "[--btn-shadow:4px]",
-};
-
 const getCardStyles = (selected: boolean) =>
   selected
-    ? "border-primary bg-primary/10 text-primary shadow-sm"
+    ? "border-primary bg-primary/10 text-primary edge-shadow"
     : "border-border bg-background text-foreground hover:border-primary/40 hover:bg-primary/5";
 
 export const getButtonClassName = ({
@@ -121,7 +113,7 @@ export const getButtonClassName = ({
   const effect = isLink
     ? LINK_STYLES
     : hasShadow
-      ? `${SHADOW_STYLES} ${edge} ${SHADOW_SIZE_STYLES[size]}`
+      ? `${SHADOW_STYLES} ${edge}`
       : DEFAULT_STYLES;
 
   return `${appearance} ${sizing} ${BASE_STYLES} ${effect} ${className}`;

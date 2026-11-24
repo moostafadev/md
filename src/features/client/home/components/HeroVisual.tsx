@@ -43,7 +43,7 @@ function Layer({ x, y, depth, className, children }: LayerProps) {
 function Chip({ label, delay, dotClassName }: ChipProps) {
   return (
     <div
-      className="hero-float surface flex items-center gap-2 border-2 border-(--edge) px-3 py-1.5 text-xs font-semibold shadow-sm"
+      className="hero-float surface flex items-center gap-2 border-2 border-(--edge) px-3 py-1.5 text-xs font-semibold edge-shadow"
       style={{ animationDelay: `${delay}ms` }}
     >
       <span className={`size-2 ${dotClassName}`} />

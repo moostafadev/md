@@ -6,7 +6,7 @@ type PageHeadingProps = {
 
 export function PageHeading({ eyebrow, title, description }: PageHeadingProps) {
   return (
-    <header className="flex flex-col gap-3 md:gap-4">
+    <header className="flex flex-col gap-1 md:gap-1.5">
       <p className="text-sm font-semibold text-primary">{eyebrow}</p>
       <h1 className="text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
       <p className="text-base leading-8 text-muted-foreground md:text-lg">

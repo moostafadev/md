@@ -28,7 +28,7 @@ export default function SocialLinks({
       ? "border-[#303644] bg-[#1b1f26] text-[#aab0ba]"
       : "border-border bg-card text-muted-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground";
   const shadowStyles =
-    "btn-shadow border-2! border-(--btn-edge)! [--btn-edge:var(--edge-neutral)] [--btn-shadow:4px]";
+    "btn-shadow border-2! border-(--btn-edge)! [--btn-edge:var(--edge-neutral)]";
 
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>

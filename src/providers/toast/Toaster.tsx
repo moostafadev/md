@@ -31,7 +31,7 @@ export default function Toaster({ toasts, removeToast, pauseToast, resumeToast }
             role="alert"
             onMouseEnter={() => pauseToast(toast.id)}
             onMouseLeave={() => resumeToast(toast.id)}
-            className={`pointer-events-auto relative flex items-start gap-3 overflow-hidden border border-border bg-card p-3 shadow-lg backdrop-blur-md sm:p-4 ${toast.closing ? "translate-x-[120%] opacity-0 transition-all duration-300" : ""}`}
+            className={`pointer-events-auto relative flex items-start gap-3 overflow-hidden border border-border bg-card p-3 edge-shadow backdrop-blur-md sm:p-4 ${toast.closing ? "translate-x-[120%] opacity-0 transition-all duration-300" : ""}`}
           >
             <div className={`flex size-10 shrink-0 items-center justify-center ${item.iconClass}`}>
               <Icon className={`size-5 ${toast.type === "loading" ? "animate-spin" : ""}`} />

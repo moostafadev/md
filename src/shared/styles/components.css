@@ -1,4 +1,24 @@
 @layer components {
+  :root {
+    --edge-shadow-size: 6px;
+  }
+
+  .admin-theme {
+    --primary: #dc2626;
+    --primary-foreground: #ffffff;
+    --accent: #fef2f2;
+    --accent-foreground: #b91c1c;
+    --ring: #dc2626;
+  }
+
+  .dark .admin-theme {
+    --primary: #e5605f;
+    --primary-foreground: #ffffff;
+    --accent: #382426;
+    --accent-foreground: #ffb4b1;
+    --ring: #e5605f;
+  }
+
   .surface {
     @apply border border-border bg-card text-card-foreground;
   }
@@ -17,6 +37,17 @@
 
   .text-muted {
     @apply text-muted-foreground;
+  }
+
+  .edge-shadow {
+    --edge-shadow-dir: 1;
+
+    box-shadow: calc(var(--edge-shadow-size) * var(--edge-shadow-dir))
+      var(--edge-shadow-size) 0 0 var(--edge);
+  }
+
+  [dir="rtl"] .edge-shadow {
+    --edge-shadow-dir: -1;
   }
 
   .nav-link {
@@ -44,7 +75,7 @@
   }
 
   .btn-shadow {
-    --btn-shadow: 6px;
+    --btn-shadow: var(--edge-shadow-size);
     --btn-shadow-dir: 1;
     --btn-shadow-offset: var(--btn-shadow);
     --btn-edge: var(--edge);
@@ -105,16 +136,18 @@
 
   .card-shadow {
     --card-shadow-dir: 1;
-    --card-shadow-offset: 6px;
+    --card-shadow-offset: var(--edge-shadow-size);
 
     border-width: 2px;
     border-color: var(--edge);
     transform: translate(
-      calc((6px - var(--card-shadow-offset)) * var(--card-shadow-dir)),
-      calc(6px - var(--card-shadow-offset))
+      calc(
+        (var(--edge-shadow-size) - var(--card-shadow-offset)) *
+          var(--card-shadow-dir)
+      ),
+      calc(var(--edge-shadow-size) - var(--card-shadow-offset))
     );
-    box-shadow:
-      calc(var(--card-shadow-offset) * var(--card-shadow-dir))
+    box-shadow: calc(var(--card-shadow-offset) * var(--card-shadow-dir))
       var(--card-shadow-offset) 0 0 var(--edge);
     transition:
       transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -129,13 +162,12 @@
 
   .card-shadow:hover,
   .card-shadow:focus-within {
-    --card-shadow-offset: 3px;
-    border-color: var(--primary);
+    --card-shadow-offset: calc(var(--edge-shadow-size) / 2);
   }
 
   .field-shadow {
     --field-shadow-dir: 1;
-    --field-shadow-offset: 4px;
+    --field-shadow-offset: var(--edge-shadow-size);
 
     border-width: 2px;
     border-color: var(--edge);
@@ -143,9 +175,8 @@
       calc(var(--field-shadow-offset) * var(--field-shadow-dir)),
       var(--field-shadow-offset)
     );
-    box-shadow:
-      calc(var(--field-shadow-offset) * var(--field-shadow-dir))
-      var(--field-shadow-offset) 0 0 var(--edge-neutral);
+    box-shadow: calc(var(--field-shadow-offset) * var(--field-shadow-dir))
+      var(--field-shadow-offset) 0 0 var(--edge);
     transition:
       transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -158,7 +189,7 @@
 
   .field-shadow:focus,
   .field-shadow:focus-within {
-    --field-shadow-offset: 2px;
+    --field-shadow-offset: calc(var(--edge-shadow-size) / 2);
   }
 
   .field-shadow:disabled {
@@ -171,4 +202,14 @@
       transition: none;
     }
   }
+}
+
+@utility sidebar-transition {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 300ms ease,
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
 }
