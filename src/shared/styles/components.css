@@ -172,8 +172,11 @@
     border-width: 2px;
     border-color: var(--edge);
     transform: translate(
-      calc(var(--field-shadow-offset) * var(--field-shadow-dir)),
-      var(--field-shadow-offset)
+      calc(
+        (var(--edge-shadow-size) - var(--field-shadow-offset)) *
+          var(--field-shadow-dir)
+      ),
+      calc(var(--edge-shadow-size) - var(--field-shadow-offset))
     );
     box-shadow: calc(var(--field-shadow-offset) * var(--field-shadow-dir))
       var(--field-shadow-offset) 0 0 var(--edge);
@@ -198,7 +201,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .btn-shadow,
-    .btn-link {
+    .btn-link,
+    .card-shadow,
+    .field-shadow {
       transition: none;
     }
   }

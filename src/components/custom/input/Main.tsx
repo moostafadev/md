@@ -87,14 +87,16 @@ export default function Input<T extends FieldValues>({
           <span>{label}</span>
         </label>
       )}
-      <div className="relative">
+      <div
+        className={`flex items-stretch border-2 border-(--edge) bg-card transition-colors focus-within:border-primary ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
+      >
         <input
           id={name}
           type={inputType}
           placeholder={placeholder}
           inputMode={isPhone || isNumber ? "decimal" : undefined}
           autoComplete={isNumber ? "off" : undefined}
-          className={`w-full border-2 border-(--edge) bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all disabled:cursor-not-allowed disabled:opacity-50 ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""} ${isPassword ? "pe-11" : ""}`}
+          className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
           {...registerProps}
           onChange={handleChange}
         />
@@ -102,19 +104,20 @@ export default function Input<T extends FieldValues>({
           <button
             type="button"
             onClick={() => setShowPassword((previous) => !previous)}
-            className="absolute end-0 top-0 flex h-full w-10 cursor-pointer items-center justify-center text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            className="flex w-10 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
           >
             {showPassword ? (
-              <EyeOff className="size-4" />
+              <EyeOff aria-hidden="true" className="size-4" />
             ) : (
-              <Eye className="size-4" />
+              <Eye aria-hidden="true" className="size-4" />
             )}
           </button>
         )}
       </div>
       {errorMessage && (
-        <span className="text-xs font-medium text-danger mt-2">
+        <span className="mt-2 text-xs font-medium text-danger">
           {errorMessage}
         </span>
       )}
