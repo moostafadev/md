@@ -1,9 +1,13 @@
-import type { Block, BlockType } from "./blocks";
+import type { Block, BlockOf, BlockType } from "./blocks";
 
-const uid = () => crypto.randomUUID();
+export const createId = () => crypto.randomUUID();
+
+export function createParagraph(text = ""): BlockOf<"paragraph"> {
+  return { id: createId(), type: "paragraph", text };
+}
 
 export function createBlock(type: BlockType): Block {
-  const id = uid();
+  const id = createId();
 
   switch (type) {
     case "heading":
@@ -53,5 +57,5 @@ export function createBlock(type: BlockType): Block {
 }
 
 export function cloneBlock(block: Block): Block {
-  return { ...structuredClone(block), id: uid() };
+  return { ...structuredClone(block), id: createId() };
 }

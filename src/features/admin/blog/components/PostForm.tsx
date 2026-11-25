@@ -11,16 +11,23 @@ import { ImageInput } from "@/components/custom/image-input";
 import { Tabs } from "@/components/custom/tabs";
 import { getImageRules } from "@/features/admin/services/lib";
 import { useToast } from "@/providers/toast";
+import type { Block } from "@/shared/blog/blocks";
 import { IMAGE_ACCEPT } from "@/shared/images/constants";
 import type { Locale } from "@/shared/i18n/config";
 
 import { createPostAction, updatePostAction } from "../actions";
+import { AiPanel } from "../ai/components/AiPanel";
 import { ContentBuilder } from "../builder/ContentBuilder";
 import { useBlocks } from "../builder/hooks/useBlocks";
 import { BLOG_PATH } from "../constants";
 import { BLOG_CONTENT } from "../content";
+import { getDraftKey } from "../draft/constants";
+import { DraftAutosave } from "../draft/DraftAutosave";
+import { removeDraft } from "../draft/store";
 import { toLocalInputValue, toPostFormData } from "../lib";
 import type { PostFormProps, PostFormValues } from "../types";
+import { CopyContentButton } from "./CopyContentButton";
+import { PostAutoFill } from "./PostAutoFill";
 import { PostPublishingFields } from "./PostPublishingFields";
 import { PostSeoFields } from "./PostSeoFields";
 import { PostTextFields } from "./PostTextFields";
@@ -36,11 +43,23 @@ export function PostForm({ post, options }: PostFormProps) {
   const blocksAr = useBlocks(post?.contentAr ?? []);
   const blocksEn = useBlocks(post?.contentEn ?? []);
   const isEdit = Boolean(post);
+  const draftKey = getDraftKey(post?.id);
 
   const coverRules = getImageRules({
     type: BLOG_CONTENT.errors.imageType,
     size: BLOG_CONTENT.errors.imageSize,
   });
+
+  const handleLocaleChange = (locale: Locale) => {
+    blocksAr.clearFocus();
+    blocksEn.clearFocus();
+    setContentLocale(locale);
+  };
+
+  const handleRestore = (contentAr: Block[], contentEn: Block[]) => {
+    blocksAr.replaceAll(contentAr);
+    blocksEn.replaceAll(contentEn);
+  };
 
   const handleSubmit = (values: PostFormValues) => {
     setError(undefined);
@@ -62,6 +81,7 @@ export function PostForm({ post, options }: PostFormProps) {
         return;
       }
 
+      removeDraft(draftKey);
       toast.success(
         isEdit ? BLOG_CONTENT.toast.updated : BLOG_CONTENT.toast.created,
       );
@@ -94,6 +114,13 @@ export function PostForm({ post, options }: PostFormProps) {
         }}
         className="flex flex-col gap-6"
       >
+        <DraftAutosave
+          draftKey={draftKey}
+          contentAr={blocksAr.blocks}
+          contentEn={blocksEn.blocks}
+          onRestore={handleRestore}
+        />
+
         {error && (
           <div
             role="alert"
@@ -102,6 +129,13 @@ export function PostForm({ post, options }: PostFormProps) {
             {error}
           </div>
         )}
+
+        <AiPanel
+          locale={contentLocale}
+          blocksAr={blocksAr}
+          blocksEn={blocksEn}
+          options={options}
+        />
 
         <PostTextFields isEdit={isEdit} />
 
@@ -115,21 +149,34 @@ export function PostForm({ post, options }: PostFormProps) {
             </p>
           </div>
 
-          <Tabs<Locale>
-            label={content.contentTabsLabel}
-            value={contentLocale}
-            onChange={setContentLocale}
-            items={[
-              { value: "ar", label: content.contentAr },
-              { value: "en", label: content.contentEn },
-            ]}
-          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Tabs<Locale>
+              label={content.contentTabsLabel}
+              value={contentLocale}
+              onChange={handleLocaleChange}
+              items={[
+                { value: "ar", label: content.contentAr },
+                { value: "en", label: content.contentEn },
+              ]}
+            />
+
+            <CopyContentButton
+              from={contentLocale}
+              blocksAr={blocksAr}
+              blocksEn={blocksEn}
+            />
+          </div>
 
           {contentLocale === "ar" ? (
             <ContentBuilder key="ar" locale="ar" state={blocksAr} />
           ) : (
             <ContentBuilder key="en" locale="en" state={blocksEn} />
           )}
+
+          <PostAutoFill
+            contentAr={blocksAr.blocks}
+            contentEn={blocksEn.blocks}
+          />
         </section>
 
         <PostPublishingFields options={options} />

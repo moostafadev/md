@@ -8,15 +8,15 @@ import {
   Link2,
   Strikethrough,
 } from "lucide-react";
-import { useRef } from "react";
-import type { KeyboardEvent } from "react";
+import { useEffect, useRef } from "react";
+import type { ClipboardEvent, KeyboardEvent } from "react";
 import type { LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/custom/button";
 import { insertLink, wrapSelection } from "@/shared/blog/inline-format";
 import type { TextSelection } from "@/shared/blog/inline-format";
 
-import type { BuilderLabels } from "../types";
+import type { BuilderLabels, FocusPosition, ParagraphKeys } from "../types";
 import { AreaField } from "./AreaField";
 
 type RichTextFieldProps = {
@@ -26,6 +26,8 @@ type RichTextFieldProps = {
   placeholder?: string;
   dir: "ltr" | "rtl";
   labels: BuilderLabels["format"];
+  focus?: FocusPosition | null;
+  keys?: ParagraphKeys;
 };
 
 type FormatAction = {
@@ -43,8 +45,21 @@ export function RichTextField({
   placeholder,
   dir,
   labels,
+  focus,
+  keys,
 }: RichTextFieldProps) {
   const ref = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!focus || !element) return;
+
+    const position = focus === "end" ? element.value.length : 0;
+
+    element.focus();
+    element.setSelectionRange(position, position);
+  }, [focus]);
 
   const actions: FormatAction[] = [
     {
@@ -113,16 +128,52 @@ export function RichTextField({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (!event.ctrlKey && !event.metaKey) return;
+    if (event.ctrlKey || event.metaKey) {
+      const action = actions.find(
+        (item) => item.shortcut === event.key.toLowerCase(),
+      );
 
-    const action = actions.find(
-      (item) => item.shortcut === event.key.toLowerCase(),
-    );
+      if (!action) return;
 
-    if (!action) return;
+      event.preventDefault();
+      apply(action);
 
-    event.preventDefault();
-    apply(action);
+      return;
+    }
+
+    if (!keys || event.nativeEvent.isComposing) return;
+
+    const element = event.currentTarget;
+
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      keys.onSplit(
+        value.slice(0, element.selectionStart).trimEnd(),
+        value.slice(element.selectionEnd).trimStart(),
+      );
+
+      return;
+    }
+
+    if (event.key === "/" && value === "") {
+      event.preventDefault();
+      keys.onSlash();
+
+      return;
+    }
+
+    if (event.key === "Backspace" && value === "") {
+      event.preventDefault();
+      keys.onRemoveEmpty();
+    }
+  };
+
+  const handlePaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
+    if (!keys) return;
+
+    const text = event.clipboardData.getData("text/plain");
+
+    if (text && keys.onPasteMarkdown(text)) event.preventDefault();
   };
 
   return (
@@ -153,6 +204,7 @@ export function RichTextField({
         placeholder={placeholder}
         onChange={onChange}
         onKeyDown={handleKeyDown}
+        onPaste={handlePaste}
       />
     </div>
   );

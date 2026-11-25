@@ -1,3 +1,4 @@
+import { FieldCounter } from "@/components/custom/field-counter";
 import { Input } from "@/components/custom/input";
 import { TagInput } from "@/components/custom/tag-input";
 import { Textarea } from "@/components/custom/textarea";
@@ -40,20 +41,36 @@ export function PostSeoFields() {
         <div className="flex flex-col gap-4">
           <h3 className="text-sm font-semibold">{content.seoArabicSection}</h3>
 
-          <Input<PostFormValues>
-            name="seoTitleAr"
-            label={content.seoTitleAr}
-            placeholder={content.seoTitleArPlaceholder}
-            rules={titleRules}
-          />
+          <div className="flex flex-col gap-1">
+            <Input<PostFormValues>
+              name="seoTitleAr"
+              label={content.seoTitleAr}
+              placeholder={content.seoTitleArPlaceholder}
+              rules={titleRules}
+            />
+            <FieldCounter<PostFormValues>
+              name="seoTitleAr"
+              min={BLOG_LIMITS.seoTitle.min}
+              max={BLOG_LIMITS.seoTitle.max}
+              className="self-end"
+            />
+          </div>
 
-          <Textarea<PostFormValues>
-            name="seoDescriptionAr"
-            rows={4}
-            label={content.seoDescriptionAr}
-            placeholder={content.seoDescriptionArPlaceholder}
-            rules={descriptionRules}
-          />
+          <div className="flex flex-col gap-1">
+            <Textarea<PostFormValues>
+              name="seoDescriptionAr"
+              rows={4}
+              label={content.seoDescriptionAr}
+              placeholder={content.seoDescriptionArPlaceholder}
+              rules={descriptionRules}
+            />
+            <FieldCounter<PostFormValues>
+              name="seoDescriptionAr"
+              min={BLOG_LIMITS.seoDescription.min}
+              max={BLOG_LIMITS.seoDescription.max}
+              className="self-end"
+            />
+          </div>
 
           <div className="flex flex-col gap-2">
             <TagInput<PostFormValues>
@@ -74,22 +91,38 @@ export function PostSeoFields() {
         <div className="flex flex-col gap-4">
           <h3 className="text-sm font-semibold">{content.seoEnglishSection}</h3>
 
-          <Input<PostFormValues>
-            name="seoTitleEn"
-            dir="ltr"
-            label={content.seoTitleEn}
-            placeholder={content.seoTitleEnPlaceholder}
-            rules={titleRules}
-          />
+          <div className="flex flex-col gap-1">
+            <Input<PostFormValues>
+              name="seoTitleEn"
+              dir="ltr"
+              label={content.seoTitleEn}
+              placeholder={content.seoTitleEnPlaceholder}
+              rules={titleRules}
+            />
+            <FieldCounter<PostFormValues>
+              name="seoTitleEn"
+              min={BLOG_LIMITS.seoTitle.min}
+              max={BLOG_LIMITS.seoTitle.max}
+              className="self-end"
+            />
+          </div>
 
-          <Textarea<PostFormValues>
-            name="seoDescriptionEn"
-            dir="ltr"
-            rows={4}
-            label={content.seoDescriptionEn}
-            placeholder={content.seoDescriptionEnPlaceholder}
-            rules={descriptionRules}
-          />
+          <div className="flex flex-col gap-1">
+            <Textarea<PostFormValues>
+              name="seoDescriptionEn"
+              dir="ltr"
+              rows={4}
+              label={content.seoDescriptionEn}
+              placeholder={content.seoDescriptionEnPlaceholder}
+              rules={descriptionRules}
+            />
+            <FieldCounter<PostFormValues>
+              name="seoDescriptionEn"
+              min={BLOG_LIMITS.seoDescription.min}
+              max={BLOG_LIMITS.seoDescription.max}
+              className="self-end"
+            />
+          </div>
 
           <div className="flex flex-col gap-2">
             <TagInput<PostFormValues>

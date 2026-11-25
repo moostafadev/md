@@ -13,7 +13,14 @@ import { TableEditor } from "./editors/TableEditor";
 import { VideoEditor } from "./editors/VideoEditor";
 import type { BlockBodyProps } from "./types";
 
-export function BlockBody({ block, onChange, dir, labels }: BlockBodyProps) {
+export function BlockBody({
+  block,
+  onChange,
+  dir,
+  labels,
+  focus,
+  paragraphKeys,
+}: BlockBodyProps) {
   switch (block.type) {
     case "heading":
       return (
@@ -31,6 +38,8 @@ export function BlockBody({ block, onChange, dir, labels }: BlockBodyProps) {
           onChange={onChange}
           dir={dir}
           labels={labels}
+          focus={focus}
+          keys={paragraphKeys}
         />
       );
     case "list":

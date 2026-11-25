@@ -16,6 +16,8 @@ export function BlockCard({
   total,
   dir,
   labels,
+  focus,
+  paragraphKeys,
   onChange,
   onMove,
   onDuplicate,
@@ -66,7 +68,14 @@ export function BlockCard({
         </div>
       </header>
 
-      <BlockBody block={block} onChange={onChange} dir={dir} labels={labels} />
+      <BlockBody
+        block={block}
+        onChange={onChange}
+        dir={dir}
+        labels={labels}
+        focus={focus}
+        paragraphKeys={paragraphKeys}
+      />
     </Card>
   );
 }

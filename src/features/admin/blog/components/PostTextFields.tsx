@@ -1,3 +1,4 @@
+import { FieldCounter } from "@/components/custom/field-counter";
 import { Input } from "@/components/custom/input";
 import { SlugField } from "@/components/custom/slug-field";
 import { Textarea } from "@/components/custom/textarea";
@@ -46,13 +47,21 @@ export function PostTextFields({ isEdit }: { isEdit: boolean }) {
           rules={slugRules}
         />
 
-        <Textarea<PostFormValues>
-          name="excerptAr"
-          rows={4}
-          label={content.excerptAr}
-          placeholder={content.excerptArPlaceholder}
-          rules={excerptRules}
-        />
+        <div className="flex flex-col gap-1">
+          <Textarea<PostFormValues>
+            name="excerptAr"
+            rows={4}
+            label={content.excerptAr}
+            placeholder={content.excerptArPlaceholder}
+            rules={excerptRules}
+          />
+          <FieldCounter<PostFormValues>
+            name="excerptAr"
+            min={BLOG_LIMITS.excerpt.min}
+            max={BLOG_LIMITS.excerpt.max}
+            className="self-end"
+          />
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -79,14 +88,22 @@ export function PostTextFields({ isEdit }: { isEdit: boolean }) {
           rules={slugRules}
         />
 
-        <Textarea<PostFormValues>
-          name="excerptEn"
-          dir="ltr"
-          rows={4}
-          label={content.excerptEn}
-          placeholder={content.excerptEnPlaceholder}
-          rules={excerptRules}
-        />
+        <div className="flex flex-col gap-1">
+          <Textarea<PostFormValues>
+            name="excerptEn"
+            dir="ltr"
+            rows={4}
+            label={content.excerptEn}
+            placeholder={content.excerptEnPlaceholder}
+            rules={excerptRules}
+          />
+          <FieldCounter<PostFormValues>
+            name="excerptEn"
+            min={BLOG_LIMITS.excerpt.min}
+            max={BLOG_LIMITS.excerpt.max}
+            className="self-end"
+          />
+        </div>
       </section>
     </div>
   );
