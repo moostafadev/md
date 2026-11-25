@@ -34,7 +34,7 @@ export function PrinciplesSection({ locale }: AboutSectionProps) {
                   className="flex h-full flex-col gap-3 md:gap-4 p-3 md:p-4"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex size-11 items-center justify-center border-2 border-(--edge) bg-accent text-primary">
+                    <span className="flex size-11 items-center justify-center border-2 border-edge bg-accent text-primary">
                       <Icon aria-hidden="true" className="size-5" />
                     </span>
 

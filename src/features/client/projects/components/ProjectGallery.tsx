@@ -20,7 +20,7 @@ export function ProjectGallery({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-(--edge) bg-secondary">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-edge bg-secondary">
         <Image
           src={active}
           alt={getAlt(index)}
@@ -41,7 +41,7 @@ export function ProjectGallery({
               className={`relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-2 transition-opacity ${
                 position === index
                   ? "border-primary"
-                  : "border-(--edge) opacity-70 hover:opacity-100"
+                  : "border-edge opacity-70 hover:opacity-100"
               }`}
             >
               <Image

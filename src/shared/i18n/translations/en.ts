@@ -150,14 +150,9 @@ const en = {
     title: "Blog",
     description:
       "A space for sharing practical ideas and experiences about building digital products and the web.",
-    status: "Coming soon",
-    comingSoon: "The first articles are in progress",
-    statusDescription:
-      "This space will feature practical content connected to projects, from the initial idea and user experience to implementation details.",
-    topicsTitle: "Topics you'll find here",
-    topicOne: "Building interfaces and user experiences",
-    topicTwo: "Product development decisions",
-    topicThree: "Lessons from project work",
+    minutes: "min read",
+    emptyTitle: "No published articles",
+    emptyDescription: "New articles will appear here after they are published from the admin panel.",
   },
 
   contact: {

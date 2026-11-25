@@ -1,12 +1,17 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { AdminPlaceholderPage } from "@/features/admin/placeholder";
-import { getAdminNavItem } from "@/features/admin/shell";
+import { BLOG_CONTENT, PostsPage } from "@/features/admin/blog";
+import { AdminLoading } from "@/features/admin/shell";
 
 export const metadata: Metadata = {
-  title: getAdminNavItem("blog").label,
+  title: BLOG_CONTENT.list.title,
 };
 
 export default function AdminBlog() {
-  return <AdminPlaceholderPage section="blog" />;
+  return (
+    <Suspense fallback={<AdminLoading />}>
+      <PostsPage />
+    </Suspense>
+  );
 }

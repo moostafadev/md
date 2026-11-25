@@ -43,7 +43,7 @@ function Layer({ x, y, depth, className, children }: LayerProps) {
 function Chip({ label, delay, dotClassName }: ChipProps) {
   return (
     <div
-      className="hero-float surface flex items-center gap-2 border-2 border-(--edge) px-3 py-1.5 text-xs font-semibold edge-shadow"
+      className="hero-float surface flex items-center gap-2 border-2 border-edge px-3 py-1.5 text-xs font-semibold edge-shadow"
       style={{ animationDelay: `${delay}ms` }}
     >
       <span className={`size-2 ${dotClassName}`} />
@@ -89,7 +89,7 @@ export function HeroVisual({ labels }: HeroVisualProps) {
         className="absolute inset-x-4 bottom-8 top-8 sm:inset-x-8"
       >
         <Card className="flex h-full flex-col overflow-hidden">
-          <div className="flex items-center gap-2 border-b-2 border-(--edge) bg-secondary px-3 py-2">
+          <div className="flex items-center gap-2 border-b-2 border-edge bg-secondary px-3 py-2">
             {WINDOW_DOTS.map((dot) => (
               <span key={dot} className={`size-2.5 ${dot}`} />
             ))}
@@ -126,15 +126,15 @@ export function HeroVisual({ labels }: HeroVisualProps) {
         </Card>
       </Layer>
 
-      <Layer x={x} y={y} depth={26} className="absolute -start-1 top-1">
+      <Layer x={x} y={y} depth={26} className="absolute -inset-s-1 top-1">
         <Chip label={labels.fast} delay={0} dotClassName="bg-success" />
       </Layer>
 
-      <Layer x={x} y={y} depth={22} className="absolute -end-1 top-1/2">
+      <Layer x={x} y={y} depth={22} className="absolute -inset-e-1 top-1/2">
         <Chip label={labels.seo} delay={900} dotClassName="bg-primary" />
       </Layer>
 
-      <Layer x={x} y={y} depth={30} className="absolute -start-2 bottom-2">
+      <Layer x={x} y={y} depth={30} className="absolute -inset-s-2 bottom-2">
         <Chip label={labels.bilingual} delay={1800} dotClassName="bg-warning" />
       </Layer>
     </motion.div>

@@ -82,19 +82,19 @@ export const TECH_CHIPS = [
   {
     label: "Next.js",
     dotClassName: "bg-foreground",
-    className: "-top-4 end-2 sm:-top-4 sm:end-4",
+    className: "-top-4 inset-e-2 sm:-top-4 sm:inset-e-4",
     delay: 0,
   },
   {
     label: "TypeScript",
     dotClassName: "bg-primary",
-    className: "-bottom-4 start-2 sm:-bottom-4 sm:start-6",
+    className: "-bottom-4 inset-s-2 sm:-bottom-4 sm:inset-s-6",
     delay: 900,
   },
   {
     label: "Prisma",
     dotClassName: "bg-success",
-    className: "-bottom-4 end-2 sm:-bottom-4 sm:end-8",
+    className: "-bottom-4 inset-e-2 sm:-bottom-4 sm:inset-e-8",
     delay: 1800,
   },
 ] as const;

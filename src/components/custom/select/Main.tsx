@@ -50,7 +50,7 @@ export default function Select<T extends FieldValues>({
                 type="button"
                 disabled={disabled}
                 onClick={() => setOpen((previous) => !previous)}
-                className={`flex h-10 w-full cursor-pointer items-center justify-between gap-2 border-2 border-(--edge) bg-card px-3 py-2 text-sm outline-none transition-all ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
+                className={`flex h-10 w-full cursor-pointer items-center justify-between gap-2 border-2 border-edge bg-card px-3 py-2 text-sm outline-none transition-all ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
                 aria-haspopup="listbox"
                 aria-expanded={open}
               >

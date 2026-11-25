@@ -89,7 +89,7 @@ export default function Input<T extends FieldValues>({
         </label>
       )}
       <div
-        className={`flex items-stretch border-2 border-(--edge) bg-card transition-colors focus-within:border-primary ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
+        className={`flex items-stretch border-2 border-edge bg-card transition-colors focus-within:border-primary ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
       >
         <input
           id={name}

@@ -12,7 +12,7 @@ export default function Card({
   return (
     <Component
       {...props}
-      className={`surface border-2 border-(--edge) ${shadow ? "card-shadow" : "shadow-none"} ${className}`}
+      className={`surface border-2 border-edge ${shadow ? "card-shadow" : "shadow-none"} ${className}`}
     >
       {children}
     </Component>

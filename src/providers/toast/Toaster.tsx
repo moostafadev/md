@@ -21,7 +21,7 @@ const config = {
 
 export default function Toaster({ toasts, removeToast, pauseToast, resumeToast }: ToasterProps) {
   return (
-    <div className="pointer-events-none fixed inset-x-3 top-3 z-[9999] flex flex-col gap-3 sm:inset-x-auto sm:end-4 sm:w-full sm:max-w-md md:bottom-4 md:top-auto">
+    <div className="pointer-events-none fixed inset-x-3 top-3 z-9999 flex flex-col gap-3 sm:inset-x-auto sm:inset-e-4 sm:w-full sm:max-w-md md:bottom-4 md:top-auto">
       {toasts.map((toast) => {
         const item = config[toast.type];
         const Icon = item.icon;

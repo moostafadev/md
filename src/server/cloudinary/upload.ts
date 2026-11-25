@@ -3,6 +3,8 @@ import { getCloudinary } from "./client";
 export type UploadedImage = {
   url: string;
   publicId: string;
+  width: number;
+  height: number;
 };
 
 export async function uploadImage(
@@ -26,7 +28,12 @@ export async function uploadImage(
             return;
           }
 
-          resolve({ url: result.secure_url, publicId: result.public_id });
+          resolve({
+            url: result.secure_url,
+            publicId: result.public_id,
+            width: result.width,
+            height: result.height,
+          });
         },
       )
       .end(buffer);

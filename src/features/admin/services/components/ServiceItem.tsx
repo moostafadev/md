@@ -37,7 +37,7 @@ export function ServiceItem({
   return (
     <Card as="article" className="flex flex-col gap-3 p-3 md:p-4">
       <div className="flex min-w-0 items-start gap-3 md:gap-4">
-        <div className="relative size-20 shrink-0 overflow-hidden border-2 border-(--edge) bg-secondary md:size-24">
+        <div className="relative size-20 shrink-0 overflow-hidden border-2 border-edge bg-secondary md:size-24">
           {service.imageUrl ? (
             <Image
               src={service.imageUrl}
@@ -55,7 +55,7 @@ export function ServiceItem({
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="break-words text-lg font-semibold">
+            <h2 className="wrap-break-word text-lg font-semibold">
               {service.titleAr}
             </h2>
             <Tag

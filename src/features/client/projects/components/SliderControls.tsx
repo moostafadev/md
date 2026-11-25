@@ -18,7 +18,7 @@ export function SliderControls({
     <>
       <span
         aria-live="polite"
-        className="absolute end-2 top-2 border border-border bg-card/80 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-foreground backdrop-blur-sm"
+        className="absolute inset-e-2 top-2 border border-border bg-card/80 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-foreground backdrop-blur-sm"
       >
         {index + 1} / {total}
       </span>
@@ -28,7 +28,7 @@ export function SliderControls({
           type="button"
           onClick={onPrev}
           aria-label={labels.previous}
-          className={`${ARROW} start-2`}
+          className={`${ARROW} inset-s-2`}
         >
           <ChevronLeft aria-hidden="true" className="size-3.5 rtl:rotate-180" />
         </button>
@@ -39,7 +39,7 @@ export function SliderControls({
           type="button"
           onClick={onNext}
           aria-label={labels.next}
-          className={`${ARROW} end-2`}
+          className={`${ARROW} inset-e-2`}
         >
           <ChevronRight
             aria-hidden="true"

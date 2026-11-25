@@ -22,7 +22,7 @@ export function StepProgress({ current, total, label }: StepProgressProps) {
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={current}
-        className="h-2 overflow-hidden border-2 border-(--edge) bg-card"
+        className="h-2 overflow-hidden border-2 border-edge bg-card"
       >
         <div
           className="h-full origin-left bg-primary transition-transform duration-300 ease-out rtl:origin-right"

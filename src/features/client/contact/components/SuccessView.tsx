@@ -114,7 +114,7 @@ export default function SuccessView({
               initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="surface relative flex flex-col items-center gap-3 border-2 border-(--edge) px-8 py-6 edge-shadow"
+              className="surface relative flex flex-col items-center gap-3 border-2 border-edge px-8 py-6 edge-shadow"
             >
               <m.div
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
@@ -144,7 +144,7 @@ export default function SuccessView({
                   damping: 16,
                   delay: 0.85,
                 }}
-                className="absolute -end-4 -top-4 flex size-9 items-center justify-center border-2 border-(--edge) bg-success text-success-foreground"
+                className="absolute -inset-e-4 -top-4 flex size-9 items-center justify-center border-2 border-edge bg-success text-success-foreground"
               >
                 <svg
                   viewBox="0 0 24 24"

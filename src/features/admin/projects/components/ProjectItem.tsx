@@ -41,7 +41,7 @@ export function ProjectItem({
   return (
     <Card as="article" className="flex flex-col gap-3 p-3 md:p-4">
       <div className="flex min-w-0 items-start gap-3 md:gap-4">
-        <div className="relative size-20 shrink-0 overflow-hidden border-2 border-(--edge) bg-secondary md:size-24">
+        <div className="relative size-20 shrink-0 overflow-hidden border-2 border-edge bg-secondary md:size-24">
           {cover ? (
             <Image
               src={cover.url}
@@ -59,7 +59,7 @@ export function ProjectItem({
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="break-words text-lg font-semibold">
+            <h2 className="wrap-break-word text-lg font-semibold">
               {project.titleAr}
             </h2>
             <Tag

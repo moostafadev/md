@@ -13,7 +13,7 @@ export function ProfileWindow() {
       className="relative mx-auto w-full max-w-md py-7 sm:py-5 md:max-w-none"
     >
       <Card className="flex flex-col overflow-hidden">
-        <div className="flex items-center gap-1.5 border-b-2 border-(--edge) bg-secondary px-2 py-2 sm:gap-2 sm:px-3">
+        <div className="flex items-center gap-1.5 border-b-2 border-edge bg-secondary px-2 py-2 sm:gap-2 sm:px-3">
           {WINDOW_DOTS.map((dot) => (
             <span key={dot} className={`size-2 shrink-0 sm:size-2.5 ${dot}`} />
           ))}

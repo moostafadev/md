@@ -19,7 +19,7 @@ function AccordionItem({
   const open = isOpen(value);
 
   return (
-    <div className={`surface overflow-hidden border-2 border-(--edge) ${className}`}>
+    <div className={`surface overflow-hidden border-2 border-edge ${className}`}>
       <button
         type="button"
         disabled={disabled}

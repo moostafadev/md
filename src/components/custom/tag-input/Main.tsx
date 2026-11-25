@@ -109,7 +109,7 @@ export default function TagInput<T extends FieldValues>({
 
             <div
               onClick={() => inputRef.current?.focus()}
-              className={`flex min-h-10 cursor-text flex-wrap items-center gap-2 border-2 border-(--edge) bg-card p-2 transition-colors focus-within:border-primary ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
+              className={`flex min-h-10 cursor-text flex-wrap items-center gap-2 border-2 border-edge bg-card p-2 transition-colors focus-within:border-primary ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
             >
               {tags.map((tag) => (
                 <span

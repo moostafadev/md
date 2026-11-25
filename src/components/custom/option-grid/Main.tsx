@@ -49,11 +49,11 @@ export default function OptionGrid<T extends FieldValues>({
                   className={`relative flex h-full cursor-pointer flex-col items-start gap-1 border-2 p-4 text-start transition-colors duration-200 ${
                     selected
                       ? "border-primary bg-primary/10"
-                      : "border-(--edge) bg-card hover:border-primary/50 hover:bg-primary/5"
+                      : "border-edge bg-card hover:border-primary/50 hover:bg-primary/5"
                   }`}
                 >
                   {selected && (
-                    <span className="absolute -end-1.5 -top-1.5 flex size-5 items-center justify-center bg-primary text-primary-foreground edge-shadow">
+                    <span className="absolute -inset-e-1.5 -top-1.5 flex size-5 items-center justify-center bg-primary text-primary-foreground edge-shadow">
                       <Check className="size-3" />
                     </span>
                   )}

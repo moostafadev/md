@@ -42,7 +42,7 @@ export default function Textarea<T extends FieldValues>({
         rows={rows}
         placeholder={placeholder}
         disabled={disabled}
-        className={`w-full resize-none border-2 border-(--edge) bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all disabled:cursor-not-allowed disabled:opacity-50 ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
+        className={`w-full resize-none border-2 border-edge bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all disabled:cursor-not-allowed disabled:opacity-50 ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
         {...register(name, rules)}
       />
       {errorMessage && (

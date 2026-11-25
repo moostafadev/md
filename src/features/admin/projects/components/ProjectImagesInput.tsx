@@ -73,7 +73,7 @@ export function ProjectImagesInput({
             <li
               key={image.key}
               className={`relative aspect-[16/10] overflow-hidden border-2 bg-secondary ${
-                isMain ? "border-primary" : "border-(--edge)"
+                isMain ? "border-primary" : "border-edge"
               }`}
             >
               <Image
@@ -90,7 +90,7 @@ export function ProjectImagesInput({
                   color="MAIN"
                   variant="solid"
                   size="xs"
-                  className="absolute start-1.5 top-1.5"
+                  className="absolute inset-s-1.5 top-1.5"
                 >
                   {content.imageMain}
                 </Tag>
@@ -131,7 +131,7 @@ export function ProjectImagesInput({
           <li>
             <label
               htmlFor={INPUT_ID}
-              className="flex aspect-[16/10] cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed border-(--edge) bg-card p-3 text-center text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              className="flex aspect-[16/10] cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed border-edge bg-card p-3 text-center text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
               <ImagePlus aria-hidden="true" className="size-6" />
               <span className="text-sm">{content.imageAdd}</span>

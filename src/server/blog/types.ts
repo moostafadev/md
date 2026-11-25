@@ -1,0 +1,99 @@
+import type { Block } from "@/shared/blog/blocks";
+import type { PostStatus, TermKind } from "@/shared/blog/constants";
+
+export type TermSource = {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  slug: string;
+};
+
+export type AdminTerm = TermSource & {
+  kind: TermKind;
+  active: boolean;
+};
+
+export type PublicTerm = {
+  id: string;
+  title: string;
+  slug: string;
+};
+
+export type PostCover = {
+  url: string;
+  width: number;
+  height: number;
+};
+
+export type AdminPost = {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  slugAr: string;
+  slugEn: string;
+  excerptAr: string;
+  excerptEn: string;
+  contentAr: Block[];
+  contentEn: Block[];
+  cover: PostCover | null;
+  categoryId: string | null;
+  tagIds: string[];
+  status: PostStatus;
+  featured: boolean;
+  publishedAt: string | null;
+  seoTitleAr: string | null;
+  seoTitleEn: string | null;
+  seoDescriptionAr: string | null;
+  seoDescriptionEn: string | null;
+  keywordsAr: string | null;
+  keywordsEn: string | null;
+};
+
+export type AdminPostSummary = {
+  id: string;
+  titleAr: string;
+  titleEn: string;
+  status: PostStatus;
+  featured: boolean;
+  publishedAt: string | null;
+  coverUrl: string | null;
+  categoryTitle: string | null;
+};
+
+export type PublicPostCard = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  cover: PostCover | null;
+  category: PublicTerm | null;
+  publishedAt: string;
+  readingMinutes: number;
+  featured: boolean;
+};
+
+export type PublicPost = PublicPostCard & {
+  content: Block[];
+  tags: PublicTerm[];
+  updatedAt: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  keywords: string | null;
+  slugs: { ar: string; en: string };
+};
+
+export type PublicPostLookup =
+  | { kind: "post"; post: PublicPost }
+  | { kind: "redirect"; slug: string };
+
+export type PostFilter = {
+  categorySlug?: string;
+  tagSlug?: string;
+};
+
+export type PostImageChange = {
+  file?: File;
+  remove: boolean;
+};
+
+export type MutationResult = "ok" | "notFound" | "slugTaken";

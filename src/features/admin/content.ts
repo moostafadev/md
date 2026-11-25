@@ -26,6 +26,8 @@ export const ADMIN_CONTENT = {
     breadcrumb: {
       create: "إضافة",
       edit: "تعديل",
+      categories: "التصنيفات",
+      tags: "الوسوم",
     },
   },
 

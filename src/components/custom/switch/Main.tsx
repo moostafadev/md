@@ -91,7 +91,7 @@ function SwitchUI({
           aria-checked={checked}
           disabled={disabled}
           onClick={onChange}
-          className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center border-2 border-(--edge) p-0.5 transition-[background-color,border-color,transform,box-shadow] duration-150 [--edge-shadow-size:3px] disabled:cursor-not-allowed disabled:opacity-50 ${
+          className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center border-2 border-edge p-0.5 transition-[background-color,border-color,transform,box-shadow] duration-150 [--edge-shadow-size:3px] disabled:cursor-not-allowed disabled:opacity-50 ${
             checked ? "bg-primary" : "bg-card"
           } ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
         >

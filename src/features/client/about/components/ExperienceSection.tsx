@@ -24,7 +24,7 @@ export function ExperienceSection({ locale }: AboutSectionProps) {
           />
         </Reveal>
 
-        <ol className="relative flex min-w-0 flex-col gap-3 md:gap-4 before:absolute before:inset-y-3 before:start-0 before:w-0.5 before:bg-linear-to-b before:from-primary before:to-border">
+        <ol className="relative flex min-w-0 flex-col gap-3 md:gap-4 before:absolute before:inset-y-3 before:inset-s-0 before:w-0.5 before:bg-linear-to-b before:from-primary before:to-border">
           {[
             {
               key: "frontend",
@@ -49,7 +49,7 @@ export function ExperienceSection({ locale }: AboutSectionProps) {
             >
               <span
                 aria-hidden="true"
-                className="absolute start-px top-7 size-3 border-2 border-(--edge) bg-primary ltr:-translate-x-1/2 rtl:translate-x-1/2"
+                className="absolute inset-s-px top-7 size-3 border-2 border-edge bg-primary ltr:-translate-x-1/2 rtl:translate-x-1/2"
               />
 
               <Reveal delay={index * 0.08}>
@@ -67,7 +67,7 @@ export function ExperienceSection({ locale }: AboutSectionProps) {
                       {entry.period}
                     </Tag>
 
-                    <h3 className="break-words text-lg leading-snug font-semibold sm:text-xl md:text-2xl">
+                    <h3 className="wrap-break-word text-lg leading-snug font-semibold sm:text-xl md:text-2xl">
                       {entry.title}
                     </h3>
 
@@ -83,7 +83,7 @@ export function ExperienceSection({ locale }: AboutSectionProps) {
                         className="flex min-w-0 items-start gap-2 md:gap-3"
                       >
                         <Check className="mt-2 size-3.5 shrink-0 text-primary" />
-                        <span className="min-w-0 break-words text-sm leading-6 text-muted-foreground sm:leading-7 md:text-base">
+                        <span className="min-w-0 wrap-break-word text-sm leading-6 text-muted-foreground sm:leading-7 md:text-base">
                           {item}
                         </span>
                       </li>

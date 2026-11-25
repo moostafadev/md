@@ -7,6 +7,8 @@ import type { AdminNavKey } from "./types";
 const SUBPAGE_LABELS: Record<string, string> = {
   new: ADMIN_CONTENT.shell.breadcrumb.create,
   edit: ADMIN_CONTENT.shell.breadcrumb.edit,
+  categories: ADMIN_CONTENT.shell.breadcrumb.categories,
+  tags: ADMIN_CONTENT.shell.breadcrumb.tags,
 };
 
 export function isActiveRoute(pathname: string, href: string) {

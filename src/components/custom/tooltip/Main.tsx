@@ -174,7 +174,7 @@ export default function Tooltip({
             left: position?.left ?? 0,
             visibility: position ? "visible" : "hidden",
           }}
-          className={`z-[9999] max-w-64 border border-border bg-card px-2.5 py-1.5 text-center text-xs font-medium text-foreground transition-[opacity,transform] duration-150 ${isOpen ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"} ${className}`}
+          className={`z-9999 max-w-64 border border-border bg-card px-2.5 py-1.5 text-center text-xs font-medium text-foreground transition-[opacity,transform] duration-150 ${isOpen ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"} ${className}`}
         >
           {content}
           <span aria-hidden="true" className={`absolute size-2 rotate-45 border-border bg-card ${arrowPositions[resolvedSide]}`} />

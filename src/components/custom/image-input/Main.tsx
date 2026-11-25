@@ -53,7 +53,7 @@ export default function ImageInput<T extends FieldValues>({
         </label>
       )}
       <div
-        className={`relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-2 border-dashed border-(--edge) bg-card ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
+        className={`relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-2 border-dashed border-edge bg-card ${shadow ? "field-shadow" : ""} ${error ? "border-danger!" : ""}`}
       >
         {preview ? (
           <>
@@ -74,7 +74,7 @@ export default function ImageInput<T extends FieldValues>({
               color="NEUTRAL"
               onClick={clear}
               aria-label={removeLabel}
-              className="absolute end-2 top-2 size-8"
+              className="absolute inset-e-2 top-2 size-8"
             >
               <X className="size-4" />
             </Button>

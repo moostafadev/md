@@ -1,15 +1,14 @@
-import { Accordion, AccordionItem } from "@/components/custom/accordion";
-import { Badge } from "@/components/custom/badge";
 import { Card } from "@/components/custom/card";
 import { PageHeading } from "@/features/client/PageHeading";
-import { Tag } from "@/components/custom/tag";
+import { getPublicPosts } from "@/server/blog/queries";
 import { getT } from "@/shared/i18n/dictionaries";
 
+import { PostCard } from "./components/PostCard";
 import type { BlogPageProps } from "./types";
 
-export function BlogPage({ locale }: BlogPageProps) {
+export async function BlogPage({ locale }: BlogPageProps) {
   const t = getT(locale);
-  const topics = [t.blog.topicOne, t.blog.topicTwo, t.blog.topicThree];
+  const posts = await getPublicPosts(locale);
 
   return (
     <main className="container flex flex-1 flex-col gap-4 py-6 md:gap-6 md:py-8">
@@ -19,41 +18,28 @@ export function BlogPage({ locale }: BlogPageProps) {
         description={t.blog.description}
       />
 
-      <Card className="flex flex-col gap-3 md:gap-4 p-3 md:p-4">
-        <div className="flex flex-col gap-3 md:gap-4">
-          <Badge tone="neutral" pulse={false} animate={false}>
-            {t.blog.status}
-          </Badge>
-          <h2 className="text-2xl font-semibold">{t.blog.comingSoon}</h2>
+      {posts.length > 0 ? (
+        <section
+          aria-label={t.blog.title}
+          className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3"
+        >
+          {posts.map((post, index) => (
+            <PostCard
+              key={post.id}
+              post={post}
+              locale={locale}
+              priority={index === 0}
+            />
+          ))}
+        </section>
+      ) : (
+        <Card className="flex flex-col items-start gap-3 p-4 md:p-5">
+          <h2 className="text-xl font-semibold">{t.blog.emptyTitle}</h2>
           <p className="max-w-2xl leading-8 text-muted-foreground">
-            {t.blog.statusDescription}
+            {t.blog.emptyDescription}
           </p>
-        </div>
-
-        <div className="flex flex-col gap-3 md:gap-4">
-          <h3 className="text-sm font-semibold">{t.blog.topicsTitle}</h3>
-          <Accordion allowMultiple>
-            {topics.map((topic, index) => (
-              <AccordionItem
-                key={topic}
-                value={`topic-${index}`}
-                trigger={
-                  <span className="flex items-center gap-3 text-sm">
-                    <Tag color="MAIN" variant="soft" size="xs">
-                      0{index + 1}
-                    </Tag>
-                    <span>{topic}</span>
-                  </span>
-                }
-              >
-                <p className="px-4 py-3 text-sm leading-7 text-muted-foreground">
-                  {topic}
-                </p>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </Card>
+        </Card>
+      )}
     </main>
   );
 }
