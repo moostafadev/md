@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { getAuthorStyle } from "@/server/blog/ai-settings";
 import type { GenerateInput } from "@/shared/ai/schema";
 import { BLOG_LIMITS } from "@/shared/blog/constants";
@@ -19,6 +21,7 @@ export async function generateArticle(
     loadTerms(),
     getAuthorStyle(),
   ]);
+
   const style = [
     authorStyle.style,
     ...authorStyle.samples.map(
@@ -28,18 +31,20 @@ export async function generateArticle(
     .filter(Boolean)
     .join("\n\n");
 
+  const variationSeed = randomUUID();
+
   const raw = await requestJson(
     {
       system: buildSystem(style),
-      prompt: buildGeneratePrompt(input, categories, tags),
-      temperature: 0.7,
-      thinkingLevel: "low",
-      timeoutMs: 60_000,
+      prompt: buildGeneratePrompt(input, categories, tags, variationSeed),
+      temperature: 0.95,
+      timeoutMs: 180_000,
       maxOutputTokens: {
-        short: 8192,
-        medium: 12288,
-        long: 16000,
+        short: 20000,
+        medium: 30000,
+        long: 40000,
       }[input.length],
+      model: input.length === "long" ? "longArticle" : "article",
     },
     articleOutputSchema,
   );

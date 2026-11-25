@@ -58,19 +58,56 @@ export function buildGeneratePrompt(
   input: GenerateInput,
   categories: TermOption[],
   tags: TermOption[],
+  variationSeed = "",
 ) {
+  const architectures = [
+    "Question-led: open with the central question, then answer it through contrasting approaches.",
+    "Problem-solution: begin from a realistic pain point, diagnose it, then build toward a solution.",
+    "Scenario-led: start from a believable use case or decision, then introduce concepts as the scenario unfolds.",
+    "Principle-first: establish the main idea, explain the why, then demonstrate practical applications.",
+    "Comparison-led: frame the topic around trade-offs and use a table or side-by-side sections.",
+    "Build-through-example: introduce a small concrete example early and expand it across the article.",
+    "Debunk-or-challenge: challenge a common assumption respectfully, then provide a more accurate mental model.",
+    "Timeline-or-process: organize the explanation as stages, decisions, or evolution over time.",
+  ];
+  const openings = [
+    "Use a sharp observation.",
+    "Use a short concrete situation.",
+    "Use a counterintuitive question.",
+    "Use a direct statement followed by the reason it matters.",
+  ];
+  const seedNumber = Array.from(variationSeed).reduce(
+    (total, character) => (total + character.charCodeAt(0) * 31) >>> 0,
+    0,
+  );
+  const architecture =
+    architectures[seedNumber % architectures.length] ?? architectures[0];
+  const opening =
+    openings[(seedNumber >>> 3) % openings.length] ?? openings[0];
+
   return `Write one complete blog article in BOTH Arabic and English.
 Topic: ${input.topic}
 ${input.notes ? `Author notes: ${input.notes}\n` : ""}Target length: about ${LENGTH_WORDS[input.length]} words per language.
 
 ${BLOCK_SPEC}
 
-Structure rules:
-- Start with an intro paragraph, then sections using h2 (and h3 when needed). Never use h1.
-- Mix block types naturally: lists, a table or callout when useful, and correct minimal code blocks for technical content.
-- Add 1 to 3 image placeholders where a screenshot, diagram or illustration would genuinely help. Write alt text and caption in the article language.
-- Finish with a short conclusion, a short faq, and one cta block at the very end.
-- Arabic and English versions cover the same ideas but are each written naturally.
+Creative variation brief:
+- Variation ID: ${variationSeed || "default"}
+- Narrative architecture for this request: ${architecture}
+- Opening style: ${opening}
+- Do not reproduce the same introduction, section order, paragraph rhythm, or example pattern as previous articles.
+- Choose a different heading style and section progression from the topic's obvious or most expected outline.
+- Vary emphasis: for example, lead with reasoning, a use case, a trade-off, or a failure mode where appropriate.
+- Make the Arabic and English versions naturally independent: they may have different openings and slightly different section sequencing while preserving the same core facts.
+- H2 sections are required where useful, but do not force an identical sequence of heading, paragraph, list, and code blocks. Build the structure around the chosen narrative architecture.
+- Use h3 only when it creates genuine clarity.
+- Mix block types only where they improve the reader's understanding; do not rotate through a mandatory list, table, and code block in every article.
+- Add 0 to 3 image placeholders. Add them only when a diagram, screenshot, or illustration would genuinely help.
+- Never include an H1. Never end by mechanically repeating the introduction.
+- End naturally with a concise conclusion, followed by a short FAQ and exactly one CTA block.
+- Avoid repetitive phrases such as "in this article", "let us explore", "in conclusion", and "it is important to remember".
+- Do not follow a predictable heading pattern such as "What is X", "How X works", "Benefits", "Limitations", "Conclusion".
+- Prefer technical accuracy and useful detail over a generic, encyclopedic tone.
 
 Taxonomy (use ids from these lists only, otherwise empty):
 Categories: ${JSON.stringify(categories)}

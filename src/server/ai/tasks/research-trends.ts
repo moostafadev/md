@@ -4,7 +4,7 @@ import { TREND_RESEARCH_MODE } from "@/server/blog/ai-settings";
 import { prisma } from "@/server/db/prisma";
 
 import { AiError } from "../errors";
-import { researchTrendsWithTavilyAndGeminiFilter } from "../providers/trend-research";
+import { researchTrendsWithTavilyAndOpenRouterFilter } from "../providers/trend-research";
 
 function getResearchDate() {
   const parts = new Intl.DateTimeFormat("en", {
@@ -122,9 +122,7 @@ export async function researchBlogTrends(searchFocus?: string) {
   const researchDate = getResearchDate();
   const normalizedFocus = searchFocus?.trim().replace(/\s+/g, " ");
   const focusHash = normalizedFocus
-    ? createHash("sha256")
-        .update(normalizedFocus.toLowerCase())
-        .digest("hex")
+    ? createHash("sha256").update(normalizedFocus.toLowerCase()).digest("hex")
     : null;
   const dayKey = focusHash ? `${researchDate}:${focusHash}` : researchDate;
   const cached = await getCompletedResearch(dayKey);
@@ -142,7 +140,7 @@ export async function researchBlogTrends(searchFocus?: string) {
   }
 
   try {
-    const results = await researchTrendsWithTavilyAndGeminiFilter(
+    const results = await researchTrendsWithTavilyAndOpenRouterFilter(
       researchDate,
       normalizedFocus,
     );

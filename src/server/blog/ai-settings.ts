@@ -1,7 +1,7 @@
 import { prisma } from "@/server/db/prisma";
 
 export const AUTHOR_STYLE_KEY = "author";
-export const TREND_RESEARCH_MODE = "tavily-gemini-filter-v2";
+export const TREND_RESEARCH_MODE = "tavily-openrouter-filter-v1";
 
 export async function getAuthorStyle() {
   const settings = await prisma.blogAiSettings.findUnique({
@@ -12,9 +12,10 @@ export async function getAuthorStyle() {
   return settings ?? { style: "", samples: [] };
 }
 
-export async function saveAuthorStyle(
-  input: { style: string; samples: string[] },
-) {
+export async function saveAuthorStyle(input: {
+  style: string;
+  samples: string[];
+}) {
   return prisma.blogAiSettings.upsert({
     where: { key: AUTHOR_STYLE_KEY },
     create: { key: AUTHOR_STYLE_KEY, ...input },

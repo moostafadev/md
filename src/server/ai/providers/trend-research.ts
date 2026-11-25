@@ -5,7 +5,7 @@ import { requestJson } from "../request";
 
 const TAVILY_ENDPOINT = "https://api.tavily.com/search";
 const SEARCH_TIMEOUT_MS = 25_000;
-const GEMINI_FILTER_TIMEOUT_MS = 30_000;
+const OPENROUTER_FILTER_TIMEOUT_MS = 30_000;
 const MAX_SELECTED_RESULTS = 5;
 
 const tavilyResponseSchema = z.object({
@@ -32,11 +32,7 @@ async function readError(response: Response) {
   return body.slice(0, 500);
 }
 
-async function searchWeb(
-  apiKey: string,
-  date: string,
-  searchFocus?: string,
-) {
+async function searchWeb(apiKey: string, date: string, searchFocus?: string) {
   let response: Response;
 
   try {
@@ -98,12 +94,12 @@ async function searchWeb(
   return parsed.data.results;
 }
 
-async function filterResultsWithGemini(
+async function filterResultsWithOpenRouter(
   results: Awaited<ReturnType<typeof searchWeb>>,
   searchFocus?: string,
 ) {
   const selectedResultCount = Math.min(MAX_SELECTED_RESULTS, results.length);
-  const geminiFilterSchema = z.object({
+  const selectionSchema = z.object({
     selectedIndexes: z
       .array(z.number().int().nonnegative())
       .length(selectedResultCount),
@@ -130,9 +126,9 @@ async function filterResultsWithGemini(
       prompt,
       temperature: 0,
       maxOutputTokens: 512,
-      timeoutMs: GEMINI_FILTER_TIMEOUT_MS,
+      timeoutMs: OPENROUTER_FILTER_TIMEOUT_MS,
     },
-    geminiFilterSchema,
+    selectionSchema,
   );
   const selectedIndexes = new Set(selection.selectedIndexes);
 
@@ -146,7 +142,7 @@ async function filterResultsWithGemini(
   return results.filter((_, index) => selectedIndexes.has(index));
 }
 
-export async function researchTrendsWithTavilyAndGeminiFilter(
+export async function researchTrendsWithTavilyAndOpenRouterFilter(
   date: string,
   searchFocus?: string,
 ) {
@@ -154,10 +150,10 @@ export async function researchTrendsWithTavilyAndGeminiFilter(
   const results = await searchWeb(tavilyApiKey, date, searchFocus);
 
   try {
-    return await filterResultsWithGemini(results, searchFocus);
+    return await filterResultsWithOpenRouter(results, searchFocus);
   } catch (error) {
     console.warn(
-      "Gemini failed to filter Tavily results; returning all search results",
+      "OpenRouter failed to filter Tavily results; returning all search results",
       error,
     );
     return results;
