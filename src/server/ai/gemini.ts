@@ -73,18 +73,80 @@ const errorSchema = z.object({
     .optional(),
 });
 
-function getConfig() {
+async function getAvailableModels(apiKey: string): Promise<string[]> {
+  try {
+    const response = await fetch(`${ENDPOINT}?pageSize=100`, {
+      headers: { "x-goog-api-key": apiKey },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+
+    if (!response.ok) return [];
+
+    const data = z
+      .object({
+        models: z
+          .array(
+            z.object({
+              name: z.string(),
+              supportedGenerationMethods: z.array(z.string()).optional(),
+            }),
+          )
+          .optional(),
+      })
+      .safeParse(await response.json().catch(() => null));
+
+    if (!data.success) return [];
+
+    return (data.data.models ?? [])
+      .filter((model) =>
+        model.supportedGenerationMethods?.includes("generateContent"),
+      )
+      .map((model) => model.name.replace(/^models\//, ""));
+  } catch {
+    return [];
+  }
+}
+
+async function getConfig() {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const model = process.env.GEMINI_MODEL?.trim();
 
-  if (!apiKey || !model) throw new AiError("config");
+  if (!apiKey) throw new AiError("config");
 
-  const fallbacks = (process.env.GEMINI_FALLBACK_MODELS ?? "")
-    .split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
+  const configured = [
+    process.env.GEMINI_MODEL?.trim(),
+    ...(process.env.GEMINI_FALLBACK_MODELS ?? "")
+      .split(",")
+      .map((item) => item.trim()),
+  ].filter((item): item is string => Boolean(item));
 
-  return { apiKey, models: [...new Set([model, ...fallbacks])] };
+  const stableFallbacks = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+  ];
+
+  const discovered = await getAvailableModels(apiKey);
+  const preferred = discovered.filter((model) =>
+    /^gemini-\d/.test(model) &&
+    /(?:flash-lite|flash)(?:-|$)/.test(model),
+  );
+
+  const models = [...new Set([
+    ...configured,
+    ...preferred,
+    ...stableFallbacks,
+  ])];
+
+  if (discovered.length > 0) {
+    return {
+      apiKey,
+      models: models.filter((model) => discovered.includes(model)),
+    };
+  }
+
+  return { apiKey, models };
 }
 
 function wait(ms: number) {
@@ -192,7 +254,12 @@ function toError(
   return new AiError("failed");
 }
 
-const SWITCHABLE_CODES = new Set(["unavailable", "timeout", "model"]);
+const SWITCHABLE_CODES = new Set([
+  "unavailable",
+  "timeout",
+  "model",
+  "rate",
+]);
 
 export type GroundingSource = {
   title: string;
@@ -236,7 +303,7 @@ async function generate({
   thinkingLevel,
   timeoutMs = TIMEOUT_MS,
 }: GeminiRequest): Promise<{ text: string; sources: GroundingSource[] }> {
-  const { apiKey, models } = getConfig();
+  const { apiKey, models } = await getConfig();
   let lastError = new AiError("failed");
 
   for (const [index, model] of models.entries()) {
