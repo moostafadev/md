@@ -14,6 +14,10 @@ export type AiPanelProps = {
   blocksAr: BlocksState;
   blocksEn: BlocksState;
   options: PostFormOptions;
+  initialPrompt?: {
+    topic: string;
+    notes: string;
+  };
 };
 
 export type AiTabProps = AiPanelProps;

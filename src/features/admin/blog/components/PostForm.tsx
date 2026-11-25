@@ -32,7 +32,7 @@ import { PostPublishingFields } from "./PostPublishingFields";
 import { PostSeoFields } from "./PostSeoFields";
 import { PostTextFields } from "./PostTextFields";
 
-export function PostForm({ post, options }: PostFormProps) {
+export function PostForm({ post, options, initialPrompt }: PostFormProps) {
   const content = BLOG_CONTENT.form;
   const router = useRouter();
   const { toast } = useToast();
@@ -135,6 +135,7 @@ export function PostForm({ post, options }: PostFormProps) {
           blocksAr={blocksAr}
           blocksEn={blocksEn}
           options={options}
+          initialPrompt={initialPrompt}
         />
 
         <PostTextFields isEdit={isEdit} />

@@ -8,7 +8,12 @@ export type AiErrorCode =
   | "invalid"
   | "request"
   | "timeout"
+  | "noSources"
   | "unavailable"
+  | "trendConfig"
+  | "trendSearchRate"
+  | "trendUnavailable"
+  | "inProgress"
   | "failed";
 
 export class AiError extends Error {

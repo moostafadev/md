@@ -47,6 +47,10 @@ export type PostFormOptions = {
 export type PostFormProps = {
   post?: AdminPost;
   options: PostFormOptions;
+  initialPrompt?: {
+    topic: string;
+    notes: string;
+  };
 };
 
 export type PostsListProps = {

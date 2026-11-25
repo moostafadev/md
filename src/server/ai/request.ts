@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
 import { AiError } from "./errors";
-import { generateJson } from "./gemini";
+import { generateGroundedJson, generateJson } from "./gemini";
 import type { GeminiRequest } from "./gemini";
 
 const MAX_ATTEMPTS = 2;
@@ -40,4 +40,30 @@ export async function requestJson<T>(
   }
 
   throw lastError;
+}
+
+export async function requestGroundedJson<T>(
+  request: GeminiRequest,
+  schema: z.ZodType<T>,
+): Promise<{ data: T; sources: { title: string; uri: string }[] }> {
+  const result = await generateGroundedJson(request);
+  let value: unknown;
+
+  try {
+    value = JSON.parse(
+      result.text
+        .trim()
+        .replace(/^```(?:json)?\s*/i, "")
+        .replace(/\s*```$/, ""),
+    );
+  } catch {
+    throw new AiError("invalid");
+  }
+
+  const parsed = schema.safeParse(value);
+
+  if (!parsed.success) throw new AiError("invalid");
+  if (result.sources.length === 0) throw new AiError("noSources");
+
+  return { data: parsed.data, sources: result.sources };
 }

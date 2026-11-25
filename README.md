@@ -12,6 +12,16 @@ npm run dev
 Run `npm run lint` to lint the project and `npm run build` to create a production
 build.
 
+## Blog trend research
+
+The admin page at `/admin/blog/ideas` runs trend research on demand. To trigger
+the same job from an external scheduler, set a private `CRON_SECRET` and send a
+`GET` or `POST` request to `/api/cron/blog-trends` with
+`Authorization: Bearer <CRON_SECRET>`. No automatic schedule is enabled.
+
+Trend discovery uses Gemini Google Search grounding and public web results; it
+does not read private social feeds or bypass platform access restrictions.
+
 ## Project Structure
 
 ```text

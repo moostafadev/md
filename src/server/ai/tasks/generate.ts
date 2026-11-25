@@ -1,3 +1,4 @@
+import { getAuthorStyle } from "@/server/blog/ai-settings";
 import type { GenerateInput } from "@/shared/ai/schema";
 import { BLOG_LIMITS } from "@/shared/blog/constants";
 import { slugify } from "@/shared/blog/slug";
@@ -14,11 +15,22 @@ import type { GeneratedArticle } from "../types";
 export async function generateArticle(
   input: GenerateInput,
 ): Promise<GeneratedArticle> {
-  const { categories, tags } = await loadTerms();
+  const [{ categories, tags }, authorStyle] = await Promise.all([
+    loadTerms(),
+    getAuthorStyle(),
+  ]);
+  const style = [
+    authorStyle.style,
+    ...authorStyle.samples.map(
+      (sample, index) => `Writing sample ${index + 1}:\n${sample}`,
+    ),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   const raw = await requestJson(
     {
-      system: buildSystem(),
+      system: buildSystem(style),
       prompt: buildGeneratePrompt(input, categories, tags),
       temperature: 0.7,
       thinkingLevel: "low",

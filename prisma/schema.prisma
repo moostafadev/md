@@ -61,6 +61,12 @@ type ProductImage {
   isMain   Boolean
 }
 
+type BlogTrendSource {
+  title String
+  uri   String
+  score Float?
+}
+
 model Product {
   id               String         @id @default(auto()) @map("_id") @db.ObjectId
   titleAr          String
@@ -154,4 +160,42 @@ model Post {
   @@index([status, publishedAt])
   @@index([categoryId])
   @@index([featured])
+}
+
+model BlogAiSettings {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  key       String   @unique @default("author")
+  style     String   @default("")
+  samples   String[] @default([])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogTrendIdea {
+  id         String            @id @default(auto()) @map("_id") @db.ObjectId
+  titleAr    String
+  titleEn    String
+  summaryAr  String
+  summaryEn  String
+  sources    BlogTrendSource[]
+  researchId String
+  position   Int               @default(0)
+  createdAt  DateTime          @default(now())
+
+  @@index([researchId, position])
+  @@index([createdAt])
+}
+
+model BlogTrendResearch {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  dayKey         String    @unique
+  lockToken      String
+  sourceProvider String?
+  researchId     String?
+  count          Int       @default(0)
+  lockedAt       DateTime  @default(now())
+  completedAt    DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([completedAt, lockedAt])
 }

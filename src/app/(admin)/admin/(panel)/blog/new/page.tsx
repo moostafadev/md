@@ -8,10 +8,24 @@ export const metadata: Metadata = {
   title: BLOG_CONTENT.form.createTitle,
 };
 
-export default function AdminPostNew() {
+async function AdminPostNewContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ ideaId?: string }>;
+}) {
+  const { ideaId } = await searchParams;
+
+  return <PostCreatePage ideaId={ideaId} />;
+}
+
+export default function AdminPostNew({
+  searchParams,
+}: {
+  searchParams: Promise<{ ideaId?: string }>;
+}) {
   return (
     <Suspense fallback={<AdminLoading />}>
-      <PostCreatePage />
+      <AdminPostNewContent searchParams={searchParams} />
     </Suspense>
   );
 }

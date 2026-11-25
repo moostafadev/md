@@ -5,6 +5,7 @@ import { AiError } from "./errors";
 export type GeminiRequest = {
   system: string;
   prompt: string;
+  googleSearch?: boolean;
   temperature?: number;
   maxOutputTokens?: number;
   thinkingLevel?: "minimal" | "low" | "medium" | "high";
@@ -34,6 +35,22 @@ const responseSchema = z.object({
     .array(
       z.object({
         finishReason: z.string().optional(),
+        groundingMetadata: z
+          .object({
+            groundingChunks: z
+              .array(
+                z.object({
+                  web: z
+                    .object({
+                      uri: z.string().optional(),
+                      title: z.string().optional(),
+                    })
+                    .optional(),
+                }),
+              )
+              .optional(),
+          })
+          .optional(),
         content: z
           .object({
             parts: z
@@ -121,6 +138,7 @@ async function fetchModel(
     }
 
     if (
+      response.status === 429 ||
       !RETRYABLE_STATUSES.has(response.status) ||
       attempt >= MAX_RETRIES_PER_MODEL
     ) {
@@ -174,16 +192,50 @@ function toError(
   return new AiError("failed");
 }
 
-const SWITCHABLE_CODES = new Set(["unavailable", "timeout", "model", "rate"]);
+const SWITCHABLE_CODES = new Set(["unavailable", "timeout", "model"]);
+
+export type GroundingSource = {
+  title: string;
+  uri: string;
+};
 
 export async function generateJson({
   system,
   prompt,
+  googleSearch = false,
   temperature = 0.7,
   maxOutputTokens = 8192,
   thinkingLevel,
   timeoutMs = TIMEOUT_MS,
 }: GeminiRequest): Promise<string> {
+  const result = await generate({
+    system,
+    prompt,
+    googleSearch,
+    temperature,
+    maxOutputTokens,
+    thinkingLevel,
+    timeoutMs,
+  });
+
+  return result.text;
+}
+
+export async function generateGroundedJson(
+  request: GeminiRequest,
+): Promise<{ text: string; sources: GroundingSource[] }> {
+  return generate({ ...request, googleSearch: true });
+}
+
+async function generate({
+  system,
+  prompt,
+  googleSearch = false,
+  temperature = 0.7,
+  maxOutputTokens = 8192,
+  thinkingLevel,
+  timeoutMs = TIMEOUT_MS,
+}: GeminiRequest): Promise<{ text: string; sources: GroundingSource[] }> {
   const { apiKey, models } = getConfig();
   let lastError = new AiError("failed");
 
@@ -191,6 +243,7 @@ export async function generateJson({
     const requestBody = JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
+      ...(googleSearch ? { tools: [{ googleSearch: {} }] } : {}),
       generationConfig: {
         temperature,
         maxOutputTokens,
@@ -232,19 +285,35 @@ export async function generateJson({
       if (data.data.promptFeedback?.blockReason) throw new AiError("blocked");
 
       const candidate = data.data.candidates?.[0];
-      const reason = candidate?.finishReason ?? "";
+      if (!candidate) throw new AiError("failed");
+
+      const reason = candidate.finishReason ?? "";
 
       if (reason === "MAX_TOKENS") throw new AiError("truncated");
 
       if (BLOCKED_REASONS.has(reason)) throw new AiError("blocked");
 
       const text =
-        candidate?.content?.parts?.map((part) => part.text ?? "").join("") ??
-        "";
+        candidate.content?.parts?.map((part) => part.text ?? "").join("") ?? "";
 
       if (!text.trim()) throw new AiError("failed");
 
-      return text;
+      const sourceMap = new Map<string, GroundingSource>();
+
+      for (const chunk of candidate.groundingMetadata?.groundingChunks ?? []) {
+        const uri = chunk.web?.uri;
+
+        if (!uri?.startsWith("https://")) continue;
+
+        sourceMap.set(uri, {
+          uri,
+          title: chunk.web?.title?.trim() || uri,
+        });
+
+        if (sourceMap.size >= 20) break;
+      }
+
+      return { text, sources: [...sourceMap.values()] };
     } catch (error) {
       if (!(error instanceof AiError)) throw error;
 

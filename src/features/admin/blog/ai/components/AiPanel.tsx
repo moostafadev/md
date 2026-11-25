@@ -41,7 +41,11 @@ export function AiPanel(props: AiPanelProps) {
       />
 
       <div hidden={tab !== "generate"}>
-        <GenerateTab {...props} />
+        <GenerateTab
+          {...props}
+          initialTopic={props.initialPrompt?.topic}
+          initialNotes={props.initialPrompt?.notes}
+        />
       </div>
       <div hidden={tab !== "translate"}>
         <TranslateTab {...props} />

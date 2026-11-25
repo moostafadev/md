@@ -5,7 +5,8 @@ import { useFormContext } from "react-hook-form";
 
 import { Button } from "@/components/custom/button";
 import { useToast } from "@/providers/toast";
-import { ARTICLE_LENGTHS } from "@/shared/ai/constants";
+import { AI_LIMITS, ARTICLE_LENGTHS } from "@/shared/ai/constants";
+import { countWords } from "@/shared/ai/count-words";
 import type { ArticleLength } from "@/shared/ai/constants";
 
 import { AreaField, SelectField } from "../../builder/fields";
@@ -19,29 +20,43 @@ import { ArticlePreview } from "./ArticlePreview";
 import { PreviewActions } from "./PreviewActions";
 import { TaskStatus } from "./TaskStatus";
 
-export function GenerateTab({ blocksAr, blocksEn, options }: AiTabProps) {
+type GenerateTabProps = AiTabProps & {
+  initialTopic?: string;
+  initialNotes?: string;
+};
+
+export function GenerateTab({
+  blocksAr,
+  blocksEn,
+  options,
+  initialTopic = "",
+  initialNotes = "",
+}: GenerateTabProps) {
   const content = AI_CONTENT.generate;
   const { toast } = useToast();
   const { getValues, setValue } = useFormContext<PostFormValues>();
-  const [topic, setTopic] = useState("");
-  const [notes, setNotes] = useState("");
+  const [topic, setTopic] = useState(initialTopic);
+  const [notes, setNotes] = useState(initialNotes);
   const [length, setLength] = useState<ArticleLength>("medium");
   const [replaces, setReplaces] = useState(false);
-  const task = useAiTask(generateArticleAction);
+  const notesWordCount = countWords(notes);
+  const notesExceedLimit = notesWordCount > AI_LIMITS.notes.maxWords;
+  const { data, error, pending, run, reset } =
+    useAiTask(generateArticleAction);
 
   const handleRun = () => {
     setReplaces(
       blocksAr.blocks.length + blocksEn.blocks.length > 0 ||
         Boolean(getValues("titleAr").trim() || getValues("titleEn").trim()),
     );
-    task.run({ topic, notes, length });
+    run({ topic, notes, length });
   };
 
   const handleApply = () => {
-    if (!task.data) return;
+    if (!data) return;
 
-    applyArticle(task.data, setValue, blocksAr, blocksEn);
-    task.reset();
+    applyArticle(data, setValue, blocksAr, blocksEn);
+    reset();
     toast.success(AI_CONTENT.applied);
   };
 
@@ -59,9 +74,16 @@ export function GenerateTab({ blocksAr, blocksEn, options }: AiTabProps) {
         label={content.notes}
         value={notes}
         placeholder={content.notesPlaceholder}
+        maxLength={AI_LIMITS.notes.maxChars}
         className="min-h-20"
         onChange={setNotes}
       />
+      <p
+        className={`-mt-3 text-xs ${notesExceedLimit ? "text-danger" : "text-muted-foreground"}`}
+        aria-live="polite"
+      >
+        {content.notesWordCount.replace("{count}", String(notesWordCount))}
+      </p>
 
       <div className="max-w-xs">
         <SelectField
@@ -80,8 +102,8 @@ export function GenerateTab({ blocksAr, blocksEn, options }: AiTabProps) {
           type="button"
           color="MAIN"
           shadow
-          loading={task.pending}
-          disabled={topic.trim().length < 3}
+          loading={pending}
+          disabled={topic.trim().length < 3 || notesExceedLimit}
           onClick={handleRun}
         >
           {content.submit}
@@ -89,19 +111,19 @@ export function GenerateTab({ blocksAr, blocksEn, options }: AiTabProps) {
       </div>
 
       <TaskStatus
-        pending={task.pending}
+        pending={pending}
         pendingLabel={content.pending}
-        error={task.error}
+        error={error}
       />
 
-      {task.data && (
+      {data && (
         <div className="flex flex-col gap-4 border-2 border-edge bg-card p-4">
-          <ArticlePreview article={task.data} options={options} />
+          <ArticlePreview article={data} options={options} />
           <PreviewActions
             warning={replaces ? content.replaceWarning : undefined}
             applyLabel={content.apply}
             onApply={handleApply}
-            onReject={task.reset}
+            onReject={reset}
           />
         </div>
       )}

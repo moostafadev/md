@@ -1,6 +1,6 @@
 export const AI_LIMITS = {
   topic: { min: 3, max: 500 },
-  notes: { max: 1000 },
+  notes: { maxWords: 2000, maxChars: 50_000 },
   text: { min: 1, max: 5000 },
   title: { max: 200 },
   excerpt: { max: 500 },
