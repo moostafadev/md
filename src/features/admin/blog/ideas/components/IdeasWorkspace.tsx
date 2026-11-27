@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ExternalLink, Lightbulb, Plus, Search, Trash2 } from "lucide-react";
 import { useState, useTransition } from "react";
 
-import { Button } from "@/components/custom/button";
+import { Button, getButtonClassName } from "@/components/custom/button";
 import { Card } from "@/components/custom/card";
 
+import { AreaField } from "../../builder/fields";
 import { refreshIdeasAction, saveAuthorStyleAction } from "../actions";
 import { TREND_IDEAS_CONTENT } from "../content";
 import type { AuthorStyleValues, IdeaItem } from "../types";
@@ -15,6 +16,11 @@ type IdeasWorkspaceProps = {
   initialIdeas: IdeaItem[];
   initialStyle: AuthorStyleValues;
 };
+
+const dateFormatter = new Intl.DateTimeFormat(TREND_IDEAS_CONTENT.time.ar, {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
 export function IdeasWorkspace({
   initialIdeas,
@@ -84,11 +90,11 @@ export function IdeasWorkspace({
   };
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card className="flex flex-col gap-4 p-4 md:p-6">
+    <div className="flex min-w-0 flex-col gap-4 md:gap-5">
+      <Card className="flex min-w-0 flex-col gap-4 p-4 md:p-6">
         <div className="flex flex-col gap-2">
           <h2 className="flex items-center gap-2 text-base font-semibold text-primary">
-            <Search aria-hidden="true" className="size-5" />
+            <Search aria-hidden="true" className="size-5 shrink-0" />
             {content.title}
           </h2>
           <p className="text-sm leading-7 text-muted-foreground">
@@ -96,33 +102,30 @@ export function IdeasWorkspace({
           </p>
         </div>
 
-        <label className="flex flex-col gap-2 text-sm font-medium">
-          {content.searchFocus}
-          <textarea
-            value={searchFocus}
-            maxLength={200}
-            disabled={researchPending}
-            onChange={(event) => setSearchFocus(event.target.value)}
-            placeholder={content.searchFocusPlaceholder}
-            rows={2}
-            className="min-h-20 w-full resize-y border-2 border-border bg-background px-3 py-2 leading-7 outline-none transition-colors placeholder:text-muted-foreground focus:border-primary disabled:opacity-60"
-          />
-          <span className="font-normal leading-6 text-muted-foreground">
-            {content.searchFocusHint}
-          </span>
-        </label>
+        <AreaField
+          label={content.searchFocus}
+          hint={content.searchFocusHint}
+          value={searchFocus}
+          maxLength={200}
+          disabled={researchPending}
+          placeholder={content.searchFocusPlaceholder}
+          className="min-h-20"
+          onChange={setSearchFocus}
+        />
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button
-            type="button"
-            color="MAIN"
-            shadow
-            loading={researchPending}
-            disabled={researchPending}
-            onClick={handleResearch}
-          >
-            {researchPending ? content.researching : content.research}
-          </Button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="pb-1.5 pe-1.5">
+            <Button
+              type="button"
+              color="MAIN"
+              shadow
+              loading={researchPending}
+              onClick={handleResearch}
+              className="w-full sm:w-auto"
+            >
+              {content.research}
+            </Button>
+          </div>
           {researchPending && (
             <span role="status" className="text-sm text-muted-foreground">
               {content.researching}
@@ -142,7 +145,7 @@ export function IdeasWorkspace({
         )}
       </Card>
 
-      <Card className="flex flex-col gap-4 p-4 md:p-6">
+      <Card className="flex min-w-0 flex-col gap-4 p-4 md:p-6">
         <div className="flex flex-col gap-1">
           <h2 className="text-base font-semibold text-primary">
             {content.authorStyle.title}
@@ -152,37 +155,33 @@ export function IdeasWorkspace({
           </p>
         </div>
 
-        <label className="flex flex-col gap-2 text-sm font-medium">
-          {content.authorStyle.style}
-          <textarea
-            value={style}
-            maxLength={1500}
-            onChange={(event) => setStyle(event.target.value)}
-            placeholder={content.authorStyle.stylePlaceholder}
-            rows={4}
-            className="min-h-28 w-full resize-y border-2 border-border bg-background px-3 py-2 leading-7 outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
-          />
-        </label>
+        <AreaField
+          label={content.authorStyle.style}
+          value={style}
+          maxLength={1500}
+          placeholder={content.authorStyle.stylePlaceholder}
+          className="min-h-28"
+          onChange={setStyle}
+        />
 
         <div className="flex flex-col gap-3">
           <p className="text-sm font-medium">{content.authorStyle.samples}</p>
+
           {samples.map((sample, index) => (
             <div key={index} className="flex flex-col gap-2">
-              <textarea
+              <AreaField
+                aria-label={`${content.authorStyle.samples} ${index + 1}`}
                 value={sample}
                 maxLength={3000}
-                onChange={(event) => {
-                  const value = event.target.value;
-
+                placeholder={content.authorStyle.samplePlaceholder}
+                className="min-h-28"
+                onChange={(value) =>
                   setSamples((current) =>
                     current.map((item, itemIndex) =>
                       itemIndex === index ? value : item,
                     ),
-                  );
-                }}
-                placeholder={content.authorStyle.samplePlaceholder}
-                rows={4}
-                className="min-h-28 w-full resize-y border-2 border-border bg-background px-3 py-2 leading-7 outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+                  )
+                }
               />
               <Button
                 type="button"
@@ -194,13 +193,14 @@ export function IdeasWorkspace({
                     current.filter((_, itemIndex) => itemIndex !== index),
                   )
                 }
-                className="self-start"
+                className="w-full sm:w-fit"
               >
                 <Trash2 aria-hidden="true" className="size-4" />
                 {content.authorStyle.removeSample}
               </Button>
             </div>
           ))}
+
           <Button
             type="button"
             variant="outline"
@@ -208,7 +208,7 @@ export function IdeasWorkspace({
             size="sm"
             disabled={samples.length >= 3}
             onClick={addSample}
-            className="self-start"
+            className="w-full sm:w-fit"
           >
             <Plus aria-hidden="true" className="size-4" />
             {content.authorStyle.addSample}
@@ -226,23 +226,23 @@ export function IdeasWorkspace({
           </p>
         )}
 
-        <div className="flex pb-1.5 pe-1.5">
+        <div className="pb-1.5 pe-1.5">
           <Button
             type="button"
             color="MAIN"
             shadow
             loading={savePending}
             onClick={handleSaveStyle}
+            className="w-full sm:w-auto"
           >
-            {savePending
-              ? content.authorStyle.saving
-              : content.authorStyle.save}
+            {content.authorStyle.save}
           </Button>
         </div>
       </Card>
 
-      <section className="flex flex-col gap-4">
+      <section className="flex min-w-0 flex-col gap-3 md:gap-4">
         <h2 className="text-lg font-semibold text-primary">{content.ideas}</h2>
+
         {ideas.length === 0 ? (
           <Card className="flex flex-col items-center gap-2 px-4 py-10 text-center">
             <Lightbulb
@@ -250,62 +250,84 @@ export function IdeasWorkspace({
               className="size-8 text-muted-foreground"
             />
             <h3 className="font-semibold">{content.emptyTitle}</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm leading-7 text-muted-foreground">
               {content.emptyDescription}
             </p>
           </Card>
         ) : (
-          <div className="grid gap-4 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:gap-4 xl:grid-cols-2">
             {ideas.map((idea) => (
-              <Card key={idea.id} className="flex flex-col gap-4 p-4 md:p-5">
-                <div className="flex flex-col gap-3">
-                  <h3 dir="auto" className="text-lg font-semibold leading-8">
-                    {idea.title || idea.url}
+              <Card
+                key={idea.id}
+                as="article"
+                className="flex min-w-0 flex-col gap-4 p-4 md:p-5"
+              >
+                <div className="flex min-w-0 flex-col gap-3">
+                  <h3
+                    dir="auto"
+                    className="wrap-break-word text-lg font-semibold leading-8"
+                  >
+                    {idea.title}
                   </h3>
                   <p
                     dir="auto"
-                    className="whitespace-pre-wrap text-sm leading-7"
+                    className="wrap-break-word whitespace-pre-wrap text-sm leading-7 text-muted-foreground"
                   >
                     {idea.content}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-                  {idea.score !== null && (
-                    <span className="text-xs text-muted-foreground">
-                      {content.score}: {idea.score}
-                    </span>
-                  )}
-                  <a
-                    href={idea.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
-                  >
-                    <span className="truncate">{idea.url}</span>
-                    <ExternalLink
-                      aria-hidden="true"
-                      className="size-3 shrink-0"
-                    />
-                  </a>
-                </div>
+                {idea.sources.length > 0 && (
+                  <div className="flex min-w-0 flex-col gap-2 border-t border-border pt-3">
+                    <p className="text-xs font-semibold text-primary">
+                      {content.sources}
+                    </p>
+                    <ul className="flex min-w-0 flex-col gap-1.5">
+                      {idea.sources.map((source) => (
+                        <li key={source.url} className="min-w-0">
+                          <a
+                            href={source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex min-w-0 items-start gap-1.5 text-xs leading-6 text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                          >
+                            <ExternalLink
+                              aria-hidden="true"
+                              className="mt-1.5 size-3 shrink-0"
+                            />
+                            <span
+                              dir="auto"
+                              className="min-w-0 wrap-break-word"
+                            >
+                              {source.title || source.url}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                   <time
                     dateTime={idea.createdAt}
                     className="text-xs text-muted-foreground"
                   >
-                    {new Intl.DateTimeFormat("ar-EG", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    }).format(new Date(idea.createdAt))}
+                    {dateFormatter.format(new Date(idea.createdAt))}
                   </time>
-                  <Link
-                    href={`/admin/blog/new?ideaId=${encodeURIComponent(idea.id)}`}
-                    className="inline-flex items-center gap-2 bg-primary px-3 py-2 text-sm font-medium text-primary-foreground edge-shadow hover:bg-primary/90"
-                  >
-                    {content.generate}
-                  </Link>
+                  <div className="pb-1.5 pe-1.5">
+                    <Link
+                      href={`/admin/blog/new?ideaId=${encodeURIComponent(idea.id)}`}
+                      className={getButtonClassName({
+                        color: "MAIN",
+                        size: "sm",
+                        shadow: true,
+                        className: "w-full sm:w-auto",
+                      })}
+                    >
+                      {content.generate}
+                    </Link>
+                  </div>
                 </div>
               </Card>
             ))}

@@ -1,7 +1,7 @@
 import { prisma } from "@/server/db/prisma";
 
 export const AUTHOR_STYLE_KEY = "author";
-export const TREND_RESEARCH_MODE = "tavily-openrouter-filter-v1";
+export const TREND_RESEARCH_MODE = "tavily-openrouter-ideas-v2";
 
 export async function getAuthorStyle() {
   const settings = await prisma.blogAiSettings.findUnique({

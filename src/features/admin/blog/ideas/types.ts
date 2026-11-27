@@ -1,9 +1,14 @@
+export type IdeaSource = {
+  title: string;
+  url: string;
+  score: number | null;
+};
+
 export type IdeaItem = {
   id: string;
   title: string;
   content: string;
-  url: string;
-  score: number | null;
+  sources: IdeaSource[];
   createdAt: string;
 };
 

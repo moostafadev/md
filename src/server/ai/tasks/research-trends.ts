@@ -4,7 +4,7 @@ import { TREND_RESEARCH_MODE } from "@/server/blog/ai-settings";
 import { prisma } from "@/server/db/prisma";
 
 import { AiError } from "../errors";
-import { researchTrendsWithTavilyAndOpenRouterFilter } from "../providers/trend-research";
+import { researchTrends } from "../providers/trend-research";
 
 function getResearchDate() {
   const parts = new Intl.DateTimeFormat("en", {
@@ -140,30 +140,21 @@ export async function researchBlogTrends(searchFocus?: string) {
   }
 
   try {
-    const results = await researchTrendsWithTavilyAndOpenRouterFilter(
-      researchDate,
-      normalizedFocus,
-    );
+    const ideas = await researchTrends(normalizedFocus);
 
-    if (results.length === 0) {
+    if (ideas.length === 0) {
       throw new AiError("invalid");
     }
 
     const researchId = randomUUID();
 
     await prisma.blogTrendIdea.createMany({
-      data: results.map((result, position) => ({
-        titleAr: result.title ?? "",
-        titleEn: result.title ?? "",
-        summaryAr: result.content ?? "",
-        summaryEn: "",
-        sources: [
-          {
-            title: result.title ?? "",
-            uri: result.url,
-            score: result.score ?? null,
-          },
-        ],
+      data: ideas.map((idea, position) => ({
+        titleAr: idea.titleAr,
+        titleEn: idea.titleEn,
+        summaryAr: idea.summaryAr,
+        summaryEn: idea.summaryEn,
+        sources: idea.sources,
         researchId,
         position,
       })),
@@ -175,7 +166,7 @@ export async function researchBlogTrends(searchFocus?: string) {
       data: {
         lockToken: randomUUID(),
         researchId,
-        count: results.length,
+        count: ideas.length,
         sourceProvider: TREND_RESEARCH_MODE,
         completedAt,
       },
@@ -189,7 +180,7 @@ export async function researchBlogTrends(searchFocus?: string) {
     return {
       researchId,
       createdAt: completedAt.toISOString(),
-      count: results.length,
+      count: ideas.length,
       cached: false,
     };
   } catch (error) {

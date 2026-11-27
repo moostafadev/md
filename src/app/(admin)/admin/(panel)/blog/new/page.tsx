@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { BLOG_CONTENT, PostCreatePage } from "@/features/admin/blog";
 import { AdminLoading } from "@/features/admin/shell";
 
+export const maxDuration = 300;
+
 export const metadata: Metadata = {
   title: BLOG_CONTENT.form.createTitle,
 };

@@ -4,6 +4,37 @@ const rawBlocks = z.array(z.record(z.string(), z.unknown()));
 
 const keywords = z.union([z.string(), z.array(z.string())]);
 
+const articleSectionPlanSchema = z.object({
+  title: z.string().trim().min(2).max(160),
+  goal: z.string().trim().min(5).max(500),
+});
+
+export const articlePlanOutputSchema = z.object({
+  title: z.string().trim().min(2).max(200),
+  excerpt: z.string().trim().min(1).max(500),
+  seoTitle: z.string().catch(""),
+  seoDescription: z.string().catch(""),
+  keywords: keywords.catch(""),
+  categoryId: z.string().catch(""),
+  tagIds: z.array(z.string()).catch([]),
+  sections: z.array(articleSectionPlanSchema).min(3).max(10),
+});
+
+export const articleSectionsOutputSchema = z.object({
+  content: rawBlocks,
+});
+
+export const articleLocaleOutputSchema = z.object({
+  title: z.string(),
+  excerpt: z.string(),
+  seoTitle: z.string().catch(""),
+  seoDescription: z.string().catch(""),
+  keywords: keywords.catch(""),
+  categoryId: z.string().catch(""),
+  tagIds: z.array(z.string()).catch([]),
+  content: rawBlocks,
+});
+
 export const articleOutputSchema = z.object({
   titleAr: z.string(),
   titleEn: z.string(),

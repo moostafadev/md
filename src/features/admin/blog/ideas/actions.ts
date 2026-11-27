@@ -13,22 +13,10 @@ import { authorStyleSchema } from "@/shared/ai/schema";
 
 import { AI_CONTENT } from "../ai/content";
 import { TREND_IDEAS_CONTENT } from "./content";
-import type { IdeaItem, IdeaRefreshResult } from "./types";
+import { toIdeaItem } from "./lib";
+import type { IdeaRefreshResult } from "./types";
 
 const searchFocusSchema = z.string().trim().max(200).optional();
-
-function toIdeaItem(
-  idea: Awaited<ReturnType<typeof getBlogTrendIdeas>>[number],
-): IdeaItem {
-  return {
-    id: idea.id,
-    title: idea.titleAr,
-    content: idea.summaryAr,
-    url: idea.sources[0]?.uri ?? "",
-    score: idea.sources[0]?.score ?? null,
-    createdAt: idea.createdAt.toISOString(),
-  };
-}
 
 export async function refreshIdeasAction(
   input?: unknown,

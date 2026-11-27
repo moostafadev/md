@@ -46,6 +46,11 @@ async function run<T>(task: () => Promise<T>): Promise<AiResult<T>> {
   } catch (error) {
     const code = error instanceof AiError ? error.code : "failed";
 
+    console.error("AI task failed", {
+      code,
+      message: error instanceof Error ? error.message : String(error),
+    });
+
     return { ok: false, message: errors[code] };
   }
 }
