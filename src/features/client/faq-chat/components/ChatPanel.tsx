@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 
 import { FAQ_CHAT_PANEL_VARIANTS } from "../constants";
 import { getFaqChatLabels } from "../content";
@@ -40,7 +40,7 @@ export function ChatPanel({ locale, open, onClose }: ChatPanelProps) {
   }, [open, onClose]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ChatBackdrop open={open} onClose={onClose} />
 
       <motion.section
@@ -82,6 +82,6 @@ export function ChatPanel({ locale, open, onClose }: ChatPanelProps) {
           onRetry={chat.retry}
         />
       </motion.section>
-    </>
+    </MotionConfig>
   );
 }

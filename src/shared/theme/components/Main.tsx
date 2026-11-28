@@ -1,19 +1,10 @@
 "use client";
 
-import {
-  useCallback,
-  useLayoutEffect,
-  useSyncExternalStore,
-} from "react";
-import { animate } from "motion/react";
+import { useCallback, useLayoutEffect, useSyncExternalStore } from "react";
 
 import { ThemeContext } from "../context";
 import { THEME_STORAGE_KEY, THEME_VALUES } from "../libs";
-import type {
-  ResolvedTheme,
-  Theme,
-  ThemeOrigin,
-} from "../context";
+import type { ResolvedTheme, Theme, ThemeOrigin } from "../context";
 import type { ThemeProviderProps } from "./types";
 
 const THEME_CHANGE_EVENT = "md-theme-change";
@@ -97,8 +88,7 @@ function applyTheme(theme: ResolvedTheme) {
 function writeStoredTheme(value: Theme) {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, value);
-  } catch {
-  }
+  } catch {}
 
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
@@ -151,6 +141,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
         Math.max(y, window.innerHeight - y),
       );
 
+      const loadMotion = import("motion/react");
+
       root.dataset.themeReveal = "";
       root.style.setProperty("--theme-x", `${x}px`);
       root.style.setProperty("--theme-y", `${y}px`);
@@ -162,7 +154,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       });
 
       transition.ready
-        .then(() => {
+        .then(() => loadMotion)
+        .then(({ animate }) => {
           animate(0, radius, {
             duration: REVEAL_DURATION,
             ease: [0.22, 1, 0.36, 1],

@@ -1,23 +1,17 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import type { MotionValue } from "motion/react";
-import type { PointerEvent, ReactNode } from "react";
+import type { CSSProperties, PointerEvent, ReactNode } from "react";
 
 import { Card } from "@/components/custom/card";
 import { Logo } from "@/components/custom/logo";
 
 import type { HeroVisualProps } from "../types";
 
-const SPRING = { stiffness: 120, damping: 18, mass: 0.4 };
-
 const SKELETON_ROWS = ["w-3/4", "w-full", "w-5/6", "w-2/3"] as const;
 
 const WINDOW_DOTS = ["bg-danger", "bg-warning", "bg-success"] as const;
 
 type LayerProps = {
-  x: MotionValue<number>;
-  y: MotionValue<number>;
   depth: number;
   className?: string;
   children?: ReactNode;
@@ -29,14 +23,15 @@ type ChipProps = {
   dotClassName: string;
 };
 
-function Layer({ x, y, depth, className, children }: LayerProps) {
-  const translateX = useTransform(x, [-0.5, 0.5], [-depth, depth]);
-  const translateY = useTransform(y, [-0.5, 0.5], [-depth, depth]);
+function Layer({ depth, className = "", children }: LayerProps) {
+  const style: CSSProperties = {
+    translate: `calc(var(--px, 0) * ${depth * 2}px) calc(var(--py, 0) * ${depth * 2}px)`,
+  };
 
   return (
-    <motion.div style={{ x: translateX, y: translateY }} className={className}>
+    <div style={style} className={`hero-layer ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -53,38 +48,35 @@ function Chip({ label, delay, dotClassName }: ChipProps) {
 }
 
 export function HeroVisual({ labels }: HeroVisualProps) {
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, SPRING);
-  const y = useSpring(pointerY, SPRING);
-
   const handleMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
 
+    const { style } = event.currentTarget;
     const rect = event.currentTarget.getBoundingClientRect();
 
-    pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
-    pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
+    style.setProperty(
+      "--px",
+      String((event.clientX - rect.left) / rect.width - 0.5),
+    );
+    style.setProperty(
+      "--py",
+      String((event.clientY - rect.top) / rect.height - 0.5),
+    );
   };
 
-  const handleLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
+  const handleLeave = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--px", "0");
+    event.currentTarget.style.setProperty("--py", "0");
   };
 
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      initial={{ opacity: 0, scale: 0.94 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="relative mx-auto aspect-[5/4] w-full max-w-md md:max-w-none"
+      className="hero-pop relative mx-auto aspect-[5/4] w-full max-w-md md:max-w-none"
     >
       <Layer
-        x={x}
-        y={y}
         depth={14}
         className="absolute inset-x-4 bottom-8 top-8 sm:inset-x-8"
       >
@@ -126,17 +118,17 @@ export function HeroVisual({ labels }: HeroVisualProps) {
         </Card>
       </Layer>
 
-      <Layer x={x} y={y} depth={26} className="absolute -inset-s-1 top-1">
+      <Layer depth={26} className="absolute -inset-s-1 top-1">
         <Chip label={labels.fast} delay={0} dotClassName="bg-success" />
       </Layer>
 
-      <Layer x={x} y={y} depth={22} className="absolute -inset-e-1 top-1/2">
+      <Layer depth={22} className="absolute -inset-e-1 top-1/2">
         <Chip label={labels.seo} delay={900} dotClassName="bg-primary" />
       </Layer>
 
-      <Layer x={x} y={y} depth={30} className="absolute -inset-s-2 bottom-2">
+      <Layer depth={30} className="absolute -inset-s-2 bottom-2">
         <Chip label={labels.bilingual} delay={1800} dotClassName="bg-warning" />
       </Layer>
-    </motion.div>
+    </div>
   );
 }

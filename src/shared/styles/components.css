@@ -4,11 +4,11 @@
   }
 
   .admin-theme {
-    --primary: #dc2626;
+    --primary: #b91c1c;
     --primary-foreground: #ffffff;
     --accent: #fef2f2;
     --accent-foreground: #b91c1c;
-    --ring: #dc2626;
+    --ring: #b91c1c;
   }
 
   .dark .admin-theme {

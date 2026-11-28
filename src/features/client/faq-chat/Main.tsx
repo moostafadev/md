@@ -1,7 +1,6 @@
 "use client";
 
 import { lazy, Suspense, useRef, useState } from "react";
-import { MotionConfig } from "motion/react";
 
 import { ChatLauncher } from "./components/ChatLauncher";
 import { getFaqChatLabels } from "./content";
@@ -31,7 +30,7 @@ export function FaqChat({ locale }: FaqChatProps) {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <ChatLauncher
         open={open}
         label={labels.launcher}
@@ -46,6 +45,6 @@ export function FaqChat({ locale }: FaqChatProps) {
           <ChatPanel locale={locale} open={open} onClose={handleClose} />
         </Suspense>
       )}
-    </MotionConfig>
+    </>
   );
 }

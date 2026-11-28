@@ -12,7 +12,6 @@ export const FAQ_CHAT_MOTION = {
   open: { type: "spring", stiffness: 380, damping: 32, mass: 0.8 },
   close: { duration: 0.18, ease: "easeIn" },
   message: { type: "spring", stiffness: 420, damping: 28 },
-  icon: { duration: 0.15 },
   backdrop: { duration: 0.2 },
 } as const;
 

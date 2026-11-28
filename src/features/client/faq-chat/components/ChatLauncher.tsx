@@ -1,12 +1,17 @@
 "use client";
 
 import { MessageCircle, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 
 import { Button } from "@/components/custom/button";
 
-import { FAQ_CHAT_MOTION } from "../constants";
 import type { ChatLauncherProps } from "../types";
+
+const ICON_CLASS =
+  "absolute inset-0 size-6 transition-[opacity,rotate,scale] duration-150 motion-reduce:transition-none";
+
+const HIDDEN_OPEN = "scale-60 -rotate-90 opacity-0";
+
+const HIDDEN_CLOSE = "scale-60 rotate-90 opacity-0";
 
 export function ChatLauncher({
   open,
@@ -16,8 +21,6 @@ export function ChatLauncher({
   onToggle,
   onPreload,
 }: ChatLauncherProps) {
-  const Icon = open ? X : MessageCircle;
-
   return (
     <Button
       ref={buttonRef}
@@ -30,19 +33,13 @@ export function ChatLauncher({
       onFocus={onPreload}
       className="fixed inset-e-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 size-14! md:inset-e-6 md:bottom-6"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={open ? "close" : "open"}
-          aria-hidden="true"
-          initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
-          transition={FAQ_CHAT_MOTION.icon}
-          className="flex"
-        >
-          <Icon className="size-6" />
-        </motion.span>
-      </AnimatePresence>
+      <span aria-hidden="true" className="relative flex size-6">
+        <MessageCircle
+          className={`${ICON_CLASS} ${open ? HIDDEN_CLOSE : ""}`}
+        />
+
+        <X className={`${ICON_CLASS} ${open ? "" : HIDDEN_OPEN}`} />
+      </span>
 
       {attention && !open && (
         <span

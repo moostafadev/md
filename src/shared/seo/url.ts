@@ -1,5 +1,5 @@
-export function absoluteUrl(path: string) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+import { getSiteUrl } from "./site-url";
 
-  return siteUrl ? new URL(path, siteUrl).toString() : path;
+export function absoluteUrl(path: string) {
+  return new URL(path, getSiteUrl()).toString();
 }

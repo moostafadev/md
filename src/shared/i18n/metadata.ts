@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 
 import ar from "./translations/ar";
 import en from "./translations/en";
+import { absoluteUrl } from "@/shared/seo/url";
+import { getSiteUrl } from "@/shared/seo/site-url";
+
 import { getPath } from "./path";
 import { defaultLocale, type Locale } from "./config";
 
@@ -24,11 +27,9 @@ export function getMetadata(locale: Locale, page?: PageMetadata): Metadata {
   const title = page?.title ?? metadata.title;
   const description = page?.description ?? metadata.description;
   const path = page?.path ?? "";
-  const url = getPath(locale, path);
+  const url = absoluteUrl(getPath(locale, path));
   const images = page?.image ? [page.image] : undefined;
   const ogLocale = locale === "ar" ? "ar_EG" : "en_US";
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
   const openGraph: Metadata["openGraph"] =
     page?.type === "article"
@@ -54,7 +55,7 @@ export function getMetadata(locale: Locale, page?: PageMetadata): Metadata {
         };
 
   return {
-    metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+    metadataBase: new URL(getSiteUrl()),
 
     title: page?.title
       ? title
@@ -70,11 +71,10 @@ export function getMetadata(locale: Locale, page?: PageMetadata): Metadata {
     alternates: {
       canonical: url,
       languages: {
-        ar: getPath("ar", page?.paths?.ar ?? path),
-        en: getPath("en", page?.paths?.en ?? path),
-        "x-default": getPath(
-          defaultLocale,
-          page?.paths?.[defaultLocale] ?? path,
+        ar: absoluteUrl(getPath("ar", page?.paths?.ar ?? path)),
+        en: absoluteUrl(getPath("en", page?.paths?.en ?? path)),
+        "x-default": absoluteUrl(
+          getPath(defaultLocale, page?.paths?.[defaultLocale] ?? path),
         ),
       },
     },
