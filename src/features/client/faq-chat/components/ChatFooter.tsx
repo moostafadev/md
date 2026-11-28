@@ -1,7 +1,6 @@
 import { Button } from "@/components/custom/button";
 
 import type { ChatFooterProps } from "../types";
-import { CategoryFilter } from "./CategoryFilter";
 import { QuestionChips } from "./QuestionChips";
 import { QuestionsSkeleton } from "./QuestionsSkeleton";
 
@@ -9,11 +8,8 @@ export function ChatFooter({
   status,
   labels,
   hasFaqs,
-  categories,
-  category,
   questions,
   typing,
-  onSelectCategory,
   onAsk,
   onNotFound,
   onRetry,
@@ -48,15 +44,6 @@ export function ChatFooter({
 
       {status === "ready" && hasFaqs && (
         <>
-          {categories.length > 0 && (
-            <CategoryFilter
-              categories={categories}
-              active={category}
-              labels={labels}
-              onSelect={onSelectCategory}
-            />
-          )}
-
           {questions.length > 0 ? (
             <>
               <p className="text-xs font-semibold text-muted-foreground">

@@ -72,11 +72,8 @@ export function ChatPanel({ locale, open, onClose }: ChatPanelProps) {
           status={chat.status}
           labels={labels}
           hasFaqs={chat.hasFaqs}
-          categories={chat.categories}
-          category={chat.category}
           questions={chat.questions}
           typing={chat.typing}
-          onSelectCategory={chat.selectCategory}
           onAsk={chat.ask}
           onNotFound={chat.askNotFound}
           onRetry={chat.retry}

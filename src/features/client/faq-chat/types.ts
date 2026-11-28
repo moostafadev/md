@@ -118,11 +118,8 @@ export type ChatFooterProps = {
   status: FaqChatStatus;
   labels: FaqChatLabels;
   hasFaqs: boolean;
-  categories: string[];
-  category: string | null;
   questions: PublicFaq[];
   typing: boolean;
-  onSelectCategory: (category: string | null) => void;
   onAsk: (faq: PublicFaq) => void;
   onNotFound: () => void;
   onRetry: () => void;
