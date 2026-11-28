@@ -20,7 +20,7 @@ export function Header({ locale }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur-md">
         <div className="container flex h-14 items-center justify-between md:grid md:h-16 md:grid-cols-[1fr_auto_1fr]">
           <LocaleLink
             href="/"
@@ -38,7 +38,6 @@ export function Header({ locale }: HeaderProps) {
 
           <div className="flex items-center gap-2 justify-self-end">
             <LanguageSwitcher locale={locale} />
-
             <ThemeToggle />
           </div>
         </div>

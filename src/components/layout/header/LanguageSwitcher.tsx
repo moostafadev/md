@@ -23,7 +23,7 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
         locale={target}
         href={stripLocale(pathname)}
         aria-label={localeNames[target]}
-        variant="outline"
+        variant="soft"
         size="icon"
       >
         {localeLabels[target]}
