@@ -63,7 +63,23 @@ export type ContactWizardOptions = {
   workModes: WizardOption[];
 };
 
+export type SubmitFailureReason = "invalid" | "rateLimited" | "failed";
+
+export type SubmitTicketResult =
+  | { ok: true }
+  | { ok: false; reason: SubmitFailureReason };
+
+export type WizardMessages = Record<SubmitFailureReason, string> & {
+  success: string;
+};
+
+export type UseContactWizardOptions = {
+  locale: Locale;
+  messages: WizardMessages;
+};
+
 export type ContactWizardProps = {
+  locale: Locale;
   labels: ContactWizardLabels;
   options: ContactWizardOptions;
   isRtl: boolean;

@@ -5,14 +5,14 @@ import { useForm, useWatch } from "react-hook-form";
 
 import { useToast } from "@/providers/toast";
 
-import {
-  AUTO_ADVANCE_DELAY,
-  DEFAULT_VALUES,
-  STEP_FIELDS,
-  SUBMIT_DELAY,
-} from "../constants";
+import { submitTicketAction } from "../actions";
+import { AUTO_ADVANCE_DELAY, DEFAULT_VALUES, STEP_FIELDS } from "../constants";
 import { getSteps } from "../lib";
-import type { ContactFormValues, GreetingProfile } from "../types";
+import type {
+  ContactFormValues,
+  GreetingProfile,
+  UseContactWizardOptions,
+} from "../types";
 
 function pickProfile(values: ContactFormValues): GreetingProfile {
   return {
@@ -24,7 +24,10 @@ function pickProfile(values: ContactFormValues): GreetingProfile {
   };
 }
 
-export function useContactWizard(successMessage: string) {
+export function useContactWizard({
+  locale,
+  messages,
+}: UseContactWizardOptions) {
   const { toast } = useToast();
   const methods = useForm<ContactFormValues>({
     defaultValues: DEFAULT_VALUES,
@@ -87,11 +90,24 @@ export function useContactWizard(successMessage: string) {
     }
 
     setSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, SUBMIT_DELAY));
-    setSubmitted(methods.getValues());
-    setSubmitting(false);
-    toast.success(successMessage);
-  }, [submitting, methods, stepId, isLast, goTo, toast, successMessage]);
+
+    try {
+      const values = methods.getValues();
+      const result = await submitTicketAction(values, locale);
+
+      if (!result.ok) {
+        toast.error(messages[result.reason]);
+        return;
+      }
+
+      setSubmitted(values);
+      toast.success(messages.success);
+    } catch {
+      toast.error(messages.failed);
+    } finally {
+      setSubmitting(false);
+    }
+  }, [submitting, methods, stepId, isLast, goTo, toast, locale, messages]);
 
   const reset = useCallback(() => {
     methods.reset(DEFAULT_VALUES);

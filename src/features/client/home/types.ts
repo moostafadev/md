@@ -1,7 +1,12 @@
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+
 import type { PublicService } from "@/server/services/types";
 import type { Locale } from "@/shared/i18n/config";
 
 export type SectionTone = "default" | "tinted";
+
+export type WhyMeKey = "speed" | "seo" | "bilingual" | "communication";
 
 export type HomePageProps = {
   locale: Locale;
@@ -46,3 +51,13 @@ export type ServicesJsonLdProps = {
   locale: Locale;
   services: PublicService[];
 };
+
+export type SectionHeaderProps = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  action?: ReactNode;
+};
+
+export type WhyMeIcons = Record<WhyMeKey, LucideIcon>;

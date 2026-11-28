@@ -6,6 +6,7 @@ import { Tag } from "@/components/custom/tag";
 
 import { SECTION_TONE_CLASSES } from "../constants";
 import type { OfferingSectionProps } from "../types";
+import { SectionHeader } from "./SectionHeader";
 
 export function OfferingSection({
   id,
@@ -25,13 +26,12 @@ export function OfferingSection({
       className={SECTION_TONE_CLASSES[tone]}
     >
       <div className="container flex flex-col gap-8 py-12 md:gap-10 md:py-16">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-sm font-semibold text-primary">{eyebrow}</p>
-          <h2 id={headingId} className="text-3xl font-bold md:text-4xl">
-            {title}
-          </h2>
-          <p className="leading-7 text-muted-foreground">{description}</p>
-        </div>
+        <SectionHeader
+          id={headingId}
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+        />
 
         <div className={`grid gap-5 ${gridClassName}`}>
           {items.map((item) => (
@@ -51,6 +51,7 @@ export function OfferingSection({
                       className="object-cover"
                     />
                   </div>
+
                   {item.images.length > 1 && (
                     <div className="grid grid-cols-5 gap-2">
                       {item.images.slice(1).map((image, index) => (
@@ -81,13 +82,17 @@ export function OfferingSection({
                   />
                 </div>
               ) : null}
+
               <Tag color="MAIN" variant="soft" size="xs" className="w-fit">
                 {item.number}
               </Tag>
+
               <h3 className="text-xl font-semibold">{item.title}</h3>
+
               <p className="text-sm leading-7 text-muted-foreground">
                 {item.description}
               </p>
+
               {item.previewUrl && item.previewLabel && (
                 <a
                   href={item.previewUrl}

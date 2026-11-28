@@ -1,5 +1,10 @@
 import type { Variants } from "motion/react";
 
+import {
+  TICKET_LIMITS,
+  TICKET_WHATSAPP_PATTERN,
+} from "@/shared/tickets/constants";
+
 import type { ContactFormValues, StepId } from "./types";
 
 export const CUSTOMER_STEPS: StepId[] = [
@@ -44,13 +49,11 @@ export const DEFAULT_VALUES: ContactFormValues = {
   notes: "",
 };
 
-export const WHATSAPP_PATTERN = /^\d{8,15}$/;
+export const WHATSAPP_PATTERN = TICKET_WHATSAPP_PATTERN;
 
-export const NOTES_MAX_LENGTH = 1000;
+export const NOTES_MAX_LENGTH = TICKET_LIMITS.notes;
 
 export const AUTO_ADVANCE_DELAY = 240;
-
-export const SUBMIT_DELAY = 900;
 
 const SLIDE_DISTANCE = 28;
 

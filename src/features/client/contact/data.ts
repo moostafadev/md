@@ -26,6 +26,7 @@ export async function getWizardProps(
   };
 
   return {
+    locale,
     labels,
     isRtl: locale === "ar",
     options: {

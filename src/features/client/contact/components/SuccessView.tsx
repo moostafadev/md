@@ -189,13 +189,6 @@ export default function SuccessView({
               {description}
             </m.p>
 
-            <m.p
-              variants={blockRise}
-              className="text-xs text-muted-foreground/70"
-            >
-              {labels.success.demoNote}
-            </m.p>
-
             <m.div
               variants={blockRise}
               className="mt-3 flex flex-wrap justify-center gap-3 pe-1.5 pb-1.5"

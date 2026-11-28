@@ -84,6 +84,7 @@ async function resolveFilter(filter: PostFilter) {
 export async function getPublicPosts(
   locale: Locale,
   filter: PostFilter = {},
+  limit?: number,
 ): Promise<PublicPostCard[]> {
   "use cache";
 
@@ -97,6 +98,7 @@ export async function getPublicPosts(
   const records = await prisma.post.findMany({
     where: { AND: [publishedWhere(), ...clauses] },
     orderBy: { publishedAt: "desc" },
+    ...(limit !== undefined ? { take: limit } : {}),
     select: CARD_SELECT,
   });
 

@@ -28,8 +28,16 @@ const SuccessView = dynamic(() => import("./SuccessView"));
 
 const FOCUSABLE = "input, textarea, button[aria-pressed]";
 
-export function ContactWizard({ labels, options, isRtl }: ContactWizardProps) {
-  const wizard = useContactWizard(labels.success.toast);
+export function ContactWizard({
+  locale,
+  labels,
+  options,
+  isRtl,
+}: ContactWizardProps) {
+  const wizard = useContactWizard({
+    locale,
+    messages: { success: labels.success.toast, ...labels.errors },
+  });
   const panelRef = useRef<HTMLDivElement>(null);
 
   const {

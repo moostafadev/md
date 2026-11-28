@@ -168,6 +168,11 @@ const en = {
       required: "This field is required",
       invalidWhatsapp: "Enter a valid WhatsApp number with country code",
       notesTooLong: "Maximum 1000 characters",
+      errors: {
+        invalid: "The request data is invalid. Review the fields and try again.",
+        rateLimited: "You sent too many requests. Please try again shortly.",
+        failed: "Could not send the request. Please try again.",
+      },
       greeting: {
         type: "Welcome! Let's start by getting to know each other.",
         companyIntro:
@@ -274,9 +279,7 @@ const en = {
         titleCompany: "Thank you, {name}!",
         descriptionCompany:
           "I appreciate {company} thinking of me for this opportunity. I'll review the offer and reply on WhatsApp shortly.",
-        demoNote:
-          "This is a demo version and the request was not actually sent yet.",
-        toast: "Your request was prepared successfully",
+        toast: "Your request was sent successfully",
         again: "New request",
         projects: "Explore projects",
       },
