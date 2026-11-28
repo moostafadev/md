@@ -44,6 +44,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} dir={isArabic ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
+        <meta name="apple-mobile-web-app-title" content="MD" />
         <ThemeInit />
       </head>
 
