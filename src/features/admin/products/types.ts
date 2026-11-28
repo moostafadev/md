@@ -14,6 +14,7 @@ export type ProductFormValues = {
   keywordsAr: string;
   keywordsEn: string;
   active: boolean;
+  comingSoon: boolean;
 };
 
 export type ProductActionResult = { ok: true } | { ok: false; message: string };

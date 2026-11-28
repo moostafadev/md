@@ -2,11 +2,21 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
 import { Card } from "@/components/custom/card";
-import { Tag } from "@/components/custom/tag";
 
 import { SECTION_TONE_CLASSES } from "../constants";
-import type { OfferingSectionProps } from "../types";
+import type { OfferingItem, OfferingSectionProps } from "../types";
+import { MediaPlaceholder } from "./MediaPlaceholder";
+import { NumberBadge } from "./NumberBadge";
 import { SectionHeader } from "./SectionHeader";
+import { SoonOverlay } from "./SoonOverlay";
+
+const MAIN_SIZES = "(min-width: 1280px) 22rem, (min-width: 768px) 45vw, 100vw";
+
+function getImages(item: OfferingItem) {
+  if (item.images && item.images.length > 0) return item.images;
+
+  return item.image ? [item.image] : [];
+}
 
 export function OfferingSection({
   id,
@@ -16,6 +26,7 @@ export function OfferingSection({
   items,
   gridClassName,
   tone = "default",
+  placeholderIcon,
 }: OfferingSectionProps) {
   const headingId = `${id}-heading`;
 
@@ -34,78 +45,105 @@ export function OfferingSection({
         />
 
         <div className={`grid gap-5 ${gridClassName}`}>
-          {items.map((item) => (
-            <Card
-              key={item.number}
-              as="article"
-              className="flex h-full flex-col gap-4 p-5 md:p-6"
-            >
-              {item.images && item.images.length > 0 ? (
-                <div className="flex flex-col gap-2">
-                  <div className="relative aspect-16/10 w-full overflow-hidden border-2 border-edge bg-secondary">
-                    <Image
-                      src={item.images[0]}
-                      alt={item.title}
-                      fill
-                      sizes="(min-width: 1280px) 22rem, (min-width: 768px) 45vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
+          {items.map((item) => {
+            const [cover, ...thumbs] = getImages(item);
+            const showMedia = Boolean(cover) || Boolean(placeholderIcon);
 
-                  {item.images.length > 1 && (
-                    <div className="grid grid-cols-5 gap-2">
-                      {item.images.slice(1).map((image, index) => (
-                        <div
-                          key={image}
-                          className="relative aspect-square overflow-hidden border border-edge bg-secondary"
-                        >
-                          <Image
-                            src={image}
-                            alt={`${item.title} ${index + 2}`}
-                            fill
-                            sizes="(min-width: 1280px) 4rem, 15vw"
-                            className="object-cover"
+            return (
+              <Card
+                key={item.number}
+                as="article"
+                className={`flex h-full flex-col gap-4 p-5 md:p-6 ${
+                  item.soon ? "border-dashed" : ""
+                }`}
+              >
+                {showMedia ? (
+                  <div className="flex flex-col gap-2">
+                    <div className="relative aspect-16/10 w-full overflow-hidden border-2 border-edge bg-secondary">
+                      {cover ? (
+                        <Image
+                          src={cover}
+                          alt={item.title}
+                          fill
+                          sizes={MAIN_SIZES}
+                          className={`object-cover ${
+                            item.soon ? "grayscale" : ""
+                          }`}
+                        />
+                      ) : (
+                        placeholderIcon && (
+                          <MediaPlaceholder
+                            Icon={placeholderIcon}
+                            faded={item.soon}
                           />
-                        </div>
-                      ))}
+                        )
+                      )}
+
+                      {item.soon && item.soonLabel && (
+                        <SoonOverlay
+                          label={item.soonLabel}
+                          dimmed={Boolean(cover)}
+                        />
+                      )}
                     </div>
-                  )}
+
+                    {thumbs.length > 0 && (
+                      <div className="grid grid-cols-5 gap-2">
+                        {thumbs.map((image, index) => (
+                          <div
+                            key={image}
+                            className="relative aspect-square overflow-hidden border border-edge bg-secondary"
+                          >
+                            <Image
+                              src={image}
+                              alt={`${item.title} ${index + 2}`}
+                              fill
+                              sizes="(min-width: 1280px) 4rem, 15vw"
+                              className={`object-cover ${
+                                item.soon ? "grayscale" : ""
+                              }`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : null}
+
+                <div className="w-fit pe-1 pb-1">
+                  <NumberBadge value={item.number} soon={item.soon} />
                 </div>
-              ) : item.image ? (
-                <div className="relative aspect-16/10 w-full overflow-hidden border-2 border-edge bg-secondary">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(min-width: 1280px) 22rem, (min-width: 768px) 45vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              ) : null}
 
-              <Tag color="MAIN" variant="soft" size="xs" className="w-fit">
-                {item.number}
-              </Tag>
+                <h3 className="text-xl font-semibold">{item.title}</h3>
 
-              <h3 className="text-xl font-semibold">{item.title}</h3>
+                <p className="text-sm leading-7 text-muted-foreground">
+                  {item.description}
+                </p>
 
-              <p className="text-sm leading-7 text-muted-foreground">
-                {item.description}
-              </p>
+                {item.soon && item.soonNote && (
+                  <p className="mt-auto flex items-center gap-2 border-t border-dashed border-border pt-4 text-sm font-semibold text-primary">
+                    <span
+                      aria-hidden="true"
+                      className="size-2 animate-pulse bg-primary motion-reduce:animate-none"
+                    />
+                    {item.soonNote}
+                  </p>
+                )}
 
-              {item.previewUrl && item.previewLabel && (
-                <a
-                  href={item.previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary underline-offset-4 transition-colors hover:underline"
-                >
-                  {item.previewLabel}
-                  <ExternalLink aria-hidden="true" className="size-4" />
-                </a>
-              )}
-            </Card>
-          ))}
+                {!item.soon && item.previewUrl && item.previewLabel && (
+                  <a
+                    href={item.previewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex w-fit items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary underline-offset-4 transition-colors hover:underline"
+                  >
+                    {item.previewLabel}
+                    <ExternalLink aria-hidden="true" className="size-4" />
+                  </a>
+                )}
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>

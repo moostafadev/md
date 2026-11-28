@@ -7,13 +7,16 @@ import { LocaleLink } from "@/shared/i18n/navigation";
 import { NAV_SPRING } from "./constants";
 import { NavIcon } from "./NavIcon";
 import { useIsActive } from "./useIsActive";
+import { useNavHeight } from "./useNavHeight";
 import type { NavListProps } from "./types";
 
 export function MobileNav({ items, locale, label }: NavListProps) {
   const isActive = useIsActive(locale);
+  const ref = useNavHeight<HTMLElement>();
 
   return (
     <nav
+      ref={ref}
       aria-label={label}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >

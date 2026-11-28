@@ -124,8 +124,9 @@ export function Footer({ locale }: FooterProps) {
             />
           </div>
         </div>
-
-        <div className="flex min-h-16 flex-col justify-center gap-1 border-t border-[#303644] text-xs text-[#858d99] sm:flex-row sm:items-center sm:justify-between">
+      </div>
+      <div className="border-t border-[#303644]">
+        <div className="container text-xs text-[#858d99] justify-between flex min-h-12 items-center gap-1">
           <p>
             © {year} {t.common.copyrightName}
           </p>

@@ -10,8 +10,12 @@ export async function getWizardProps(
 ): Promise<ContactWizardProps> {
   const t = getT(locale);
   const labels = t.contact.wizard;
-  const services = await getPublicServices(locale);
-  const products = await getPublicProducts(locale);
+  const [services, allProducts] = await Promise.all([
+    getPublicServices(locale),
+    getPublicProducts(locale),
+  ]);
+
+  const products = allProducts.filter((product) => !product.comingSoon);
 
   const serviceInterest = {
     value: "service",

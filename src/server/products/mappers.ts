@@ -2,11 +2,7 @@ import type { Product } from "@prisma/client";
 
 import type { Locale } from "@/shared/i18n/config";
 
-import type {
-  AdminProduct,
-  ProductImageRecord,
-  PublicProduct,
-} from "./types";
+import type { AdminProduct, ProductImageRecord, PublicProduct } from "./types";
 
 function toImages(record: Product): ProductImageRecord[] {
   return record.images
@@ -31,6 +27,7 @@ export function toAdminProduct(record: Product): AdminProduct {
     keywordsEn: record.keywordsEn,
     order: record.order,
     active: record.active,
+    comingSoon: record.comingSoon ?? false,
   };
 }
 
@@ -51,5 +48,6 @@ export function toPublicProduct(
       ? record.seoDescriptionAr
       : record.seoDescriptionEn,
     keywords: isArabic ? record.keywordsAr : record.keywordsEn,
+    comingSoon: record.comingSoon ?? false,
   };
 }

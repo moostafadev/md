@@ -20,6 +20,7 @@ export type AdminProduct = {
   keywordsEn: string | null;
   order: number;
   active: boolean;
+  comingSoon: boolean;
 };
 
 export type PublicProduct = {
@@ -31,6 +32,7 @@ export type PublicProduct = {
   seoTitle: string | null;
   seoDescription: string | null;
   keywords: string | null;
+  comingSoon: boolean;
 };
 
 export type ProductImageChange = {

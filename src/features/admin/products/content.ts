@@ -11,6 +11,7 @@ export const PRODUCTS_CONTENT = {
   item: {
     active: "ظاهر",
     hidden: "مخفي",
+    soon: "قريبًا",
     visibility: "إظهار في الموقع",
     edit: "تعديل",
     delete: "حذف",
@@ -71,6 +72,9 @@ export const PRODUCTS_CONTENT = {
     imageMakeMain: "اجعلها رئيسية",
     imageRemove: "إزالة الصورة",
     active: "إظهار المنتج في الموقع",
+    comingSoon: "منتج قريبًا",
+    comingSoonHint:
+      "يظهر في الصفحة الرئيسية بتصميم «قريبًا» بدون رابط معاينة، ولا يظهر ضمن خيارات التواصل معي.",
     submitCreate: "إضافة المنتج",
     submitEdit: "حفظ التعديلات",
     cancel: "إلغاء",

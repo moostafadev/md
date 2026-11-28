@@ -40,6 +40,7 @@ export function toProductFormData(
   for (const field of PRODUCT_TEXT_FIELDS) data.set(field, values[field]);
 
   data.set("active", String(values.active));
+  data.set("comingSoon", String(values.comingSoon));
 
   const files = images.flatMap((image) => (image.file ? [image.file] : []));
   const keepIds = images.flatMap((image) =>

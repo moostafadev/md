@@ -41,6 +41,23 @@
     animation: hero-blink 1s steps(1) infinite;
   }
 
+  .hero-fade {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--accent) 0%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 2.8%, transparent) 10%,
+      color-mix(in srgb, var(--accent) 10.4%, transparent) 20%,
+      color-mix(in srgb, var(--accent) 21.6%, transparent) 30%,
+      color-mix(in srgb, var(--accent) 35.2%, transparent) 40%,
+      color-mix(in srgb, var(--accent) 50%, transparent) 50%,
+      color-mix(in srgb, var(--accent) 64.8%, transparent) 60%,
+      color-mix(in srgb, var(--accent) 78.4%, transparent) 70%,
+      color-mix(in srgb, var(--accent) 89.6%, transparent) 80%,
+      color-mix(in srgb, var(--accent) 97.2%, transparent) 90%,
+      var(--accent) 100%
+    );
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-float,
     .hero-blink {

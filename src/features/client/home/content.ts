@@ -27,6 +27,11 @@ type HomeCtaContent = {
   description: string;
 };
 
+type ProductSoonContent = {
+  label: string;
+  note: string;
+};
+
 const latestPosts: Record<Locale, LatestPostsContent> = {
   ar: {
     eyebrow: "من المدونة",
@@ -124,6 +129,17 @@ const homeCta: Record<Locale, HomeCtaContent> = {
   },
 };
 
+const productSoon: Record<Locale, ProductSoonContent> = {
+  ar: {
+    label: "قريبًا",
+    note: "قيد التجهيز، سيتوفر قريبًا",
+  },
+  en: {
+    label: "Soon",
+    note: "In the works, available soon",
+  },
+};
+
 export function getLatestPostsContent(locale: Locale) {
   return latestPosts[locale];
 }
@@ -134,4 +150,8 @@ export function getWhyMeContent(locale: Locale) {
 
 export function getHomeCtaContent(locale: Locale) {
   return homeCta[locale];
+}
+
+export function getProductSoonContent(locale: Locale) {
+  return productSoon[locale];
 }

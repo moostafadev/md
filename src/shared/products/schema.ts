@@ -56,6 +56,7 @@ export const productSchema = z.object({
   keywordsAr: keywords,
   keywordsEn: keywords,
   active: z.boolean(),
+  comingSoon: z.boolean(),
 });
 
 export type ProductInput = z.infer<typeof productSchema>;

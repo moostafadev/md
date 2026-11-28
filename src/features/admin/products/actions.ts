@@ -86,6 +86,7 @@ function parseProductForm(formData: FormData): ParsedProductForm {
   const parsed = productSchema.safeParse({
     ...readTextFields(formData),
     active: formData.get("active") === "true",
+    comingSoon: formData.get("comingSoon") === "true",
   });
 
   if (!parsed.success) return { ok: false, message: errors.invalid };

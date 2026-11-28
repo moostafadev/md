@@ -26,14 +26,13 @@ export function ProductItem({
 }: ProductItemProps) {
   const content = PRODUCTS_CONTENT.item;
   const { openDialog } = useDialog();
-  const cover = product.images.find((image) => image.isMain) ?? product.images[0];
+  const cover =
+    product.images.find((image) => image.isMain) ?? product.images[0];
 
   const handleDelete = () => {
     openDialog({
       title: PRODUCTS_CONTENT.delete.title,
-      children: (
-        <DeleteProductDialog id={product.id} title={product.titleAr} />
-      ),
+      children: <DeleteProductDialog id={product.id} title={product.titleAr} />,
     });
   };
 
@@ -68,6 +67,11 @@ export function ProductItem({
             >
               {product.active ? content.active : content.hidden}
             </Tag>
+            {product.comingSoon && (
+              <Tag color="WARNING" variant="soft" size="xs">
+                {content.soon}
+              </Tag>
+            )}
             {product.images.length > 0 && (
               <Tag color="MAIN" variant="soft" size="xs">
                 {content.imagesCount.replace(

@@ -15,7 +15,7 @@ export function Hero({ locale }: HeroProps) {
     <section className="relative isolate flex flex-1 flex-col overflow-hidden">
       <HeroBackground />
 
-      <div className="container grid flex-1 items-center gap-12 py-12 md:grid-cols-[1.1fr_1fr] md:py-20">
+      <div className="container grid flex-1 items-center gap-12 pt-12 pb-20 md:grid-cols-[1.1fr_1fr] md:pt-20 md:pb-28">
         <HeroStagger className="flex flex-col items-start gap-6">
           <HeroTitle
             text={t.home.title}

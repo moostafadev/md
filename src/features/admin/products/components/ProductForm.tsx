@@ -87,6 +87,7 @@ export function ProductForm({ product }: ProductFormProps) {
           keywordsAr: product?.keywordsAr ?? "",
           keywordsEn: product?.keywordsEn ?? "",
           active: product?.active ?? true,
+          comingSoon: product?.comingSoon ?? false,
         }}
         className="flex flex-col gap-6"
       >
@@ -169,7 +170,19 @@ export function ProductForm({ product }: ProductFormProps) {
           />
         </div>
 
-        <Switch<ProductFormValues> name="active" label={content.active} />
+        <section className="flex flex-col gap-4 border-t border-border pt-6">
+          <Switch<ProductFormValues> name="active" label={content.active} />
+
+          <div className="flex flex-col gap-2">
+            <Switch<ProductFormValues>
+              name="comingSoon"
+              label={content.comingSoon}
+            />
+            <p className="text-xs leading-6 text-muted-foreground">
+              {content.comingSoonHint}
+            </p>
+          </div>
+        </section>
 
         <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border pb-1.5 pe-1.5 pt-5">
           <Link

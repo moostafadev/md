@@ -51,7 +51,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ThemeProvider>
           <ToastProvider>
             <DialogProvider>
-              <div className="flex min-h-screen flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
+              <div className="flex min-h-screen flex-col pb-(--mobile-nav-height,calc(4.25rem+env(safe-area-inset-bottom))) md:pb-0">
                 <Header locale={locale} />
 
                 {children}

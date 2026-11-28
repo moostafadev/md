@@ -6,7 +6,7 @@ export async function getChoiceTitle(
 ) {
   if (interest === "product") {
     const product = await prisma.product.findFirst({
-      where: { id, active: true },
+      where: { id, active: true, NOT: { comingSoon: true } },
       select: { titleAr: true },
     });
 

@@ -35,6 +35,9 @@ export type OfferingItem = {
   images?: string[];
   previewUrl?: string | null;
   previewLabel?: string;
+  soon?: boolean;
+  soonLabel?: string;
+  soonNote?: string;
 };
 
 export type OfferingSectionProps = {
@@ -45,6 +48,7 @@ export type OfferingSectionProps = {
   items: OfferingItem[];
   gridClassName: string;
   tone?: SectionTone;
+  placeholderIcon?: LucideIcon;
 };
 
 export type ServicesJsonLdProps = {
@@ -58,6 +62,21 @@ export type SectionHeaderProps = {
   title: string;
   description: string;
   action?: ReactNode;
+};
+
+export type SoonOverlayProps = {
+  label: string;
+  dimmed?: boolean;
+};
+
+export type MediaPlaceholderProps = {
+  Icon: LucideIcon;
+  faded?: boolean;
+};
+
+export type NumberBadgeProps = {
+  value: string;
+  soon?: boolean;
 };
 
 export type WhyMeIcons = Record<WhyMeKey, LucideIcon>;
