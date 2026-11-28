@@ -4,6 +4,7 @@ import { Tag } from "@/components/custom/tag";
 import { LocaleLink } from "@/shared/i18n/navigation";
 
 import type { PostCardProps } from "../types";
+import { PostCoverPlaceholder } from "./PostCoverPlaceholder";
 import { PostMeta } from "./PostMeta";
 
 export function PostCard({
@@ -27,10 +28,7 @@ export function PostCard({
           />
         </div>
       ) : (
-        <div
-          aria-hidden="true"
-          className="aspect-video border-b-2 border-edge bg-secondary/50"
-        />
+        <PostCoverPlaceholder />
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-5">
