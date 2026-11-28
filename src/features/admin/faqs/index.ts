@@ -1,0 +1,1 @@
+export { FaqsPanel } from "./FaqsPanel";

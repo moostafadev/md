@@ -49,6 +49,23 @@ model Service {
   @@index([active, order])
 }
 
+model Faq {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  questionAr String
+  questionEn String
+  answerAr   String
+  answerEn   String
+  categoryAr String?
+  categoryEn String?
+  clicks     Int      @default(0)
+  order      Int      @default(0)
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([active, order])
+}
+
 type ProjectImage {
   url      String
   publicId String

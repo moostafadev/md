@@ -11,6 +11,7 @@ import { Footer } from "@/components/layout/footer";
 import { ThemeInit, ThemeProvider } from "@/shared/theme/components";
 import { DialogProvider } from "@/providers/dialog";
 import { ToastProvider } from "@/providers/toast";
+import { FaqChat } from "@/features/client/faq-chat";
 
 type Props = {
   children: React.ReactNode;
@@ -57,6 +58,8 @@ export default async function LocaleLayout({ children, params }: Props) {
 
                 <Footer locale={locale} />
               </div>
+
+              <FaqChat locale={locale} />
             </DialogProvider>
           </ToastProvider>
         </ThemeProvider>

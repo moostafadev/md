@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { IdeasPage } from "@/features/admin/blog/ideas/IdeasPage";
+import { SettingsPage } from "@/features/admin/settings";
 import { AdminLoading, getAdminNavItem } from "@/features/admin/shell";
 
 export const maxDuration = 120;
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AdminSettings() {
   return (
     <Suspense fallback={<AdminLoading />}>
-      <IdeasPage />
+      <SettingsPage />
     </Suspense>
   );
 }
