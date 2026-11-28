@@ -97,3 +97,18 @@ export type PostImageChange = {
 };
 
 export type MutationResult = "ok" | "notFound" | "slugTaken";
+
+export type PostsPageQuery = {
+  categorySlug: string | null;
+  offset: number;
+  limit: number;
+};
+
+export type PublicPostsPage = {
+  posts: PublicPostCard[];
+  hasMore: boolean;
+};
+
+export type PublicCategoryCount = PublicTerm & {
+  count: number;
+};

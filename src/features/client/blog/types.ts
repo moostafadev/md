@@ -1,6 +1,15 @@
-import type { PublicPost, PublicPostCard } from "@/server/blog/types";
+import type { ReactNode } from "react";
+
+import type {
+  PublicCategoryCount,
+  PublicPost,
+  PublicPostCard,
+  PublicPostsPage,
+} from "@/server/blog/types";
 import type { TocItem } from "@/shared/blog/toc";
 import type { Locale } from "@/shared/i18n/config";
+
+import type { BlogPageLabels } from "./content";
 
 export type BlogPageProps = {
   locale: Locale;
@@ -37,4 +46,59 @@ export type RelatedPostsProps = {
 export type PostJsonLdProps = {
   locale: Locale;
   post: PublicPost;
+};
+
+export type BlogJsonLdProps = {
+  locale: Locale;
+  posts: PublicPostCard[];
+};
+
+export type ReadTrackerProps = {
+  postId: string;
+};
+
+export type LoadPostsResult =
+  | { ok: true; posts: PublicPostCard[]; hasMore: boolean }
+  | { ok: false };
+
+export type BlogSectionProps = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  children: ReactNode;
+};
+
+export type PostGridProps = {
+  posts: PublicPostCard[];
+  locale: Locale;
+  headingAs?: "h2" | "h3";
+};
+
+export type PostsFeedProps = {
+  locale: Locale;
+  categorySlug: string | null;
+  initial: PublicPostsPage;
+  labels: BlogPageLabels;
+};
+
+export type MostReadSectionProps = {
+  locale: Locale;
+  labels: BlogPageLabels;
+};
+
+export type CategorySectionsProps = {
+  locale: Locale;
+  categories: PublicCategoryCount[];
+  labels: BlogPageLabels;
+};
+
+export type SectionNavItem = {
+  id: string;
+  label: string;
+};
+
+export type SectionNavProps = {
+  items: SectionNavItem[];
+  label: string;
 };

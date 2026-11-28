@@ -224,6 +224,16 @@ model Post {
   @@index([featured])
 }
 
+model PostReadStat {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  postId    String   @unique @db.ObjectId
+  seconds   Int      @default(0)
+  sessions  Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@index([seconds])
+}
+
 model BlogAiSettings {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   key       String   @unique @default("author")

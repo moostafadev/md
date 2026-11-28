@@ -16,6 +16,12 @@ import {
   toPublicTerm,
 } from "./mappers";
 import { CARD_SELECT, SUMMARY_SELECT, TERM_SELECT } from "./selects";
+import {
+  loadCategoryTerms,
+  loadTerms,
+  publishedWhere,
+  resolveFilter,
+} from "./shared";
 import type {
   AdminPost,
   AdminPostSummary,
@@ -24,61 +30,10 @@ import type {
   PublicPostCard,
   PublicPostLookup,
   PublicTerm,
-  TermSource,
 } from "./types";
-
-function publishedWhere(): Prisma.PostWhereInput {
-  return {
-    OR: [
-      { status: "PUBLISHED" },
-      { status: "SCHEDULED", publishedAt: { lte: new Date() } },
-    ],
-  };
-}
 
 function slugWhere(locale: Locale, slug: string): Prisma.PostWhereInput {
   return locale === "ar" ? { slugAr: slug } : { slugEn: slug };
-}
-
-async function loadTerms(ids: string[]) {
-  const unique = [...new Set(ids)];
-
-  if (unique.length === 0) return new Map<string, TermSource>();
-
-  const records = await prisma.blogTerm.findMany({
-    where: { id: { in: unique }, active: true },
-    select: TERM_SELECT,
-  });
-
-  return new Map(records.map((record) => [record.id, record]));
-}
-
-async function resolveFilter(filter: PostFilter) {
-  const clauses: Prisma.PostWhereInput[] = [];
-
-  if (filter.categorySlug) {
-    const term = await prisma.blogTerm.findFirst({
-      where: { kind: "CATEGORY", slug: filter.categorySlug, active: true },
-      select: { id: true },
-    });
-
-    if (!term) return null;
-
-    clauses.push({ categoryId: term.id });
-  }
-
-  if (filter.tagSlug) {
-    const term = await prisma.blogTerm.findFirst({
-      where: { kind: "TAG", slug: filter.tagSlug, active: true },
-      select: { id: true },
-    });
-
-    if (!term) return null;
-
-    clauses.push({ tagIds: { has: term.id } });
-  }
-
-  return clauses;
 }
 
 export async function getPublicPosts(
@@ -102,9 +57,7 @@ export async function getPublicPosts(
     select: CARD_SELECT,
   });
 
-  const terms = await loadTerms(
-    records.flatMap((record) => (record.categoryId ? [record.categoryId] : [])),
-  );
+  const terms = await loadCategoryTerms(records);
 
   return records.map((record) => toPublicCard(record, locale, terms));
 }
@@ -182,9 +135,7 @@ export async function getRelatedPosts(
     select: CARD_SELECT,
   });
 
-  const terms = await loadTerms(
-    records.flatMap((record) => (record.categoryId ? [record.categoryId] : [])),
-  );
+  const terms = await loadCategoryTerms(records);
 
   return records.map((record) => toPublicCard(record, locale, terms));
 }

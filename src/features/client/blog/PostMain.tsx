@@ -14,6 +14,7 @@ import { getT } from "@/shared/i18n/dictionaries";
 
 import { PostJsonLd } from "./components/PostJsonLd";
 import { PostMeta } from "./components/PostMeta";
+import { ReadTracker } from "./components/ReadTracker";
 import { PostToc } from "./components/PostToc";
 import { RelatedPosts } from "./components/RelatedPosts";
 import { getBlogPostLabels } from "./content";
@@ -36,6 +37,7 @@ export async function BlogPostPage({ locale, slug }: BlogPostPageProps) {
   return (
     <main className="container flex flex-1 flex-col gap-4 py-6 md:gap-6 md:py-8">
       <PostJsonLd locale={locale} post={post} />
+      <ReadTracker postId={post.id} />
 
       <Breadcrumb
         items={[{ label: t.common.blog, href: "/blog" }, { label: post.title }]}

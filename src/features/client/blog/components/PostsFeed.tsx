@@ -1,0 +1,72 @@
+"use client";
+
+import { useState, useTransition } from "react";
+
+import { Button } from "@/components/custom/button";
+
+import { loadPostsAction } from "../actions";
+import type { PostsFeedProps } from "../types";
+import { PostGrid } from "./PostGrid";
+
+export function PostsFeed({
+  locale,
+  categorySlug,
+  initial,
+  labels,
+}: PostsFeedProps) {
+  const [posts, setPosts] = useState(initial.posts);
+  const [hasMore, setHasMore] = useState(initial.hasMore);
+  const [failed, setFailed] = useState(false);
+  const [pending, startTransition] = useTransition();
+
+  const handleLoadMore = () => {
+    setFailed(false);
+
+    startTransition(async () => {
+      const result = await loadPostsAction(locale, categorySlug, posts.length);
+
+      if (!result.ok) {
+        setFailed(true);
+
+        return;
+      }
+
+      setPosts((current) => {
+        const seen = new Set(current.map((post) => post.id));
+
+        return [
+          ...current,
+          ...result.posts.filter((post) => !seen.has(post.id)),
+        ];
+      });
+      setHasMore(result.hasMore);
+    });
+  };
+
+  return (
+    <div className="flex flex-col gap-4 md:gap-6">
+      <PostGrid posts={posts} locale={locale} />
+
+      {failed && (
+        <p role="alert" className="text-sm text-danger">
+          {labels.loadFailed}
+        </p>
+      )}
+
+      {hasMore && (
+        <div className="flex justify-center pe-1.5 pb-1.5">
+          <Button
+            color="MAIN"
+            variant="outline"
+            size="lg"
+            shadow
+            loading={pending}
+            onClick={handleLoadMore}
+          >
+            {labels.loadMore}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
