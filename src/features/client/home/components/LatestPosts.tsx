@@ -17,7 +17,7 @@ export async function LatestPosts({ locale }: HomePageProps) {
     <section
       id="latest-posts"
       aria-labelledby="latest-posts-heading"
-      className={SECTION_TONE_CLASSES.tinted}
+      className={SECTION_TONE_CLASSES.default}
     >
       <div className="container flex flex-col gap-8 py-12 md:gap-10 md:py-16">
         <SectionHeader

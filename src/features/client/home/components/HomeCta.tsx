@@ -16,7 +16,7 @@ export function HomeCta({ locale }: HomePageProps) {
     <section
       id="contact-cta"
       aria-labelledby="home-cta-heading"
-      className={SECTION_TONE_CLASSES.default}
+      className={SECTION_TONE_CLASSES.tinted}
     >
       <div className="container py-12 md:py-16">
         <Card className="flex flex-col gap-6 p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">

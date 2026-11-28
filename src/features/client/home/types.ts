@@ -6,8 +6,6 @@ import type { Locale } from "@/shared/i18n/config";
 
 export type SectionTone = "default" | "tinted";
 
-export type WhyMeKey = "speed" | "seo" | "bilingual" | "communication";
-
 export type HomePageProps = {
   locale: Locale;
 };
@@ -78,5 +76,3 @@ export type NumberBadgeProps = {
   value: string;
   soon?: boolean;
 };
-
-export type WhyMeIcons = Record<WhyMeKey, LucideIcon>;

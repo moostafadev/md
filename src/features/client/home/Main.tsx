@@ -8,7 +8,6 @@ import {
   LatestPosts,
   Products,
   Services,
-  WhyMe,
 } from "./components";
 import type { HomePageProps } from "./types";
 
@@ -30,8 +29,6 @@ export function HomePage({ locale }: HomePageProps) {
       <Suspense fallback={null}>
         <FeaturedProjects locale={locale} />
       </Suspense>
-
-      <WhyMe locale={locale} />
 
       <Suspense fallback={null}>
         <LatestPosts locale={locale} />
