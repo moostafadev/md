@@ -27,7 +27,7 @@ export function FaqChat({ locale }: FaqChatProps) {
 
   const handleClose = () => {
     setOpen(false);
-    launcherRef.current?.focus();
+    launcherRef.current?.focus({ preventScroll: true });
   };
 
   return (
