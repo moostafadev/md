@@ -17,6 +17,12 @@ const adminHeaders = [
   },
 ];
 
+const apiHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+  { key: "Cache-Control", value: "no-store, max-age=0" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -53,6 +59,10 @@ const nextConfig: NextConfig = {
       {
         source: "/admin/:path*",
         headers: adminHeaders,
+      },
+      {
+        source: "/api/:path*",
+        headers: apiHeaders,
       },
     ];
   },

@@ -567,6 +567,114 @@
 			"problemMatcher": [
 				"$tsc"
 			]
+		},
+		{
+			"label": "Build Next.js project",
+			"type": "shell",
+			"command": "npm run build",
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Review changes",
+			"type": "shell",
+			"command": "git --no-pager status --short; git --no-pager diff --stat; git --no-pager diff -- next.config.ts src/shared/i18n/metadata.ts src/app/sitemap.ts src/app/robots.ts tsconfig.json",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Review git changes",
+			"type": "shell",
+			"command": "git --no-pager status --short && git --no-pager diff --stat",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start SEO verification server",
+			"type": "shell",
+			"command": "npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify SEO routes",
+			"type": "shell",
+			"command": "curl.exe -I http://localhost:3000/robots.txt && curl.exe -I http://localhost:3000/sitemap.xml && curl.exe -I http://localhost:3000/ar/not-a-real-page",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Fetch SEO routes",
+			"type": "shell",
+			"command": "node -e \"for (const p of ['/robots.txt','/sitemap.xml','/ar/not-a-real-page']) fetch('http://localhost:3000'+p).then(async r=>console.log(p,r.status,r.headers.get('content-type'),(await r.text()).slice(0,160))).catch(e=>console.error(e))\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find dev server PID",
+			"type": "shell",
+			"command": "for /f \"tokens=5\" %a in ('netstat -ano ^| findstr :3000') do @echo %a",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "List Node processes",
+			"type": "shell",
+			"command": "tasklist /fi \"imagename eq node.exe\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint SEO changes",
+			"type": "shell",
+			"command": "npm run lint",
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			]
+		},
+		{
+			"label": "Lint final SEO changes",
+			"type": "shell",
+			"command": "npm run lint",
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			]
+		},
+		{
+			"label": "Build final SEO changes",
+			"type": "shell",
+			"command": "npm run build",
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Build app without Prisma generate",
+			"type": "shell",
+			"command": "npx next build",
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "lint",
+			"type": "shell",
+			"command": "npm run lint",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "next-build",
+			"type": "shell",
+			"command": "npx next build",
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

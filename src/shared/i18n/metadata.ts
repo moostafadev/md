@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import ar from "./translations/ar";
 import en from "./translations/en";
 import { getPath } from "./path";
-import type { Locale } from "./config";
+import { defaultLocale, type Locale } from "./config";
 
 const dictionaries = { ar, en };
 
@@ -37,6 +37,7 @@ export function getMetadata(locale: Locale, page?: PageMetadata): Metadata {
           title,
           description,
           locale: ogLocale,
+          alternateLocale: locale === "ar" ? ["en_US"] : ["ar_EG"],
           url,
           images,
           publishedTime: page.publishedTime,
@@ -47,6 +48,7 @@ export function getMetadata(locale: Locale, page?: PageMetadata): Metadata {
           title,
           description,
           locale: ogLocale,
+          alternateLocale: locale === "ar" ? ["en_US"] : ["ar_EG"],
           url,
           images,
         };
@@ -70,7 +72,19 @@ export function getMetadata(locale: Locale, page?: PageMetadata): Metadata {
       languages: {
         ar: getPath("ar", page?.paths?.ar ?? path),
         en: getPath("en", page?.paths?.en ?? path),
+        "x-default": getPath(
+          defaultLocale,
+          page?.paths?.[defaultLocale] ?? path,
+        ),
       },
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
 
     openGraph,

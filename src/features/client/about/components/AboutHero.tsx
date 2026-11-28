@@ -1,4 +1,3 @@
-import { Badge } from "@/components/custom/badge";
 import { Tag } from "@/components/custom/tag";
 import { getT } from "@/shared/i18n/dictionaries";
 
