@@ -2,6 +2,7 @@ import type { SelectOption } from "@/components/custom/select";
 import type { ImageAsset } from "@/shared/blog/blocks";
 import type { TermKind } from "@/shared/blog/constants";
 import type { PostStatus } from "@/shared/blog/constants";
+import type { PosterTemplateKey } from "@/shared/blog/poster";
 import type {
   AdminPost,
   AdminPostSummary,
@@ -26,6 +27,12 @@ export type PostFormValues = {
   seoDescriptionEn: string;
   keywordsAr: string;
   keywordsEn: string;
+  posterTitleAr: string;
+  posterTitleEn: string;
+  posterTextAr: string;
+  posterTextEn: string;
+  posterTemplate: PosterTemplateKey;
+  posterThemeColor: string;
   cover?: FileList;
 };
 

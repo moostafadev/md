@@ -675,6 +675,177 @@
 			"command": "npx next build",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Validate poster changes",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"tsc",
+				"--noEmit"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Generate Prisma and validate",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"prisma",
+				"generate"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Type-check poster changes",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"tsc",
+				"--noEmit"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Final type-check",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"tsc",
+				"--noEmit"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Lint blog content fix",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"eslint",
+				"src/features/admin/blog/content.ts"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Lint builder labels",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"eslint",
+				"src/features/admin/blog/content.ts",
+				"src/features/admin/blog/builder"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Install poster image export",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"html-to-image"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Lint poster header and export",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"eslint",
+				"src/features/admin/blog/components/PosterGenerator.tsx",
+				"src/shared/blog/poster"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Type-check poster export",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"tsc",
+				"--noEmit"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Lint final poster design",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"eslint",
+				"src/features/admin/blog/components/PosterGenerator.tsx",
+				"src/shared/blog/poster",
+				"src/app/(admin)/layout.tsx",
+				"src/app/(site)/[locale]/blog/[slug]/opengraph-image.tsx"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Final poster lint",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"eslint",
+				"src/features/admin/blog/components/PosterGenerator.tsx",
+				"src/shared/blog/poster",
+				"src/app/(admin)/layout.tsx",
+				"src/app/(site)/[locale]/blog/[slug]/opengraph-image.tsx"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Temporary poster validation",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"npx prisma generate && npx eslint src/features/admin/blog/components/PosterGenerator.tsx src/features/admin/blog/components/PostForm.tsx src/features/admin/blog/draft/lib.ts src/features/admin/blog/poster src/shared/blog/poster src/server/blog/mappers.ts src/server/blog/poster.ts \"src/app/(site)/[locale]/blog/[slug]/opengraph-image.tsx\" && npx tsc --noEmit && git diff --check && git status --short"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Regenerate Prisma client",
+			"type": "shell",
+			"command": "npx prisma generate",
+			"isBackground": false
 		}
 	]
 }

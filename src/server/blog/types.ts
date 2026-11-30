@@ -1,5 +1,6 @@
 import type { Block } from "@/shared/blog/blocks";
 import type { PostStatus, TermKind } from "@/shared/blog/constants";
+import type { PosterTemplateKey } from "@/shared/blog/poster";
 
 export type TermSource = {
   id: string;
@@ -25,6 +26,14 @@ export type PostCover = {
   height: number;
 };
 
+export type AdminPostPoster = {
+  title: string;
+  text: string;
+  date: string;
+  template: PosterTemplateKey;
+  themeColor: string;
+};
+
 export type AdminPost = {
   id: string;
   titleAr: string;
@@ -36,6 +45,12 @@ export type AdminPost = {
   contentAr: Block[];
   contentEn: Block[];
   cover: PostCover | null;
+  posterTitleAr: string | null;
+  posterTitleEn: string | null;
+  posterTextAr: string | null;
+  posterTextEn: string | null;
+  posterTemplate: PosterTemplateKey;
+  posterThemeColor: string;
   categoryId: string | null;
   tagIds: string[];
   status: PostStatus;
@@ -58,6 +73,16 @@ export type AdminPostSummary = {
   publishedAt: string | null;
   coverUrl: string | null;
   categoryTitle: string | null;
+  poster: AdminPostPoster;
+};
+
+export type PublicPostPoster = {
+  title: string;
+  text: string;
+  category: string | null;
+  date: string;
+  template: PosterTemplateKey;
+  themeColor: string;
 };
 
 export type PublicPostCard = {
@@ -66,6 +91,8 @@ export type PublicPostCard = {
   title: string;
   excerpt: string;
   cover: PostCover | null;
+  posterVersion: number;
+  poster: PublicPostPoster;
   category: PublicTerm | null;
   publishedAt: string;
   readingMinutes: number;

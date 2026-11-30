@@ -35,6 +35,13 @@ enum TicketInterest {
   PRODUCT
 }
 
+enum PosterTemplate {
+  MINIMAL
+  GRADIENT
+  EDITORIAL
+  DARK
+}
+
 model LoginAttempt {
   id          String    @id @default(auto()) @map("_id") @db.ObjectId
   key         String    @unique
@@ -190,25 +197,31 @@ model BlogTerm {
 }
 
 model Post {
-  id               String     @id @default(auto()) @map("_id") @db.ObjectId
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
   titleAr          String
   titleEn          String
-  slugAr           String     @unique
-  slugEn           String     @unique
+  slugAr           String         @unique
+  slugEn           String         @unique
   excerptAr        String
   excerptEn        String
   contentAr        Json
   contentEn        Json
-  readingAr        Int        @default(1)
-  readingEn        Int        @default(1)
+  readingAr        Int            @default(1)
+  readingEn        Int            @default(1)
   coverUrl         String?
   coverId          String?
   coverWidth       Int?
   coverHeight      Int?
-  categoryId       String?    @db.ObjectId
-  tagIds           String[]   @db.ObjectId
-  status           PostStatus @default(DRAFT)
-  featured         Boolean    @default(false)
+  posterTitleAr    String?
+  posterTitleEn    String?
+  posterTextAr     String?
+  posterTextEn     String?
+  posterTemplate   PosterTemplate @default(MINIMAL)
+  posterThemeColor String?
+  categoryId       String?        @db.ObjectId
+  tagIds           String[]       @db.ObjectId
+  status           PostStatus     @default(DRAFT)
+  featured         Boolean        @default(false)
   publishedAt      DateTime?
   seoTitleAr       String?
   seoTitleEn       String?
@@ -216,8 +229,8 @@ model Post {
   seoDescriptionEn String?
   keywordsAr       String?
   keywordsEn       String?
-  createdAt        DateTime   @default(now())
-  updatedAt        DateTime   @updatedAt
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   @@index([status, publishedAt])
   @@index([categoryId])

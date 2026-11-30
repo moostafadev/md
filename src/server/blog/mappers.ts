@@ -3,6 +3,13 @@ import type { BlogTerm, Post, Prisma } from "@prisma/client";
 import { blocksSchema } from "@/shared/blog/blocks";
 import type { Block } from "@/shared/blog/blocks";
 import type { Locale } from "@/shared/i18n/config";
+import {
+  DEFAULT_POSTER_THEME_COLOR,
+  POSTER_TEMPLATES,
+  formatPosterDate,
+  isPosterThemeColor,
+  type PosterTemplateKey,
+} from "@/shared/blog/poster";
 
 import type { CardRecord, SummaryRecord } from "./selects";
 import type {
@@ -38,6 +45,16 @@ function toCover(record: CoverFields): PostCover | null {
   };
 }
 
+function toPosterTemplate(value: string): PosterTemplateKey {
+  return (POSTER_TEMPLATES as readonly string[]).includes(value)
+    ? (value as PosterTemplateKey)
+    : "MINIMAL";
+}
+
+function toPosterThemeColor(value: string | null): string {
+  return isPosterThemeColor(value) ? value : DEFAULT_POSTER_THEME_COLOR;
+}
+
 export function toAdminTerm(record: BlogTerm): AdminTerm {
   return {
     id: record.id,
@@ -69,6 +86,12 @@ export function toAdminPost(record: Post): AdminPost {
     contentAr: toBlocks(record.contentAr),
     contentEn: toBlocks(record.contentEn),
     cover: toCover(record),
+    posterTitleAr: record.posterTitleAr,
+    posterTitleEn: record.posterTitleEn,
+    posterTextAr: record.posterTextAr,
+    posterTextEn: record.posterTextEn,
+    posterTemplate: toPosterTemplate(record.posterTemplate),
+    posterThemeColor: toPosterThemeColor(record.posterThemeColor),
     categoryId: record.categoryId,
     tagIds: record.tagIds,
     status: record.status,
@@ -98,6 +121,13 @@ export function toAdminSummary(
     categoryTitle: record.categoryId
       ? (categories.get(record.categoryId) ?? null)
       : null,
+    poster: {
+      title: record.posterTitleAr?.trim() || record.titleAr,
+      text: record.posterTextAr?.trim() || record.excerptAr,
+      date: (record.publishedAt ?? record.createdAt).toISOString(),
+      template: toPosterTemplate(record.posterTemplate),
+      themeColor: toPosterThemeColor(record.posterThemeColor),
+    },
   };
 }
 
@@ -115,6 +145,19 @@ export function toPublicCard(
     title: isArabic ? record.titleAr : record.titleEn,
     excerpt: isArabic ? record.excerptAr : record.excerptEn,
     cover: toCover(record),
+    posterVersion: record.updatedAt.getTime(),
+    poster: {
+      title:
+        (isArabic ? record.posterTitleAr : record.posterTitleEn)?.trim() ||
+        (isArabic ? record.titleAr : record.titleEn),
+      text:
+        (isArabic ? record.posterTextAr : record.posterTextEn)?.trim() ||
+        (isArabic ? record.excerptAr : record.excerptEn),
+      category: category ? toPublicTerm(category, locale).title : null,
+      date: formatPosterDate(record.publishedAt ?? record.createdAt, locale),
+      template: toPosterTemplate(record.posterTemplate),
+      themeColor: toPosterThemeColor(record.posterThemeColor),
+    },
     category: category ? toPublicTerm(category, locale) : null,
     publishedAt: (record.publishedAt ?? record.createdAt).toISOString(),
     readingMinutes: isArabic ? record.readingAr : record.readingEn,

@@ -12,22 +12,35 @@ export const CARD_SELECT = {
   coverWidth: true,
   coverHeight: true,
   categoryId: true,
+  posterTitleAr: true,
+  posterTitleEn: true,
+  posterTextAr: true,
+  posterTextEn: true,
+  posterTemplate: true,
+  posterThemeColor: true,
   publishedAt: true,
   readingAr: true,
   readingEn: true,
   featured: true,
   createdAt: true,
+  updatedAt: true,
 } satisfies Prisma.PostSelect;
 
 export const SUMMARY_SELECT = {
   id: true,
   titleAr: true,
   titleEn: true,
+  excerptAr: true,
   status: true,
   featured: true,
   publishedAt: true,
+  createdAt: true,
   coverUrl: true,
   categoryId: true,
+  posterTitleAr: true,
+  posterTextAr: true,
+  posterTemplate: true,
+  posterThemeColor: true,
 } satisfies Prisma.PostSelect;
 
 export const TERM_SELECT = {

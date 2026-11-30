@@ -39,6 +39,8 @@ export function toPostFormData(
   data.set("tagIds", JSON.stringify(values.tagIds));
   data.set("contentAr", JSON.stringify(contentAr));
   data.set("contentEn", JSON.stringify(contentEn));
+  data.set("posterTemplate", values.posterTemplate);
+  data.set("posterThemeColor", values.posterThemeColor);
   data.set("removeImage", String(removeImage));
 
   const file = values.cover?.[0];

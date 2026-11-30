@@ -21,7 +21,7 @@ export async function PostEditPage({ id }: PostEditPageProps) {
   return (
     <main className="flex flex-1 flex-col gap-3 md:gap-4">
       <PageHeading
-        eyebrow={content.editEyebrow}
+        eyebrow={BLOG_CONTENT.tabs.label}
         title={content.editTitle}
         description={content.editDescription}
       />

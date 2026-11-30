@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ImageOff, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
 import { Button, getButtonClassName } from "@/components/custom/button";
 import { Card } from "@/components/custom/card";
@@ -10,17 +10,21 @@ import { Switch } from "@/components/custom/switch";
 import { Tag } from "@/components/custom/tag";
 import { useDialog } from "@/providers/dialog";
 import { formatPostDate } from "@/shared/blog/format";
+import { formatPosterDate } from "@/shared/blog/poster";
+import { useTheme } from "@/shared/theme/context";
 
 import { getPostEditPath } from "../constants";
 import { BLOG_CONTENT } from "../content";
 import { getStatusColor } from "../lib";
+import { PosterPreviewRenderer } from "../poster";
+import type { PosterPreviewData } from "../poster";
 import type { PostItemProps } from "../types";
 import { DeletePostDialog } from "./DeletePostDialog";
 
 const STATUS_LABELS = {
-  PUBLISHED: BLOG_CONTENT.item.published,
-  SCHEDULED: BLOG_CONTENT.item.scheduled,
-  DRAFT: BLOG_CONTENT.item.draft,
+  PUBLISHED: BLOG_CONTENT.list.status.PUBLISHED,
+  SCHEDULED: BLOG_CONTENT.list.status.SCHEDULED,
+  DRAFT: BLOG_CONTENT.list.status.DRAFT,
 } as const;
 
 export function PostItem({
@@ -29,12 +33,30 @@ export function PostItem({
   onPublish,
   onFeature,
 }: PostItemProps) {
-  const content = BLOG_CONTENT.item;
+  const content = {
+    featured: BLOG_CONTENT.list.columns.featured,
+    noCategory: BLOG_CONTENT.form.noCategory,
+    publish: BLOG_CONTENT.list.actions.publish,
+    feature: BLOG_CONTENT.list.columns.featured,
+    edit: BLOG_CONTENT.list.actions.edit,
+    delete: BLOG_CONTENT.list.actions.delete,
+  };
   const { openDialog } = useDialog();
+  const { resolvedTheme } = useTheme();
+
+  const posterPreview: PosterPreviewData = {
+    title: post.poster.title,
+    text: post.poster.text,
+    category: post.categoryTitle,
+    date: formatPosterDate(new Date(post.poster.date), "ar"),
+    locale: "ar",
+    appearance: resolvedTheme,
+    themeColor: post.poster.themeColor,
+  };
 
   const handleDelete = () => {
     openDialog({
-      title: BLOG_CONTENT.delete.title,
+      title: BLOG_CONTENT.list.delete.title,
       children: <DeletePostDialog id={post.id} title={post.titleAr} />,
     });
   };
@@ -42,19 +64,20 @@ export function PostItem({
   return (
     <Card as="article" className="flex flex-col gap-3 p-3 md:p-4">
       <div className="flex min-w-0 items-start gap-3 md:gap-4">
-        <div className="relative size-20 shrink-0 overflow-hidden border-2 border-edge bg-secondary md:size-24">
+        <div className="relative aspect-[1200/630] w-32 shrink-0 overflow-hidden border-2 border-edge bg-secondary md:w-48">
           {post.coverUrl ? (
             <Image
               src={post.coverUrl}
               alt=""
               fill
-              sizes="96px"
+              sizes="192px"
               className="object-cover"
             />
           ) : (
-            <span className="flex size-full items-center justify-center text-muted-foreground">
-              <ImageOff aria-hidden="true" className="size-6" />
-            </span>
+            <PosterPreviewRenderer
+              template={post.poster.template}
+              {...posterPreview}
+            />
           )}
         </div>
 

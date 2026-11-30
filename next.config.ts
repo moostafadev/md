@@ -23,6 +23,8 @@ const apiHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
 ];
 
+const posterHeaders = [{ key: "X-Content-Type-Options", value: "nosniff" }];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -61,8 +63,12 @@ const nextConfig: NextConfig = {
         headers: adminHeaders,
       },
       {
-        source: "/api/:path*",
+        source: "/api/:path((?!blog/poster/).*)",
         headers: apiHeaders,
+      },
+      {
+        source: "/api/blog/poster/:path*",
+        headers: posterHeaders,
       },
     ];
   },

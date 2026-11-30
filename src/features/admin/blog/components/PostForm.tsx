@@ -12,6 +12,7 @@ import { Tabs } from "@/components/custom/tabs";
 import { getImageRules } from "@/features/admin/services/lib";
 import { useToast } from "@/providers/toast";
 import type { Block } from "@/shared/blog/blocks";
+import { DEFAULT_POSTER_THEME_COLOR } from "@/shared/blog/poster";
 import { IMAGE_ACCEPT } from "@/shared/images/constants";
 import type { Locale } from "@/shared/i18n/config";
 
@@ -31,6 +32,7 @@ import { PostAutoFill } from "./PostAutoFill";
 import { PostPublishingFields } from "./PostPublishingFields";
 import { PostSeoFields } from "./PostSeoFields";
 import { PostTextFields } from "./PostTextFields";
+import { PosterGenerator } from "./PosterGenerator";
 
 export function PostForm({ post, options, initialPrompt }: PostFormProps) {
   const content = BLOG_CONTENT.form;
@@ -71,6 +73,7 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
         blocksEn.blocks,
         removeImage,
       );
+
       const result = post
         ? await updatePostAction(post.id, data)
         : await createPostAction(data);
@@ -82,9 +85,11 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
       }
 
       removeDraft(draftKey);
+
       toast.success(
         isEdit ? BLOG_CONTENT.toast.updated : BLOG_CONTENT.toast.created,
       );
+
       router.push(BLOG_PATH);
     });
   };
@@ -111,6 +116,13 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
           seoDescriptionEn: post?.seoDescriptionEn ?? "",
           keywordsAr: post?.keywordsAr ?? "",
           keywordsEn: post?.keywordsEn ?? "",
+          posterTitleAr: post?.posterTitleAr ?? "",
+          posterTitleEn: post?.posterTitleEn ?? "",
+          posterTextAr: post?.posterTextAr ?? "",
+          posterTextEn: post?.posterTextEn ?? "",
+          posterTemplate: post?.posterTemplate ?? "MINIMAL",
+          posterThemeColor:
+            post?.posterThemeColor ?? DEFAULT_POSTER_THEME_COLOR,
         }}
         className="flex flex-col gap-6"
       >
@@ -138,6 +150,13 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
           initialPrompt={initialPrompt}
         />
 
+        <PosterGenerator
+          locale={contentLocale}
+          contentAr={blocksAr.blocks}
+          contentEn={blocksEn.blocks}
+          hasExistingCover={Boolean(post?.cover?.url) && !removeImage}
+        />
+
         <PostTextFields isEdit={isEdit} />
 
         <section className="flex flex-col gap-4 border-t border-border pt-6">
@@ -145,6 +164,7 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
             <h2 className="text-sm font-semibold text-primary">
               {content.contentSection}
             </h2>
+
             <p className="text-xs leading-6 text-muted-foreground">
               {content.contentHint}
             </p>
@@ -194,6 +214,7 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
             rules={coverRules}
             onValueChange={(file) => setRemoveImage(file === null)}
           />
+
           <p className="text-xs leading-6 text-muted-foreground">
             {content.coverHint}
           </p>

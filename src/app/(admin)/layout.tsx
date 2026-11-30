@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { DialogProvider } from "@/providers/dialog";
 import { ToastProvider } from "@/providers/toast";
-import { arabicFont } from "@/shared/fonts";
+import { arabicFont, englishFont } from "@/shared/fonts";
 import { ThemeInit, ThemeProvider } from "@/shared/theme/components";
 import "../globals.css";
 
@@ -12,7 +12,9 @@ export default function AdminRootLayout({ children }: { children: ReactNode }) {
       <head>
         <ThemeInit />
       </head>
-      <body className={`${arabicFont.variable} admin-theme`}>
+      <body
+        className={`${arabicFont.variable} ${englishFont.variable} admin-theme`}
+      >
         <ThemeProvider>
           <ToastProvider>
             <DialogProvider>{children}</DialogProvider>

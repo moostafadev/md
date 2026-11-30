@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { blocksSchema } from "@/shared/blog/blocks";
 import { POST_STATUSES } from "@/shared/blog/constants";
+import { DEFAULT_POSTER_THEME_COLOR } from "@/shared/blog/poster";
 
 export const draftValuesSchema = z.object({
   titleAr: z.string(),
@@ -21,6 +22,17 @@ export const draftValuesSchema = z.object({
   seoDescriptionEn: z.string(),
   keywordsAr: z.string(),
   keywordsEn: z.string(),
+  posterTitleAr: z.string().catch(""),
+  posterTitleEn: z.string().catch(""),
+  posterTextAr: z.string().catch(""),
+  posterTextEn: z.string().catch(""),
+  posterTemplate: z
+    .enum(["MINIMAL", "GRADIENT", "EDITORIAL", "DARK"])
+    .catch("MINIMAL"),
+  posterThemeColor: z
+    .string()
+    .regex(/^#[\da-fA-F]{6}$/)
+    .catch(DEFAULT_POSTER_THEME_COLOR),
 });
 
 export const draftSchema = z.object({

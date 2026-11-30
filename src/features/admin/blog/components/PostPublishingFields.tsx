@@ -14,7 +14,7 @@ import type { PostFormOptions, PostFormValues } from "../types";
 
 const STATUS_OPTIONS: SelectOption[] = POST_STATUSES.map((value) => ({
   value,
-  label: BLOG_CONTENT.form.statuses[value],
+  label: BLOG_CONTENT.list.status[value],
 }));
 
 export function PostPublishingFields({

@@ -5,6 +5,7 @@ import { normalizeTags } from "@/shared/projects/tags";
 import { blocksSchema } from "./blocks";
 import { cleanBlocks } from "./clean";
 import { BLOG_LIMITS, POST_STATUSES } from "./constants";
+import { DEFAULT_POSTER_THEME_COLOR } from "./poster/types";
 import { slugify } from "./slug";
 
 type Limits = { min: number; max: number };
@@ -21,6 +22,22 @@ function optionalText({ min, max }: Limits) {
     .trim()
     .max(max)
     .refine((value) => value.length === 0 || value.length >= min)
+    .transform((value) => value || null);
+}
+
+function posterTitle() {
+  return z
+    .string()
+    .trim()
+    .max(100)
+    .transform((value) => value || null);
+}
+
+function posterText() {
+  return z
+    .string()
+    .trim()
+    .max(240)
     .transform((value) => value || null);
 }
 
@@ -68,6 +85,17 @@ export const postSchema = z
       )
       .transform((value) => (value ? new Date(value) : null)),
     featured: z.boolean(),
+    posterTitleAr: posterTitle(),
+    posterTitleEn: posterTitle(),
+    posterTextAr: posterText(),
+    posterTextEn: posterText(),
+    posterTemplate: z
+      .enum(["MINIMAL", "GRADIENT", "EDITORIAL", "DARK"])
+      .default("MINIMAL"),
+    posterThemeColor: z
+      .string()
+      .regex(/^#[\da-fA-F]{6}$/)
+      .default(DEFAULT_POSTER_THEME_COLOR),
     seoTitleAr: optionalText(BLOG_LIMITS.seoTitle),
     seoTitleEn: optionalText(BLOG_LIMITS.seoTitle),
     seoDescriptionAr: optionalText(BLOG_LIMITS.seoDescription),

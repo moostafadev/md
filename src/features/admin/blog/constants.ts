@@ -23,4 +23,9 @@ export const POST_TEXT_FIELDS = [
   "seoDescriptionEn",
   "keywordsAr",
   "keywordsEn",
+  "posterTitleAr",
+  "posterTitleEn",
+  "posterTextAr",
+  "posterTextEn",
+  "posterThemeColor",
 ] as const;

@@ -20,7 +20,7 @@ export function TermItem({ term }: TermItemProps) {
 
   const handleDelete = () => {
     openDialog({
-      title: content[term.kind].deleteTitle,
+      title: content[term.kind].delete.title,
       children: (
         <DeleteTermDialog id={term.id} kind={term.kind} title={term.titleAr} />
       ),

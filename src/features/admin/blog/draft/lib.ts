@@ -1,4 +1,5 @@
 import type { Block } from "@/shared/blog/blocks";
+import { DEFAULT_POSTER_THEME_COLOR } from "@/shared/blog/poster";
 
 import type { PostFormValues } from "../types";
 import { draftSchema } from "./schema";
@@ -23,6 +24,12 @@ export function toDraftValues(values: Partial<PostFormValues>): DraftValues {
     seoDescriptionEn: values.seoDescriptionEn ?? "",
     keywordsAr: values.keywordsAr ?? "",
     keywordsEn: values.keywordsEn ?? "",
+    posterTitleAr: values.posterTitleAr ?? "",
+    posterTitleEn: values.posterTitleEn ?? "",
+    posterTextAr: values.posterTextAr ?? "",
+    posterTextEn: values.posterTextEn ?? "",
+    posterTemplate: values.posterTemplate ?? "MINIMAL",
+    posterThemeColor: values.posterThemeColor ?? DEFAULT_POSTER_THEME_COLOR,
   };
 }
 

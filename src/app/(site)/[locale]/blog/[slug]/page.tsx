@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { BlogPostPage } from "@/features/client/blog";
 import { getPublicPost } from "@/server/blog/queries";
 import { decodeSlug } from "@/shared/blog/slug";
+import { getPosterImagePath } from "@/shared/blog/poster";
 import { isLocale } from "@/shared/i18n/config";
 import { getT } from "@/shared/i18n/dictionaries";
+import { absoluteUrl } from "@/shared/seo/url";
 import { getMetadata } from "@/shared/i18n/metadata";
 
 type Props = {
@@ -34,6 +36,10 @@ export async function generateMetadata({ params }: Props) {
 
   const post = lookup.post;
 
+  const posterUrl = absoluteUrl(
+    getPosterImagePath(locale, post.slug, { version: post.posterVersion }),
+  );
+
   return getMetadata(locale, {
     title: post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.excerpt,
@@ -42,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
       ar: `/blog/${post.slugs.ar}`,
       en: `/blog/${post.slugs.en}`,
     },
-    image: post.cover?.url,
+    image: post.cover?.url ?? posterUrl,
     type: "article",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt,

@@ -34,7 +34,8 @@ export async function execute(
 
     if (result === "notFound") return failure(messages.notFound);
     if (result === "slugTaken") return failure(messages.slugTaken);
-  } catch {
+  } catch (error) {
+    console.error("Blog mutation failed", error);
     return failure(messages.saveFailed);
   }
 

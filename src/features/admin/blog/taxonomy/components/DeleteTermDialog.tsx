@@ -12,7 +12,7 @@ import { deleteTermAction } from "../actions";
 
 export function DeleteTermDialog({ id, kind, title }: DeleteTermDialogProps) {
   const content = BLOG_CONTENT.taxonomy[kind];
-  const actions = BLOG_CONTENT.delete;
+  const deleteContent = content.delete;
   const { closeDialog } = useDialog();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
@@ -22,7 +22,7 @@ export function DeleteTermDialog({ id, kind, title }: DeleteTermDialogProps) {
       const result = await deleteTermAction(id);
 
       if (result.ok) {
-        toast.success(content.deleted);
+        toast.success(BLOG_CONTENT.toast.termDeleted);
       } else {
         toast.error(result.message);
       }
@@ -34,7 +34,7 @@ export function DeleteTermDialog({ id, kind, title }: DeleteTermDialogProps) {
   return (
     <div className="flex flex-col gap-5">
       <p className="leading-7 text-muted-foreground">
-        {content.deleteMessage.replace("{title}", title)}
+        {deleteContent.message.replace("{title}", title)}
       </p>
 
       <div className="flex flex-wrap justify-end gap-3 pb-1.5 pe-1.5">
@@ -44,11 +44,11 @@ export function DeleteTermDialog({ id, kind, title }: DeleteTermDialogProps) {
           disabled={pending}
           onClick={closeDialog}
         >
-          {actions.cancel}
+          {deleteContent.cancel}
         </Button>
 
         <Button color="DANGER" shadow loading={pending} onClick={handleDelete}>
-          {actions.confirm}
+          {deleteContent.confirm}
         </Button>
       </div>
     </div>

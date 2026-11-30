@@ -11,7 +11,7 @@ import { BLOG_CONTENT } from "../content";
 import type { DeletePostDialogProps } from "../types";
 
 export function DeletePostDialog({ id, title }: DeletePostDialogProps) {
-  const content = BLOG_CONTENT.delete;
+  const content = BLOG_CONTENT.list.delete;
   const { closeDialog } = useDialog();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();

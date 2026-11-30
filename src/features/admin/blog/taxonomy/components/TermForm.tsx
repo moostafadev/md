@@ -21,8 +21,8 @@ import { TAXONOMY_PATHS } from "../constants";
 
 export function TermForm({ kind, term }: TermFormProps) {
   const content = BLOG_CONTENT.taxonomy;
-  const form = content.form;
   const copy = content[kind];
+  const form = copy.fields;
   const router = useRouter();
   const { toast } = useToast();
   const [error, setError] = useState<string>();
@@ -31,7 +31,7 @@ export function TermForm({ kind, term }: TermFormProps) {
   const path = TAXONOMY_PATHS[kind];
 
   const titleRules = getTextRules(BLOG_LIMITS.term.title, {
-    required: form.required,
+    required: BLOG_CONTENT.form.required,
     length: BLOG_CONTENT.form.titleLength,
   });
 
@@ -96,9 +96,9 @@ export function TermForm({ kind, term }: TermFormProps) {
           dir="ltr"
           label={form.slug}
           placeholder={form.slugPlaceholder}
-          regenerateLabel={form.slugRegenerate}
+          regenerateLabel={BLOG_CONTENT.form.slugRegenerate}
           autoFill={!isEdit}
-          rules={{ required: form.required }}
+          rules={{ required: BLOG_CONTENT.form.required }}
         />
 
         <Switch<TermFormValues> name="active" label={form.active} />
@@ -111,11 +111,11 @@ export function TermForm({ kind, term }: TermFormProps) {
               color: "NEUTRAL",
             })}
           >
-            {form.cancel}
+            {copy.cancel}
           </Link>
 
           <Button type="submit" color="MAIN" shadow loading={pending}>
-            {isEdit ? form.submitEdit : form.submitCreate}
+            {isEdit ? copy.submitEdit : copy.submitCreate}
           </Button>
         </div>
       </Form>

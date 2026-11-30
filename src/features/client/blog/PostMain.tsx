@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import { BlogContent } from "@/components/blog/BlogContent";
 import { Breadcrumb } from "@/components/custom/breadcrumb";
 import { Card } from "@/components/custom/card";
-import { LoadingImage } from "@/components/custom/loading-image";
 import { Tag } from "@/components/custom/tag";
 import { PageHeading } from "@/features/client/PageHeading";
 import { getPublicPost } from "@/server/blog/queries";
@@ -12,6 +11,7 @@ import { buildToc } from "@/shared/blog/toc";
 import { decodeSlug } from "@/shared/blog/slug";
 import { getT } from "@/shared/i18n/dictionaries";
 
+import { PostCoverImage } from "./components/PostCoverImage";
 import { PostJsonLd } from "./components/PostJsonLd";
 import { PostMeta } from "./components/PostMeta";
 import { ReadTracker } from "./components/ReadTracker";
@@ -58,21 +58,18 @@ export async function BlogPostPage({ locale, slug }: BlogPostPageProps) {
         />
       </header>
 
-      {post.cover && (
-        <div className="pe-1.5 pb-1.5">
-          <div className="card-shadow relative aspect-video overflow-hidden">
-            <LoadingImage
-              src={post.cover.url}
-              alt={post.title}
-              fill
-              priority
-              placeholder="empty"
-              sizes="(max-width: 1152px) 100vw, 1152px"
-              className="object-cover"
-            />
-          </div>
+      <div className="pe-1.5 pb-1.5">
+        <div className="card-shadow relative aspect-[1200/630] overflow-hidden bg-secondary">
+          <PostCoverImage
+            cover={post.cover}
+            title={post.title}
+            poster={post.poster}
+            locale={locale}
+            priority
+            sizes="(max-width: 1152px) 100vw, 1152px"
+          />
         </div>
-      )}
+      </div>
 
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start">
         <div className="flex min-w-0 flex-col gap-4 md:gap-6">

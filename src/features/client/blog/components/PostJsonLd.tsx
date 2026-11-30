@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/custom/json-ld";
 import { getT } from "@/shared/i18n/dictionaries";
+import { getPosterImagePath } from "@/shared/blog/poster";
 import { getPath } from "@/shared/i18n/path";
 import { absoluteUrl } from "@/shared/seo/url";
 
@@ -14,7 +15,11 @@ export function PostJsonLd({ locale, post }: PostJsonLdProps) {
     headline: post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.excerpt,
     keywords: post.keywords ?? undefined,
-    image: post.cover?.url,
+    image:
+      post.cover?.url ??
+      absoluteUrl(
+        getPosterImagePath(locale, post.slug, { version: post.posterVersion }),
+      ),
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: locale,

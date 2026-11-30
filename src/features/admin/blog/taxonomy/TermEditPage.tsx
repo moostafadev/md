@@ -18,7 +18,7 @@ export async function TermEditPage({ kind, id }: TermEditPageProps) {
   return (
     <main className="flex flex-1 flex-col gap-3 md:gap-4">
       <PageHeading
-        eyebrow={content.eyebrow}
+        eyebrow={BLOG_CONTENT.tabs.label}
         title={content.editTitle}
         description={content.description}
       />

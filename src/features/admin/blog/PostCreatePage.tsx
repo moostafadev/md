@@ -21,7 +21,7 @@ export async function PostCreatePage({ ideaId }: { ideaId?: string }) {
   return (
     <main className="flex flex-1 flex-col gap-3 md:gap-4">
       <PageHeading
-        eyebrow={content.createEyebrow}
+        eyebrow={BLOG_CONTENT.tabs.label}
         title={content.createTitle}
         description={content.createDescription}
       />

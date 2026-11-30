@@ -11,6 +11,8 @@ import {
 import { requireSession } from "@/server/auth/session";
 import { uploadImage } from "@/server/cloudinary/upload";
 import { isObjectId } from "@/server/db/object-id";
+import { POSTER_TEMPLATES } from "@/shared/blog/poster";
+import type { PosterTemplateKey } from "@/shared/blog/poster";
 import { postSchema } from "@/shared/blog/schema";
 import type { PostInput } from "@/shared/blog/schema";
 import { validateImageFile } from "@/shared/images/validate";
@@ -21,7 +23,13 @@ import { execute, failure } from "./execute";
 import type { BlogImageResult, PostActionResult } from "./types";
 
 type ParsedPostForm =
-  | { ok: true; input: PostInput; image?: File; removeImage: boolean }
+  | {
+      ok: true;
+      input: PostInput;
+      image?: File;
+      removeImage: boolean;
+      posterTemplate: PosterTemplateKey;
+    }
   | { ok: false; message: string };
 
 const errors = BLOG_CONTENT.errors;
@@ -44,12 +52,32 @@ function readTextFields(formData: FormData) {
   );
 }
 
+function readPosterTemplate(formData: FormData): PosterTemplateKey {
+  const raw = formData.get("posterTemplate");
+
+  if (
+    typeof raw === "string" &&
+    (POSTER_TEMPLATES as readonly string[]).includes(raw)
+  ) {
+    return raw as PosterTemplateKey;
+  }
+
+  return "MINIMAL";
+}
+
 function getIssueMessage(path: PropertyKey | undefined) {
   const key = String(path ?? "");
 
   if (key === "contentAr" || key === "contentEn") return errors.content;
   if (key === "slugAr" || key === "slugEn") return errors.slug;
   if (key === "publishedAt") return errors.schedule;
+  if (key === "titleAr" || key === "titleEn") return errors.title;
+  if (key === "excerptAr" || key === "excerptEn") return errors.excerpt;
+  if (key === "posterTitleAr" || key === "posterTitleEn")
+    return errors.posterTitle;
+  if (key === "posterTextAr" || key === "posterTextEn")
+    return errors.posterText;
+  if (key === "posterThemeColor") return errors.posterThemeColor;
 
   return errors.invalid;
 }
@@ -90,6 +118,7 @@ function parsePostForm(formData: FormData): ParsedPostForm {
     input: parsed.data,
     image,
     removeImage: formData.get("removeImage") === "true",
+    posterTemplate: readPosterTemplate(formData),
   };
 }
 
@@ -102,7 +131,12 @@ export async function createPostAction(
 
   if (!form.ok) return failure(form.message);
 
-  return run(() => createPost(form.input, form.image));
+  return run(() =>
+    createPost(
+      { ...form.input, posterTemplate: form.posterTemplate },
+      form.image,
+    ),
+  );
 }
 
 export async function updatePostAction(
@@ -118,7 +152,11 @@ export async function updatePostAction(
   if (!form.ok) return failure(form.message);
 
   return run(() =>
-    updatePost(id, form.input, { file: form.image, remove: form.removeImage }),
+    updatePost(
+      id,
+      { ...form.input, posterTemplate: form.posterTemplate },
+      { file: form.image, remove: form.removeImage },
+    ),
   );
 }
 
