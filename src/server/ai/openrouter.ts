@@ -20,8 +20,6 @@ const MAX_RETRY_DELAY_MS = 30_000;
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 const TIMEOUT_STATUS = 408;
 const FALLBACK_STATUSES = new Set([402, 404, 408, 429, 500, 502, 503, 504]);
-const MANDATORY_REASONING_ERROR =
-  /reasoning is mandatory.*cannot be disabled/i;
 const EXHAUSTED_FREE_MODEL_QUOTA = /free-models-per-day/i;
 
 const responseSchema = z.object({
@@ -77,6 +75,10 @@ function parseModelList(value: string | undefined): string[] {
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
+}
+
+function isFreeModel(model: string) {
+  return model === "openrouter/free" || model.endsWith(":free");
 }
 
 function getConfig(modelType: AiRequest["model"] = "article") {
@@ -179,7 +181,6 @@ async function requestWithModel(
   apiKey: string,
   model: string,
   maxRetries: number,
-  reasoningEnabled = false,
 ): Promise<string> {
   const timeoutMs = request.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
@@ -205,7 +206,6 @@ async function requestWithModel(
           ],
           temperature: request.temperature ?? 0.7,
           max_tokens: request.maxOutputTokens ?? 8192,
-          reasoning: { enabled: reasoningEnabled },
         }),
         signal: AbortSignal.timeout(timeoutMs),
         cache: "no-store",
@@ -316,7 +316,10 @@ export async function generateJson(request: AiRequest): Promise<string> {
 
   const candidates = [model, ...fallbackModels];
 
-  for (const [index, candidate] of candidates.entries()) {
+  for (let index = 0; index < candidates.length; index += 1) {
+    const candidate = candidates[index];
+    if (!candidate) continue;
+
     try {
       return await requestWithModel(
         request,
@@ -329,34 +332,30 @@ export async function generateJson(request: AiRequest): Promise<string> {
         throw error;
       }
 
-      let modelError = error;
-
-      if (
-        modelError.status === 400 &&
-        MANDATORY_REASONING_ERROR.test(modelError.message)
-      ) {
-        console.warn("OpenRouter model requires reasoning; retrying enabled", {
-          model: candidate,
-        });
-
-        try {
-          return await requestWithModel(
-            request,
-            apiKey,
-            candidate,
-            index === 0 ? MAX_RETRIES : 0,
-            true,
-          );
-        } catch (reasoningError) {
-          if (!(reasoningError instanceof OpenRouterHttpError)) {
-            throw reasoningError;
-          }
-
-          modelError = reasoningError;
-        }
-      }
+      const modelError = error;
 
       primaryError ??= modelError;
+
+      if (
+        modelError.status === 429 &&
+        EXHAUSTED_FREE_MODEL_QUOTA.test(modelError.message)
+      ) {
+        const nextPaidIndex = candidates.findIndex(
+          (fallback, fallbackIndex) =>
+            fallbackIndex > index && !isFreeModel(fallback),
+        );
+
+        if (nextPaidIndex >= 0) {
+          console.warn(
+            "OpenRouter free-model daily quota exhausted; skipping free fallbacks",
+            { failedModel: candidate, fallbackModel: candidates[nextPaidIndex] },
+          );
+          index = nextPaidIndex - 1;
+          continue;
+        }
+
+        throw toError(modelError.status, modelError.message);
+      }
 
       const nextModel = candidates[index + 1];
 

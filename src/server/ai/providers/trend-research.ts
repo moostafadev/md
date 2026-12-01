@@ -1,4 +1,4 @@
-import { searchTrendSources } from "./tavily";
+import { searchTrendSources } from "./serper";
 import { generateTrendIdeas } from "./trend-ideas";
 import { toTrendSource } from "./trend-lib";
 import type { TrendCandidate, TrendIdea } from "./types";

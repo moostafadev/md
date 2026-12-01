@@ -2,7 +2,7 @@ import type { z } from "zod";
 
 import { AiError } from "./errors";
 import { repairJson } from "./json-repair";
-import { generateJson } from "./openrouter";
+import { generateJson } from "./completion";
 import type { AiRequest } from "./openrouter";
 
 const MAX_ATTEMPTS = 2;

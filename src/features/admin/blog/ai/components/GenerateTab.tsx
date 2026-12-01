@@ -96,6 +96,9 @@ export function GenerateTab({
           }))}
         />
       </div>
+      <p className="-mt-3 text-xs leading-5 text-muted-foreground">
+        {content.researchNote}
+      </p>
 
       <div className="pb-1.5 pe-1.5">
         <Button

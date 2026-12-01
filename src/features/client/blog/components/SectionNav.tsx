@@ -12,7 +12,7 @@ export function SectionNav({ items, label }: SectionNavProps) {
     <nav
       ref={navRef}
       aria-label={label}
-      className="sticky top-14.25 z-30 w-full border-b border-border bg-background/90 py-2 backdrop-blur-md md:hidden"
+      className="sticky top-14 z-30 w-full border-b border-border bg-background/90 py-2 backdrop-blur-md md:hidden"
     >
       <div
         ref={listRef}

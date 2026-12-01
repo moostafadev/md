@@ -846,6 +846,17 @@
 			"type": "shell",
 			"command": "npx prisma generate",
 			"isBackground": false
+		},
+		{
+			"label": "Inspect task config diff",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"git diff -- .vscode/tasks.json"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

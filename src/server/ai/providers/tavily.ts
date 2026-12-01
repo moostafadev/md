@@ -152,6 +152,8 @@ export type ArticleResearchSource = {
 
 export async function searchArticleSources(
   topic: string,
+  locale: "ar" | "en",
+  resultCount: number,
 ): Promise<ArticleResearchSource[]> {
   const apiKey = getApiKey();
   let response: Response;
@@ -164,10 +166,13 @@ export async function searchArticleSources(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        query: `${topic} official documentation technical guides best practices`,
+        query:
+          locale === "ar"
+            ? `${topic} مصادر رسمية وشروحات تقنية`
+            : `${topic} official documentation technical guides best practices`,
         topic: "general",
         search_depth: "advanced",
-        max_results: 8,
+        max_results: Math.min(MAX_RESULTS_PER_QUERY, Math.max(1, resultCount)),
         include_answer: false,
         include_raw_content: false,
       }),
@@ -248,5 +253,5 @@ export async function searchArticleSources(
 
   if (sources.length === 0) throw new AiError("noSources");
 
-  return sources.slice(0, 6);
+  return sources.slice(0, Math.min(MAX_RESULTS_PER_QUERY, resultCount));
 }

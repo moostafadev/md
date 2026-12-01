@@ -8,41 +8,31 @@ import { BLOG_LIMITS } from "@/shared/blog/constants";
 import { getBlockText } from "@/shared/blog/reading-time";
 import { slugify } from "@/shared/blog/slug";
 
-import { mapWithLimit } from "../concurrency";
 import { AiError } from "../errors";
-import {
-  buildArticlePlanPrompt,
-  buildArticleSectionsPrompt,
-  buildSystem,
-} from "../prompts";
+import { buildGeneratePrompt, buildSystem } from "../prompts";
 import { requestJson } from "../request";
 import { sanitizeBlocks } from "../sanitize";
-import {
-  articlePlanOutputSchema,
-  articleSectionsOutputSchema,
-} from "../schemas";
+import { articleLocaleOutputSchema } from "../schemas";
 import { loadTerms, pickCategory, pickTags } from "../terms";
 import { fitText, toKeywords } from "../text";
 import type { TermOption } from "../terms";
 import type { GeneratedArticle } from "../types";
+import { searchArticleSources } from "../providers/tavily";
+import type { ArticleResearchSource } from "../providers/tavily";
 
-const SECTION_COUNTS: Record<GenerateInput["length"], number> = {
+const RESEARCH_COUNTS: Record<GenerateInput["length"], number> = {
   short: 4,
-  medium: 5,
+  medium: 6,
   long: 8,
 };
 
-const SECTION_BATCH_SIZE = 2;
-const SECTION_CONCURRENCY = 2;
-const PLAN_MAX_OUTPUT_TOKENS = 3000;
-const SECTION_MAX_OUTPUT_TOKENS = 7000;
-const COMPACT_SECTION_MAX_OUTPUT_TOKENS = 4500;
-const REQUEST_TIMEOUT_MS = 180_000;
-
-type ArticleSection = {
-  title: string;
-  goal: string;
+const OUTPUT_TOKEN_LIMITS: Record<GenerateInput["length"], number> = {
+  short: 8_000,
+  medium: 12_000,
+  long: 18_000,
 };
+
+const REQUEST_TIMEOUT_MS = 180_000;
 
 type LocaleArticle = {
   title: string;
@@ -63,11 +53,8 @@ type GenerateLocaleOptions = {
   categories: TermOption[];
   tags: TermOption[];
   model: "article" | "longArticle";
+  research: ArticleResearchSource[];
 };
-
-function getModel(length: GenerateInput["length"]) {
-  return length === "long" ? "longArticle" : "article";
-}
 
 function reject(reason: string, details: Record<string, unknown> = {}): never {
   console.warn("Article generation rejected", { reason, ...details });
@@ -88,111 +75,6 @@ function validateArticleStructure(
   }
 }
 
-function splitIntoBatches<T>(items: T[], batchSize: number) {
-  const batches: T[][] = [];
-
-  for (let index = 0; index < items.length; index += batchSize) {
-    batches.push(items.slice(index, index + batchSize));
-  }
-
-  return batches;
-}
-
-async function generateSectionBatch(options: {
-  input: GenerateInput;
-  locale: Locale;
-  style: string;
-  articleTitle: string;
-  allSections: ArticleSection[];
-  currentSections: ArticleSection[];
-  sectionStartIndex: number;
-  targetWordsPerSection: number;
-  variationSeed: string;
-  model: "article" | "longArticle";
-  compact?: boolean;
-}): Promise<Record<string, unknown>[]> {
-  const {
-    input,
-    locale,
-    style,
-    articleTitle,
-    allSections,
-    currentSections,
-    sectionStartIndex,
-    targetWordsPerSection,
-    variationSeed,
-    model,
-    compact = false,
-  } = options;
-
-  const prompt = buildArticleSectionsPrompt({
-    topic: input.topic,
-    notes: input.notes,
-    locale,
-    articleTitle,
-    allSections,
-    currentSections,
-    sectionStartIndex,
-    targetWordsPerSection,
-    compact,
-  });
-
-  try {
-    const result = await requestJson(
-      {
-        system: buildSystem(style, locale),
-        prompt: `${prompt}\n\nGeneration reference: ${variationSeed}`,
-        temperature: compact ? 0.7 : 0.85,
-        timeoutMs: REQUEST_TIMEOUT_MS,
-        maxOutputTokens: compact
-          ? COMPACT_SECTION_MAX_OUTPUT_TOKENS
-          : SECTION_MAX_OUTPUT_TOKENS,
-        model,
-      },
-      articleSectionsOutputSchema,
-    );
-
-    if (result.content.length === 0) {
-      reject("empty-section-batch", { locale, sectionStartIndex });
-    }
-
-    return result.content;
-  } catch (error) {
-    if (!(error instanceof AiError) || error.code !== "truncated") {
-      throw error;
-    }
-
-    if (currentSections.length > 1) {
-      const midpoint = Math.ceil(currentSections.length / 2);
-      const firstSections = currentSections.slice(0, midpoint);
-      const secondSections = currentSections.slice(midpoint);
-
-      const [firstContent, secondContent] = await Promise.all([
-        generateSectionBatch({
-          ...options,
-          currentSections: firstSections,
-        }),
-        generateSectionBatch({
-          ...options,
-          currentSections: secondSections,
-          sectionStartIndex: sectionStartIndex + midpoint,
-        }),
-      ]);
-
-      return [...firstContent, ...secondContent];
-    }
-
-    if (!compact) {
-      return generateSectionBatch({
-        ...options,
-        compact: true,
-      });
-    }
-
-    throw error;
-  }
-}
-
 async function generateLocaleArticle({
   input,
   locale,
@@ -201,80 +83,33 @@ async function generateLocaleArticle({
   categories,
   tags,
   model,
+  research,
 }: GenerateLocaleOptions): Promise<LocaleArticle> {
-  const plan = await requestJson(
+  const result = await requestJson(
     {
       system: buildSystem(style, locale),
-      prompt: buildArticlePlanPrompt(
+      prompt: buildGeneratePrompt(
         input,
         locale,
         categories,
         tags,
         variationSeed,
+        research,
       ),
       temperature: 0.8,
       timeoutMs: REQUEST_TIMEOUT_MS,
-      maxOutputTokens: PLAN_MAX_OUTPUT_TOKENS,
+      maxOutputTokens: OUTPUT_TOKEN_LIMITS[input.length],
       model,
     },
-    articlePlanOutputSchema,
+    articleLocaleOutputSchema,
     { retryTruncated: true },
   );
 
-  const expectedSectionCount = SECTION_COUNTS[input.length];
-
-  if (plan.sections.length !== expectedSectionCount) {
-    reject("section-count", {
-      locale,
-      expected: expectedSectionCount,
-      received: plan.sections.length,
-    });
-  }
-
-  const targetWordsPerSection = Math.ceil(
-    {
-      short: 1000,
-      medium: 1500,
-      long: 2500,
-    }[input.length] / plan.sections.length,
-  );
-
-  const batches = splitIntoBatches(plan.sections, SECTION_BATCH_SIZE);
-
-  const batchResults = await mapWithLimit(
-    batches,
-    SECTION_CONCURRENCY,
-    (batch, index) =>
-      generateSectionBatch({
-        input,
-        locale,
-        style,
-        articleTitle: plan.title,
-        allSections: plan.sections,
-        currentSections: batch,
-        sectionStartIndex: index * SECTION_BATCH_SIZE,
-        targetWordsPerSection,
-        variationSeed,
-        model,
-      }),
-  );
-
-  const content = batchResults.flat();
-
-  if (content.length === 0) {
+  if (result.content.length === 0) {
     reject("empty-content", { locale });
   }
 
-  return {
-    title: plan.title,
-    excerpt: plan.excerpt,
-    seoTitle: plan.seoTitle,
-    seoDescription: plan.seoDescription,
-    keywords: plan.keywords,
-    categoryId: plan.categoryId,
-    tagIds: plan.tagIds,
-    content,
-  };
+  return result;
 }
 
 function countArticleWords(content: ReturnType<typeof sanitizeBlocks>) {
@@ -284,13 +119,63 @@ function countArticleWords(content: ReturnType<typeof sanitizeBlocks>) {
   );
 }
 
+function addResearchSources(
+  content: ReturnType<typeof sanitizeBlocks>,
+  sources: ArticleResearchSource[],
+  locale: Locale,
+) {
+  const isArabic = locale === "ar";
+  const items = sources.flatMap((source) => {
+    const title = source.title.replace(/[\[\]\r\n]/gu, "").slice(0, 120);
+    const url = source.url.replace(/\(/gu, "%28").replace(/\)/gu, "%29");
+    const item = `[${title}](${url})`;
+
+    return item.length <= 1_000 ? [item] : [];
+  });
+
+  if (items.length === 0) return content;
+
+  const faqIndex = content.findIndex((block) => block.type === "faq");
+  const insertionIndex = faqIndex < 0 ? content.length : faqIndex;
+
+  content.splice(
+    insertionIndex,
+    0,
+    {
+      id: randomUUID(),
+      type: "heading",
+      level: 2,
+      text: isArabic ? "المصادر" : "Sources",
+    },
+    {
+      id: randomUUID(),
+      type: "list",
+      ordered: false,
+      items,
+    },
+  );
+
+  return content;
+}
+
 export async function generateArticle(
   input: GenerateInput,
 ): Promise<GeneratedArticle> {
-  const [{ categories, tags }, authorStyle] = await Promise.all([
-    loadTerms(),
-    getAuthorStyle(),
-  ]);
+  const [{ categories, tags }, authorStyle, sourcesAr, sourcesEn] =
+    await Promise.all([
+      loadTerms(),
+      getAuthorStyle(),
+      searchArticleSources(
+        input.topic,
+        "ar",
+        RESEARCH_COUNTS[input.length],
+      ),
+      searchArticleSources(
+        input.topic,
+        "en",
+        RESEARCH_COUNTS[input.length],
+      ),
+    ]);
 
   const style = [
     authorStyle.style,
@@ -302,7 +187,7 @@ export async function generateArticle(
     .join("\n\n");
 
   const variationSeed = randomUUID();
-  const model = getModel(input.length);
+  const model = input.length === "long" ? "longArticle" : "article";
 
   const [rawArabic, rawEnglish] = await Promise.all([
     generateLocaleArticle({
@@ -313,6 +198,7 @@ export async function generateArticle(
       categories,
       tags,
       model,
+      research: sourcesAr,
     }),
     generateLocaleArticle({
       input,
@@ -322,16 +208,25 @@ export async function generateArticle(
       categories: [],
       tags: [],
       model,
+      research: sourcesEn,
     }),
   ]);
 
-  const contentAr = sanitizeBlocks(rawArabic.content);
-  const contentEn = sanitizeBlocks(rawEnglish.content);
+  const contentAr = addResearchSources(
+    sanitizeBlocks(rawArabic.content),
+    sourcesAr,
+    "ar",
+  );
+  const contentEn = addResearchSources(
+    sanitizeBlocks(rawEnglish.content),
+    sourcesEn,
+    "en",
+  );
 
   console.info("Article generation result", {
     length: input.length,
-    rawBlocksAr: rawArabic.content.length,
-    rawBlocksEn: rawEnglish.content.length,
+    sourceCountAr: sourcesAr.length,
+    sourceCountEn: sourcesEn.length,
     blocksAr: contentAr.length,
     blocksEn: contentEn.length,
     wordsAr: countArticleWords(contentAr),
