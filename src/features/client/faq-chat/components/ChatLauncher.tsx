@@ -31,7 +31,7 @@ export function ChatLauncher({
       onClick={onToggle}
       onPointerEnter={onPreload}
       onFocus={onPreload}
-      className="fixed inset-e-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 size-14! md:inset-e-6 md:bottom-6"
+      className="fixed inset-e-4 bottom-[calc(var(--mobile-nav-height,calc(4.25rem+env(safe-area-inset-bottom)))+1rem)] z-40 size-14! md:inset-e-6 md:bottom-6"
     >
       <span aria-hidden="true" className="relative flex size-6">
         <Bot className={`${ICON_CLASS} ${open ? HIDDEN_CLOSE : ""}`} />

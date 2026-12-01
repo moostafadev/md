@@ -24,7 +24,7 @@ export function PostShare({ url, title, labels }: PostShareProps) {
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-[calc(var(--mobile-nav-height,calc(4.25rem+env(safe-area-inset-bottom)))+0.75rem)] z-30 flex justify-start px-3 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:bottom-6 md:justify-center print:hidden ${
+      className={`pointer-events-none fixed inset-x-0 bottom-[calc(var(--mobile-nav-height,calc(4.25rem+env(safe-area-inset-bottom)))+1rem)] z-30 flex justify-start px-4 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:bottom-6 md:justify-center print:hidden ${
         visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       }`}
     >
@@ -32,7 +32,7 @@ export function PostShare({ url, title, labels }: PostShareProps) {
         ref={dockRef}
         aria-label={labels.shareTitle}
         inert={!visible}
-        className={`surface card-shadow relative flex items-center overflow-hidden border-2 border-edge p-1.5 md:gap-1 md:pt-2.5 ${
+        className={`surface card-shadow relative flex max-w-[calc(100vw-6rem)] items-center overflow-hidden border-2 border-edge p-1.5 md:max-w-none md:gap-1 md:pt-2.5 ${
           expanded ? "max-md:pt-2.5" : ""
         } ${visible ? "pointer-events-auto" : "pointer-events-none"}`}
       >
@@ -52,7 +52,7 @@ export function PostShare({ url, title, labels }: PostShareProps) {
           aria-expanded={expanded}
           aria-label={labels.shareTitle}
           title={labels.shareTitle}
-          className="size-9! md:hidden"
+          className="size-10! md:hidden"
         >
           {expanded ? (
             <X aria-hidden="true" className="size-[18px]" />
@@ -62,8 +62,10 @@ export function PostShare({ url, title, labels }: PostShareProps) {
         </Button>
 
         <div
-          className={`grid transition-[grid-template-columns,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:grid-cols-[1fr] ${
-            expanded ? "grid-cols-[1fr]" : "grid-cols-[0fr] max-md:invisible"
+          className={`grid min-w-0 transition-[grid-template-columns,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:grid-cols-[1fr] ${
+            expanded
+              ? "grid-cols-[minmax(0,1fr)]"
+              : "grid-cols-[0fr] max-md:invisible"
           }`}
         >
           <div className="flex min-w-0 items-center gap-1 overflow-hidden">
@@ -79,12 +81,14 @@ export function PostShare({ url, title, labels }: PostShareProps) {
               className="mx-1 hidden h-6 w-0.5 shrink-0 bg-border md:block"
             />
 
-            <ShareLinks
-              url={url}
-              title={title}
-              shareOn={labels.shareOn}
-              onNavigate={close}
-            />
+            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overscroll-x-contain">
+              <ShareLinks
+                url={url}
+                title={title}
+                shareOn={labels.shareOn}
+                onNavigate={close}
+              />
+            </div>
 
             <span
               aria-hidden="true"

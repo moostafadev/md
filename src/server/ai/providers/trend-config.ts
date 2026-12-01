@@ -2,7 +2,6 @@ import type { TrendQuery } from "./types";
 
 export const MAX_RESULTS_PER_QUERY = 8;
 export const MAX_CANDIDATES = 24;
-export const MAX_IDEAS = 5;
 
 const SOCIAL_DOMAINS = ["linkedin.com", "x.com", "twitter.com", "facebook.com"];
 

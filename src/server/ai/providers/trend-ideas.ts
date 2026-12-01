@@ -2,7 +2,6 @@ import { z } from "zod";
 
 import { AiError } from "../errors";
 import { requestJson } from "../request";
-import { MAX_IDEAS } from "./trend-config";
 import { toTrendSource } from "./trend-lib";
 import type { TrendCandidate, TrendIdea } from "./types";
 
@@ -34,8 +33,7 @@ const ideasSchema = z.object({
         sourceIndexes: z.array(z.number().int().nonnegative()).min(1).max(3),
       }),
     )
-    .min(1)
-    .max(MAX_IDEAS),
+    .min(1),
 });
 
 function buildPrompt(
@@ -43,7 +41,7 @@ function buildPrompt(
   focus?: string,
 ) {
   return `Below are fresh web results from LinkedIn, X, Facebook, developer communities and tech news, in Arabic and English.
-Turn them into up to ${MAX_IDEAS} article ideas that genuinely help the tech community: web developers, AI engineers and builders.
+Turn them into as many distinct article ideas as the results support that genuinely help the tech community: web developers, AI engineers and builders.
 
 Rules:
 - Topics: web development, software engineering, AI for developers, and what is trending in them right now.

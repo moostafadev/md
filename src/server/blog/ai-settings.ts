@@ -24,7 +24,7 @@ export async function saveAuthorStyle(input: {
   });
 }
 
-export async function getBlogTrendIdeas(limit = 30, researchId?: string) {
+export async function getBlogTrendIdeas(researchId?: string) {
   const latestResearch = researchId
     ? null
     : await prisma.blogTrendResearch.findFirst({
@@ -43,7 +43,6 @@ export async function getBlogTrendIdeas(limit = 30, researchId?: string) {
   return prisma.blogTrendIdea.findMany({
     where: { researchId: targetResearchId },
     orderBy: { position: "asc" },
-    take: limit,
   });
 }
 

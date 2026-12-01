@@ -32,7 +32,7 @@ export async function refreshIdeasAction(
 
   try {
     const result = await researchBlogTrends(parsedFocus.data || undefined);
-    const ideas = await getBlogTrendIdeas(30, result.researchId);
+    const ideas = await getBlogTrendIdeas(result.researchId);
 
     return {
       ok: true,

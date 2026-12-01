@@ -1,11 +1,10 @@
 import { searchTrendSources } from "./tavily";
 import { generateTrendIdeas } from "./trend-ideas";
-import { MAX_IDEAS } from "./trend-config";
 import { toTrendSource } from "./trend-lib";
 import type { TrendCandidate, TrendIdea } from "./types";
 
 function toFallbackIdeas(candidates: TrendCandidate[]): TrendIdea[] {
-  return candidates.slice(0, MAX_IDEAS).map((candidate) => ({
+  return candidates.map((candidate) => ({
     titleAr: candidate.title,
     titleEn: candidate.title,
     summaryAr: candidate.content,
