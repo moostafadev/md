@@ -10,3 +10,27 @@ export type PosterPreviewData = {
   appearance: PosterAppearance;
   themeColor: string;
 };
+
+export type PosterSource = {
+  titleAr?: string;
+  titleEn?: string;
+  excerptAr?: string;
+  excerptEn?: string;
+  posterTitleAr?: string;
+  posterTitleEn?: string;
+  posterTextAr?: string;
+  posterTextEn?: string;
+};
+
+export type PosterImages = {
+  ar: Blob;
+  en: Blob;
+};
+
+export type PosterStageHandle = {
+  capture: (locale: Locale) => Promise<Blob>;
+};
+
+export type PosterCaptureHandle = {
+  captureAll: () => Promise<PosterImages | null>;
+};

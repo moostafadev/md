@@ -17,6 +17,7 @@ export function PostJsonLd({ locale, post }: PostJsonLdProps) {
     keywords: post.keywords ?? undefined,
     image:
       post.cover?.url ??
+      post.posterImageUrl ??
       absoluteUrl(
         getPosterImagePath(locale, post.slug, { version: post.posterVersion }),
       ),

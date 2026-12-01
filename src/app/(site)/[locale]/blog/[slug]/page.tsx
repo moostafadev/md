@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
       ar: `/blog/${post.slugs.ar}`,
       en: `/blog/${post.slugs.en}`,
     },
-    image: post.cover?.url ?? posterUrl,
+    image: post.cover?.url ?? post.posterImageUrl ?? posterUrl,
     type: "article",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt,

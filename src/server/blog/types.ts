@@ -107,6 +107,7 @@ export type PublicPost = PublicPostCard & {
   seoDescription: string | null;
   keywords: string | null;
   slugs: { ar: string; en: string };
+  posterImageUrl: string | null;
 };
 
 export type PublicPostLookup =
@@ -118,9 +119,15 @@ export type PostFilter = {
   tagSlug?: string;
 };
 
+export type PosterImageFiles = {
+  ar?: File;
+  en?: File;
+};
+
 export type PostImageChange = {
   file?: File;
   remove: boolean;
+  posters?: PosterImageFiles;
 };
 
 export type MutationResult = "ok" | "notFound" | "slugTaken";

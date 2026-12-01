@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -26,6 +26,7 @@ import { getDraftKey } from "../draft/constants";
 import { DraftAutosave } from "../draft/DraftAutosave";
 import { removeDraft } from "../draft/store";
 import { toLocalInputValue, toPostFormData } from "../lib";
+import type { PosterCaptureHandle } from "../poster";
 import type { PostFormProps, PostFormValues } from "../types";
 import { CopyContentButton } from "./CopyContentButton";
 import { PostAutoFill } from "./PostAutoFill";
@@ -42,6 +43,7 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
   const [removeImage, setRemoveImage] = useState(false);
   const [contentLocale, setContentLocale] = useState<Locale>("ar");
   const [pending, startTransition] = useTransition();
+  const posterRef = useRef<PosterCaptureHandle>(null);
   const blocksAr = useBlocks(post?.contentAr ?? []);
   const blocksEn = useBlocks(post?.contentEn ?? []);
   const isEdit = Boolean(post);
@@ -67,11 +69,20 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
     setError(undefined);
 
     startTransition(async () => {
+      const hasCover =
+        (Boolean(post?.cover?.url) && !removeImage) ||
+        Boolean(values.cover?.length);
+
+      const posters = hasCover
+        ? null
+        : ((await posterRef.current?.captureAll()) ?? null);
+
       const data = toPostFormData(
         values,
         blocksAr.blocks,
         blocksEn.blocks,
         removeImage,
+        posters,
       );
 
       const result = post
@@ -151,6 +162,7 @@ export function PostForm({ post, options, initialPrompt }: PostFormProps) {
         />
 
         <PosterGenerator
+          ref={posterRef}
           locale={contentLocale}
           contentAr={blocksAr.blocks}
           contentEn={blocksEn.blocks}

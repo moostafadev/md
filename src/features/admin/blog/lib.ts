@@ -3,7 +3,8 @@ import type { AdminPostSummary } from "@/server/blog/types";
 import type { Block } from "@/shared/blog/blocks";
 import type { PostStatus } from "@/shared/blog/constants";
 
-import { POST_TEXT_FIELDS } from "./constants";
+import { POSTER_IMAGE_FIELDS, POST_TEXT_FIELDS } from "./constants";
+import type { PosterImages } from "./poster";
 import type { OptimisticAction, PostFormValues } from "./types";
 
 export function toLocalInputValue(iso: string | null) {
@@ -26,6 +27,7 @@ export function toPostFormData(
   contentAr: Block[],
   contentEn: Block[],
   removeImage: boolean,
+  posters: PosterImages | null = null,
 ) {
   const data = new FormData();
 
@@ -46,6 +48,11 @@ export function toPostFormData(
   const file = values.cover?.[0];
 
   if (file) data.set("image", file);
+
+  if (posters) {
+    data.set(POSTER_IMAGE_FIELDS.ar, posters.ar, "poster-ar.png");
+    data.set(POSTER_IMAGE_FIELDS.en, posters.en, "poster-en.png");
+  }
 
   return data;
 }

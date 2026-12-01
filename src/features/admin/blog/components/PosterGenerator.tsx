@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useImperativeHandle, useRef, useState, useTransition } from "react";
+import type { Ref } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { Download, ImageIcon, RefreshCw, Sparkles } from "lucide-react";
 
@@ -8,28 +9,27 @@ import { Button } from "@/components/custom/button";
 import { Tabs } from "@/components/custom/tabs";
 import { useTheme } from "@/shared/theme/context";
 import type { Block } from "@/shared/blog/blocks";
-import {
-  DEFAULT_POSTER_THEME_COLOR,
-  POSTER_SIZE,
-  PosterRenderer,
-  formatPosterDate,
-  getPosterFontFamily,
-  getPosterLabels,
-} from "@/shared/blog/poster";
+import { DEFAULT_POSTER_THEME_COLOR } from "@/shared/blog/poster";
 import type { PosterTemplateKey } from "@/shared/blog/poster";
 import type { Locale } from "@/shared/i18n/config";
 import { generatePosterAction } from "../ai/poster-actions";
 import {
   POSTER_GENERATOR_CONTENT,
+  PosterExportStage,
   PosterFields,
   PosterPreviewFrame,
   PosterPreviewRenderer,
   PosterTemplatePicker,
   PosterThemeColorPicker,
-  exportPosterPng,
+  buildPosterPreview,
+  downloadPosterBlob,
   usePrimaryColor,
 } from "../poster";
-import type { PosterPreviewData } from "../poster";
+import type {
+  PosterCaptureHandle,
+  PosterImages,
+  PosterStageHandle,
+} from "../poster";
 import type { PostFormValues } from "../types";
 
 type PosterGeneratorProps = {
@@ -37,6 +37,7 @@ type PosterGeneratorProps = {
   contentAr: Block[];
   contentEn: Block[];
   hasExistingCover: boolean;
+  ref?: Ref<PosterCaptureHandle>;
 };
 
 type PosterTextValues = Pick<
@@ -49,6 +50,7 @@ export function PosterGenerator({
   contentAr,
   contentEn,
   hasExistingCover,
+  ref,
 }: PosterGeneratorProps) {
   const { control, getValues, setValue } = useFormContext<PostFormValues>();
   const { resolvedTheme } = useTheme();
@@ -88,37 +90,57 @@ export function PosterGenerator({
   const [error, setError] = useState("");
   const [exporting, setExporting] = useState(false);
   const [pending, startTransition] = useTransition();
-  const exportRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<PosterStageHandle>(null);
   const previousValues = useRef<PosterTextValues | null>(null);
 
   const template: PosterTemplateKey = templateValue ?? "MINIMAL";
   const themeColor = themeColorValue ?? DEFAULT_POSTER_THEME_COLOR;
   const labels = POSTER_GENERATOR_CONTENT[locale];
   const previewLocale = selectedLocale ?? locale;
-  const isArabic = previewLocale === "ar";
   const hasCover = hasExistingCover || Boolean(cover?.length);
 
-  const previewTitle =
-    (isArabic ? posterTitleAr : posterTitleEn)?.trim() ||
-    (isArabic ? titleAr : titleEn) ||
-    "";
-
-  const previewText =
-    (isArabic ? posterTextAr : posterTextEn)?.trim() ||
-    (isArabic ? excerptAr : excerptEn) ||
-    "";
-
-  const hasPreview = Boolean(previewTitle || previewText);
-
-  const preview: PosterPreviewData = {
-    title: previewTitle,
-    text: previewText,
-    category: null,
-    date: formatPosterDate(new Date(), previewLocale),
-    locale: previewLocale,
-    appearance: resolvedTheme,
+  const preview = buildPosterPreview(
+    {
+      titleAr,
+      titleEn,
+      excerptAr,
+      excerptEn,
+      posterTitleAr,
+      posterTitleEn,
+      posterTextAr,
+      posterTextEn,
+    },
+    previewLocale,
+    resolvedTheme,
     themeColor,
-  };
+  );
+
+  const hasPreview = Boolean(preview.title || preview.text);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      captureAll: async (): Promise<PosterImages | null> => {
+        const stage = stageRef.current;
+
+        if (!stage) return null;
+
+        try {
+          const [ar, en] = await Promise.all([
+            stage.capture("ar"),
+            stage.capture("en"),
+          ]);
+
+          return { ar, en };
+        } catch (captureError) {
+          console.error("Poster capture failed", captureError);
+
+          return null;
+        }
+      },
+    }),
+    [],
+  );
 
   const setPosterValues = (values: PosterTextValues) => {
     const options = { shouldDirty: true, shouldValidate: true };
@@ -181,15 +203,16 @@ export function PosterGenerator({
   };
 
   const handleExport = async () => {
-    if (!exportRef.current) return;
+    const stage = stageRef.current;
+
+    if (!stage) return;
 
     setExporting(true);
     setError("");
 
     try {
-      await exportPosterPng(
-        exportRef.current,
-        previewLocale,
+      downloadPosterBlob(
+        await stage.capture(previewLocale),
         `article-poster-${template.toLowerCase()}-${previewLocale}.png`,
       );
     } catch (exportError) {
@@ -329,30 +352,7 @@ export function PosterGenerator({
         <p className="text-xs text-muted-foreground">{labels.empty}</p>
       )}
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: "fixed",
-          top: 0,
-          left: "-10000px",
-          width: POSTER_SIZE.width,
-          height: POSTER_SIZE.height,
-          pointerEvents: "none",
-        }}
-      >
-        <div
-          ref={exportRef}
-          dir={isArabic ? "rtl" : "ltr"}
-          style={{ width: POSTER_SIZE.width, height: POSTER_SIZE.height }}
-        >
-          <PosterRenderer
-            template={template}
-            fontFamily={getPosterFontFamily(previewLocale)}
-            {...preview}
-            labels={getPosterLabels(previewLocale)}
-          />
-        </div>
-      </div>
+      <PosterExportStage ref={stageRef} />
     </section>
   );
 }

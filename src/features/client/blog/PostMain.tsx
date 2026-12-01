@@ -9,7 +9,9 @@ import { PageHeading } from "@/features/client/PageHeading";
 import { getPublicPost } from "@/server/blog/queries";
 import { buildToc } from "@/shared/blog/toc";
 import { decodeSlug } from "@/shared/blog/slug";
+import { getPath } from "@/shared/i18n/path";
 import { getT } from "@/shared/i18n/dictionaries";
+import { absoluteUrl } from "@/shared/seo/url";
 
 import { PostCoverImage } from "./components/PostCoverImage";
 import { PostJsonLd } from "./components/PostJsonLd";
@@ -17,6 +19,7 @@ import { PostMeta } from "./components/PostMeta";
 import { ReadTracker } from "./components/ReadTracker";
 import { PostToc } from "./components/PostToc";
 import { RelatedPosts } from "./components/RelatedPosts";
+import { PostShare } from "./components/share";
 import { getBlogPostLabels } from "./content";
 import type { BlogPostPageProps } from "./types";
 
@@ -33,6 +36,9 @@ export async function BlogPostPage({ locale, slug }: BlogPostPageProps) {
   const t = getT(locale);
   const labels = getBlogPostLabels(locale);
   const toc = buildToc(post.content);
+  const shareUrl = absoluteUrl(
+    getPath(locale, `/blog/${encodeURIComponent(post.slug)}`),
+  );
 
   return (
     <main className="container flex flex-1 flex-col gap-4 py-6 md:gap-6 md:py-8">
@@ -108,6 +114,8 @@ export async function BlogPostPage({ locale, slug }: BlogPostPageProps) {
       <Suspense fallback={null}>
         <RelatedPosts locale={locale} postId={post.id} />
       </Suspense>
+
+      <PostShare url={shareUrl} title={post.title} labels={labels} />
     </main>
   );
 }

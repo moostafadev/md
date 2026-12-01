@@ -7,6 +7,11 @@ export type BlogPostLabels = {
   relatedEyebrow: string;
   relatedTitle: string;
   relatedDescription: string;
+  shareTitle: string;
+  shareOn: string;
+  copyLink: string;
+  linkCopied: string;
+  copyFailed: string;
 };
 
 const labels: Record<Locale, BlogPostLabels> = {
@@ -17,6 +22,11 @@ const labels: Record<Locale, BlogPostLabels> = {
     relatedEyebrow: "قد تعجبك",
     relatedTitle: "مقالات ذات صلة",
     relatedDescription: "مقالات أخرى في نفس الموضوع قد تهمك.",
+    shareTitle: "شارك المقال",
+    shareOn: "مشاركة عبر",
+    copyLink: "نسخ الرابط",
+    linkCopied: "تم نسخ الرابط",
+    copyFailed: "تعذّر نسخ الرابط",
   },
   en: {
     article: "Article",
@@ -25,6 +35,11 @@ const labels: Record<Locale, BlogPostLabels> = {
     relatedEyebrow: "You may like",
     relatedTitle: "Related articles",
     relatedDescription: "More articles on similar topics you might enjoy.",
+    shareTitle: "Share this article",
+    shareOn: "Share on",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
+    copyFailed: "Could not copy the link",
   },
 };
 

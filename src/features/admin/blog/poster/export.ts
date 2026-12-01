@@ -34,7 +34,7 @@ async function loadFonts(element: HTMLElement, locale: Locale) {
   await document.fonts.ready;
 }
 
-function download(blob: Blob, fileName: string) {
+export function downloadPosterBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
@@ -47,11 +47,10 @@ function download(blob: Blob, fileName: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export async function exportPosterPng(
+export async function exportPosterBlob(
   element: HTMLElement,
   locale: Locale,
-  fileName: string,
-) {
+): Promise<Blob> {
   await loadFonts(element, locale);
 
   const fontEmbedCSS = await getFontEmbedCSS(element, {
@@ -71,5 +70,5 @@ export async function exportPosterPng(
 
   if (!blob) throw new Error("Poster PNG export returned no image");
 
-  download(blob, fileName);
+  return blob;
 }

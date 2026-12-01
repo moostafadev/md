@@ -8,6 +8,13 @@ export const BLOG_TAGS_PATH = "/admin/blog/tags";
 
 export const getPostEditPath = (id: string) => `/admin/blog/${id}/edit`;
 
+export const POSTER_IMAGE_FIELDS = {
+  ar: "posterImageAr",
+  en: "posterImageEn",
+} as const;
+
+export const POSTER_IMAGE_MAX_BYTES = 3 * 1024 * 1024;
+
 export const POST_TEXT_FIELDS = [
   "titleAr",
   "titleEn",

@@ -13,11 +13,16 @@ import { uploadImage } from "@/server/cloudinary/upload";
 import { isObjectId } from "@/server/db/object-id";
 import { POSTER_TEMPLATES } from "@/shared/blog/poster";
 import type { PosterTemplateKey } from "@/shared/blog/poster";
+import type { PosterImageFiles } from "@/server/blog/types";
 import { postSchema } from "@/shared/blog/schema";
 import type { PostInput } from "@/shared/blog/schema";
 import { validateImageFile } from "@/shared/images/validate";
 
-import { POST_TEXT_FIELDS } from "./constants";
+import {
+  POSTER_IMAGE_FIELDS,
+  POSTER_IMAGE_MAX_BYTES,
+  POST_TEXT_FIELDS,
+} from "./constants";
 import { BLOG_CONTENT } from "./content";
 import { execute, failure } from "./execute";
 import type { BlogImageResult, PostActionResult } from "./types";
@@ -29,6 +34,7 @@ type ParsedPostForm =
       image?: File;
       removeImage: boolean;
       posterTemplate: PosterTemplateKey;
+      posters: PosterImageFiles;
     }
   | { ok: false; message: string };
 
@@ -63,6 +69,28 @@ function readPosterTemplate(formData: FormData): PosterTemplateKey {
   }
 
   return "MINIMAL";
+}
+
+function readPosterImage(formData: FormData, key: string): File | undefined {
+  const entry = formData.get(key);
+
+  if (
+    entry instanceof File &&
+    entry.type === "image/png" &&
+    entry.size > 0 &&
+    entry.size <= POSTER_IMAGE_MAX_BYTES
+  ) {
+    return entry;
+  }
+
+  return undefined;
+}
+
+function readPosterImages(formData: FormData): PosterImageFiles {
+  return {
+    ar: readPosterImage(formData, POSTER_IMAGE_FIELDS.ar),
+    en: readPosterImage(formData, POSTER_IMAGE_FIELDS.en),
+  };
 }
 
 function getIssueMessage(path: PropertyKey | undefined) {
@@ -119,6 +147,7 @@ function parsePostForm(formData: FormData): ParsedPostForm {
     image,
     removeImage: formData.get("removeImage") === "true",
     posterTemplate: readPosterTemplate(formData),
+    posters: readPosterImages(formData),
   };
 }
 
@@ -135,6 +164,7 @@ export async function createPostAction(
     createPost(
       { ...form.input, posterTemplate: form.posterTemplate },
       form.image,
+      form.posters,
     ),
   );
 }
@@ -155,7 +185,7 @@ export async function updatePostAction(
     updatePost(
       id,
       { ...form.input, posterTemplate: form.posterTemplate },
-      { file: form.image, remove: form.removeImage },
+      { file: form.image, remove: form.removeImage, posters: form.posters },
     ),
   );
 }

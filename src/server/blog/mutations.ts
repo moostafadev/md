@@ -10,7 +10,19 @@ import { getReadingMinutes } from "@/shared/blog/reading-time";
 import { BLOG_IMAGE_FOLDER } from "./constants";
 import { collectImageIds, deleteImages } from "./images";
 import { toBlocks } from "./mappers";
-import type { MutationResult, PostImageChange } from "./types";
+import {
+  clearedPosterImageData,
+  deletePosterUploads,
+  getPosterImageIds,
+  getReplacedPosterIds,
+  toPosterImageData,
+  uploadPosterImages,
+} from "./poster-images";
+import type {
+  MutationResult,
+  PosterImageFiles,
+  PostImageChange,
+} from "./types";
 
 function toJson(blocks: Block[]) {
   return blocks as unknown as Prisma.InputJsonValue;
@@ -60,10 +72,19 @@ async function isSlugTaken(input: PostInput, excludeId?: string) {
 export async function createPost(
   input: PostInput,
   file?: File,
+  posters?: PosterImageFiles,
 ): Promise<MutationResult> {
   if (await isSlugTaken(input)) return "slugTaken";
 
   const uploaded = file ? await uploadImage(file, BLOG_IMAGE_FOLDER) : null;
+
+  const posterUploads = await uploadPosterImages(
+    file ? undefined : posters,
+  ).catch(async (error) => {
+    if (uploaded) await deleteImage(uploaded.publicId);
+
+    throw error;
+  });
 
   try {
     await prisma.post.create({
@@ -76,10 +97,13 @@ export async function createPost(
         coverId: uploaded?.publicId ?? null,
         coverWidth: uploaded?.width ?? null,
         coverHeight: uploaded?.height ?? null,
+        ...toPosterImageData(posterUploads),
       },
     });
   } catch (error) {
     if (uploaded) await deleteImage(uploaded.publicId);
+
+    await deletePosterUploads(posterUploads);
 
     throw error;
   }
@@ -99,6 +123,8 @@ export async function updatePost(
       publishedAt: true,
       contentAr: true,
       contentEn: true,
+      posterImageIdAr: true,
+      posterImageIdEn: true,
     },
   });
 
@@ -110,6 +136,14 @@ export async function updatePost(
     ? await uploadImage(change.file, BLOG_IMAGE_FOLDER)
     : null;
 
+  const posterUploads = await uploadPosterImages(
+    change.file ? undefined : change.posters,
+  ).catch(async (error) => {
+    if (uploaded) await deleteImage(uploaded.publicId);
+
+    throw error;
+  });
+
   const coverData = uploaded
     ? {
         coverUrl: uploaded.url,
@@ -120,6 +154,10 @@ export async function updatePost(
     : change.remove
       ? { coverUrl: null, coverId: null, coverWidth: null, coverHeight: null }
       : {};
+
+  const posterData = uploaded
+    ? clearedPosterImageData
+    : toPosterImageData(posterUploads);
 
   try {
     await prisma.post.update({
@@ -134,10 +172,13 @@ export async function updatePost(
           ),
         ),
         ...coverData,
+        ...posterData,
       },
     });
   } catch (error) {
     if (uploaded) await deleteImage(uploaded.publicId);
+
+    await deletePosterUploads(posterUploads);
 
     throw error;
   }
@@ -145,6 +186,10 @@ export async function updatePost(
   if (existing.coverId && (uploaded || change.remove)) {
     await deleteImage(existing.coverId);
   }
+
+  await deleteImages(
+    getReplacedPosterIds(existing, posterUploads, Boolean(uploaded)),
+  );
 
   const kept = new Set([
     ...collectImageIds(input.contentAr),
@@ -164,7 +209,13 @@ export async function updatePost(
 export async function deletePost(id: string): Promise<MutationResult> {
   const existing = await prisma.post.findUnique({
     where: { id },
-    select: { coverId: true, contentAr: true, contentEn: true },
+    select: {
+      coverId: true,
+      contentAr: true,
+      contentEn: true,
+      posterImageIdAr: true,
+      posterImageIdEn: true,
+    },
   });
 
   if (!existing) return "notFound";
@@ -173,6 +224,7 @@ export async function deletePost(id: string): Promise<MutationResult> {
 
   await deleteImages([
     ...(existing.coverId ? [existing.coverId] : []),
+    ...getPosterImageIds(existing),
     ...collectImageIds(toBlocks(existing.contentAr)),
     ...collectImageIds(toBlocks(existing.contentEn)),
   ]);

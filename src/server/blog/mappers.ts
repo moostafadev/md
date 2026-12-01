@@ -181,6 +181,9 @@ export function toPublicPost(
       return term ? [toPublicTerm(term, locale)] : [];
     }),
     updatedAt: record.updatedAt.toISOString(),
+    posterImageUrl: isArabic
+      ? record.posterImageUrlAr
+      : record.posterImageUrlEn,
     seoTitle: isArabic ? record.seoTitleAr : record.seoTitleEn,
     seoDescription: isArabic
       ? record.seoDescriptionAr

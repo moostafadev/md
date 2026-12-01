@@ -212,6 +212,10 @@ model Post {
   coverId          String?
   coverWidth       Int?
   coverHeight      Int?
+  posterImageUrlAr String?
+  posterImageIdAr  String?
+  posterImageUrlEn String?
+  posterImageIdEn  String?
   posterTitleAr    String?
   posterTitleEn    String?
   posterTextAr     String?
