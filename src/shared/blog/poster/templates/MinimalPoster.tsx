@@ -5,6 +5,7 @@ import {
   type PosterTemplateComponentProps,
 } from "../types";
 import { getPosterFontFamily } from "../fonts";
+import { textFlow } from "../direction";
 
 export function MinimalPoster({
   title,
@@ -60,9 +61,7 @@ export function MinimalPoster({
             fontSize: "52px",
             fontWeight: 700,
             lineHeight: 1.25,
-            textAlign: isRtl ? "right" : "left",
-            direction: isRtl ? "rtl" : "ltr",
-            wordBreak: "break-word",
+            ...textFlow(isRtl),
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
             WebkitLineClamp: 2,
@@ -103,9 +102,7 @@ export function MinimalPoster({
               color: palette.muted,
               fontSize: "25px",
               lineHeight: 1.65,
-              textAlign: isRtl ? "right" : "left",
-              direction: isRtl ? "rtl" : "ltr",
-              wordBreak: "break-word",
+              ...textFlow(isRtl),
               display: "-webkit-box",
               WebkitBoxOrient: "vertical",
               WebkitLineClamp: 3,

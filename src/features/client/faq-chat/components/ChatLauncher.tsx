@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, X } from "lucide-react";
+import { Bot, X } from "lucide-react";
 
 import { Button } from "@/components/custom/button";
 
@@ -34,9 +34,7 @@ export function ChatLauncher({
       className="fixed inset-e-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 size-14! md:inset-e-6 md:bottom-6"
     >
       <span aria-hidden="true" className="relative flex size-6">
-        <MessageCircle
-          className={`${ICON_CLASS} ${open ? HIDDEN_CLOSE : ""}`}
-        />
+        <Bot className={`${ICON_CLASS} ${open ? HIDDEN_CLOSE : ""}`} />
 
         <X className={`${ICON_CLASS} ${open ? "" : HIDDEN_OPEN}`} />
       </span>

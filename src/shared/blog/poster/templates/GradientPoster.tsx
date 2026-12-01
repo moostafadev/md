@@ -5,7 +5,7 @@ import {
   type PosterTemplateComponentProps,
 } from "../types";
 import { getPosterFontFamily } from "../fonts";
-import { borderStart, paddingStartEnd } from "../direction";
+import { borderStart, paddingStartEnd, textFlow } from "../direction";
 
 export function GradientPoster({
   title,
@@ -92,8 +92,7 @@ export function GradientPoster({
             fontWeight: 700,
             lineHeight: 1.15,
             color: palette.foreground,
-            textAlign: isRtl ? "right" : "left",
-            wordBreak: "break-word",
+            ...textFlow(isRtl),
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
             WebkitLineClamp: 3,
@@ -128,8 +127,7 @@ export function GradientPoster({
               color: palette.muted,
               fontSize: "21px",
               lineHeight: 1.5,
-              textAlign: isRtl ? "right" : "left",
-              wordBreak: "break-word",
+              ...textFlow(isRtl),
               display: "-webkit-box",
               WebkitBoxOrient: "vertical",
               WebkitLineClamp: 2,

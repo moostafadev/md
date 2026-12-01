@@ -5,7 +5,7 @@ import {
   type PosterTemplateComponentProps,
 } from "../types";
 import { getPosterFontFamily } from "../fonts";
-import { borderStart } from "../direction";
+import { borderStart, textFlow } from "../direction";
 
 export function EditorialPoster({
   title,
@@ -89,10 +89,10 @@ export function EditorialPoster({
             fontSize: "58px",
             fontWeight: 700,
             lineHeight: 1.1,
+            ...textFlow(isRtl),
             display: "-webkit-box",
             WebkitLineClamp: 3,
             WebkitBoxOrient: "vertical",
-            wordBreak: "break-word",
           }}
         >
           {title}
@@ -107,10 +107,10 @@ export function EditorialPoster({
             color: palette.muted,
             fontSize: "20px",
             lineHeight: 1.5,
+            ...textFlow(isRtl),
             display: "-webkit-box",
             WebkitLineClamp: 2,
             WebkitBoxOrient: "vertical",
-            wordBreak: "break-word",
           }}
         >
           {text}
