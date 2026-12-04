@@ -24,35 +24,41 @@ const en = {
   },
 
   home: {
-    title: "Turning ideas into clear, useful digital experiences",
-    titleHighlight: "digital experiences",
+    title: "From an idea to a digital experience worth seeing",
+    titleHighlight: "digital experience",
     description:
-      "I design and build websites and digital products that help projects reach their audience and communicate their services clearly.",
+      "I turn your ideas into digital experiences tailored to your vision, with a smooth user experience, fast performance, and a high level of security.",
     cta: "Explore My Work",
-    chipFast: "Fast",
-    chipSeo: "SEO ready",
-    chipBilingual: "Arabic & English",
-    visualStatus: "Building something great",
+    chipFast: "Fast Performance",
+    chipSeo: "Smooth User Experience",
+    chipBilingual: "Custom Design",
+    visualStatus: "Where your ideas begin.",
     servicesEyebrow: "What I offer",
-    servicesTitle: "Services",
+    servicesTitle: "A Digital Solution for Every Idea.",
     servicesDescription:
-      "Digital solutions built around your business and idea, from a simple promotional site to a complete system.",
-    serviceOneTitle: "Promotional websites",
+      "I design and develop websites, products, and digital systems tailored to each project’s needs, with a focus on user experience, fast performance, and ease of management and future development.",
+    serviceOneTitle: "Websites That Reflect Your Identity",
     serviceOneDescription:
-      "Websites that introduce your organization, company, or office, such as law and accounting firms, and present your services clearly.",
-    serviceTwoTitle: "Online stores",
+      "Websites for individuals and businesses to showcase their work and services, and build a digital presence that helps them reach more customers.",
+    serviceTwoTitle: "Complete E-commerce Stores",
     serviceTwoDescription:
-      "Stores tailored to your idea and business that make it easy for customers to discover products and order.",
-    serviceThreeTitle: "SaaS systems for profit",
+      "Building complete online stores to manage products, orders, and sales while providing customers with a smooth shopping experience.",
+    serviceThreeTitle: "SaaS Platforms",
     serviceThreeDescription:
-      "Subscription-based systems built to turn your idea into a digital product that earns revenue.",
-    serviceFourTitle: "Custom web systems",
+      "Developing scalable digital products that provide subscription-based services to individuals and businesses through B2C or B2B models.",
+    serviceFourTitle: "Custom Business Management Systems",
     serviceFourDescription:
-      "Custom systems for organizations or any need you want to manage online.",
-    productsEyebrow: "Digital products",
+      "Developing business management systems with multiple user accounts, different permission levels, and features tailored to each organization’s needs.",
+    serviceFiveTitle: "Existing Systems Development & Optimization",
+    serviceFiveDescription:
+      "Improving existing websites, applications, and systems by adding new features, enhancing performance and user experience, and upgrading the technical architecture.",
+    serviceSixTitle: "From Idea & Figma Design to a Complete Website",
+    serviceSixDescription:
+      "Turning your ideas and Figma designs into complete websites, with custom functionality, optimized performance, and a seamless user experience.",
+    productsEyebrow: "Digital Products",
     productsTitle: "Products",
     productsDescription:
-      "Digital products designed to simplify work and help you manage your needs.",
+      "Integrated digital products designed to simplify business management and improve operational efficiency across different industries.",
     productPreview: "Preview product",
     featuredEyebrow: "Selected work",
     featuredTitle: "Digital projects and experiences",
@@ -152,7 +158,8 @@ const en = {
       "A space for sharing practical ideas and experiences about building digital products and the web.",
     minutes: "min read",
     emptyTitle: "No published articles",
-    emptyDescription: "New articles will appear here after they are published from the admin panel.",
+    emptyDescription:
+      "New articles will appear here after they are published from the admin panel.",
   },
 
   contact: {
@@ -169,7 +176,8 @@ const en = {
       invalidWhatsapp: "Enter a valid WhatsApp number with country code",
       notesTooLong: "Maximum 1000 characters",
       errors: {
-        invalid: "The request data is invalid. Review the fields and try again.",
+        invalid:
+          "The request data is invalid. Review the fields and try again.",
         rateLimited: "You sent too many requests. Please try again shortly.",
         failed: "Could not send the request. Please try again.",
       },

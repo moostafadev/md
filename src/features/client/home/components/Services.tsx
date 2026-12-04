@@ -26,6 +26,7 @@ export async function Services({ locale }: HomePageProps) {
         id="services"
         eyebrow={t.home.servicesEyebrow}
         title={t.home.servicesTitle}
+        titleHighlight={locale === "ar" ? "رقمي" : "Digital"}
         description={t.home.servicesDescription}
         items={items}
         gridClassName="md:grid-cols-2 xl:grid-cols-3"

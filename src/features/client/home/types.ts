@@ -42,6 +42,7 @@ export type OfferingSectionProps = {
   id: string;
   eyebrow: string;
   title: string;
+  titleHighlight?: string;
   description: string;
   items: OfferingItem[];
   gridClassName: string;
@@ -58,6 +59,7 @@ export type SectionHeaderProps = {
   id: string;
   eyebrow: string;
   title: string;
+  titleHighlight?: string;
   description: string;
   action?: ReactNode;
 };

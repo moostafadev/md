@@ -22,6 +22,7 @@ export function OfferingSection({
   id,
   eyebrow,
   title,
+  titleHighlight,
   description,
   items,
   gridClassName,
@@ -41,6 +42,7 @@ export function OfferingSection({
           id={headingId}
           eyebrow={eyebrow}
           title={title}
+          titleHighlight={titleHighlight}
           description={description}
         />
 
