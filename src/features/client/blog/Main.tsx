@@ -62,7 +62,7 @@ export async function BlogPage({ locale }: BlogPageProps) {
               title={labels.latestTitle}
               description={labels.latestDescription}
             >
-              <PostGrid posts={latest.posts} locale={locale} />
+              <PostGrid posts={latest.posts} locale={locale} eager />
             </BlogSection>
 
             <Suspense fallback={null}>

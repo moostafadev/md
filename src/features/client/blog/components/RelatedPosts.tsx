@@ -1,3 +1,4 @@
+import { Reveal, getStaggerDelay } from "@/components/custom/reveal";
 import { getRelatedPosts } from "@/server/blog/queries";
 
 import { getBlogPostLabels } from "../content";
@@ -29,8 +30,14 @@ export async function RelatedPosts({ locale, postId }: RelatedPostsProps) {
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} locale={locale} headingAs="h3" />
+        {posts.map((post, index) => (
+          <Reveal
+            key={post.id}
+            delay={getStaggerDelay(index)}
+            className="h-full"
+          >
+            <PostCard post={post} locale={locale} headingAs="h3" />
+          </Reveal>
         ))}
       </div>
     </section>

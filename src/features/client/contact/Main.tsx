@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/custom/reveal";
 import { PageHeading } from "@/features/client/PageHeading";
 import { getT } from "@/shared/i18n/dictionaries";
 
@@ -17,7 +18,9 @@ export async function ContactPage({ locale }: ContactPageProps) {
         description={t.contact.description}
       />
 
-      <ContactWizard {...wizardProps} />
+      <Reveal immediate delay={0.12}>
+        <ContactWizard {...wizardProps} />
+      </Reveal>
     </main>
   );
 }

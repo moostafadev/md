@@ -1,4 +1,5 @@
 import { Card } from "@/components/custom/card";
+import { Reveal } from "@/components/custom/reveal";
 import { PageHeading } from "@/features/client/PageHeading";
 import type { Locale } from "@/shared/i18n/config";
 
@@ -53,8 +54,7 @@ const documents: Record<Locale, Record<LegalPageKind, LegalDocument>> = {
     terms: {
       eyebrow: "معلومات قانونية",
       title: "شروط الاستخدام",
-      description:
-        "توضح هذه الشروط قواعد استخدام موقع معرض الأعمال ومحتواه.",
+      description: "توضح هذه الشروط قواعد استخدام موقع معرض الأعمال ومحتواه.",
       sections: [
         {
           title: "الغرض من الموقع",
@@ -239,21 +239,24 @@ export function LegalPage({
       />
 
       <div className="grid gap-3 md:gap-4">
-        {document.sections.map((section) => (
-          <Card
+        {document.sections.map((section, index) => (
+          <Reveal
             key={section.title}
-            className="flex flex-col gap-3 p-4 md:gap-4 md:p-5"
+            immediate={index < 2}
+            delay={index < 2 ? index * 0.08 : 0}
           >
-            <h2 className="text-xl font-semibold">{section.title}</h2>
-            {section.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="max-w-4xl leading-8 text-muted-foreground"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </Card>
+            <Card className="flex flex-col gap-3 p-4 md:gap-4 md:p-5">
+              <h2 className="text-xl font-semibold">{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="max-w-4xl leading-8 text-muted-foreground"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </Card>
+          </Reveal>
         ))}
       </div>
     </main>

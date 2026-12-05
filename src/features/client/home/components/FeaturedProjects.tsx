@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/custom/button";
+import { Reveal, getStaggerDelay } from "@/components/custom/reveal";
 import { ProjectCard, getProjectsLabels } from "@/features/client/projects";
 import { getPublicProjects } from "@/server/projects/queries";
 import { getT } from "@/shared/i18n/dictionaries";
@@ -43,13 +44,14 @@ export async function FeaturedProjects({ locale }: HomePageProps) {
         />
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard
+          {projects.map((project, index) => (
+            <Reveal
               key={project.id}
-              project={project}
-              labels={labels}
-              headingAs="h3"
-            />
+              delay={getStaggerDelay(index)}
+              className="h-full"
+            >
+              <ProjectCard project={project} labels={labels} headingAs="h3" />
+            </Reveal>
           ))}
         </div>
       </div>

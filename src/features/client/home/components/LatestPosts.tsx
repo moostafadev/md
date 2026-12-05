@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/custom/button";
+import { Reveal, getStaggerDelay } from "@/components/custom/reveal";
 import { PostCard } from "@/features/client/blog/components/PostCard";
 import { getPublicPosts } from "@/server/blog/queries";
 
@@ -39,13 +40,14 @@ export async function LatestPosts({ locale }: HomePageProps) {
         />
 
         <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
-          {posts.map((post) => (
-            <PostCard
+          {posts.map((post, index) => (
+            <Reveal
               key={post.id}
-              post={post}
-              locale={locale}
-              headingAs="h3"
-            />
+              delay={getStaggerDelay(index)}
+              className="h-full"
+            >
+              <PostCard post={post} locale={locale} headingAs="h3" />
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Card } from "@/components/custom/card";
+import { Reveal, getStaggerDelay } from "@/components/custom/reveal";
 import { PageHeading } from "@/features/client/PageHeading";
 import { getPublicProjects } from "@/server/projects/queries";
 import { getT } from "@/shared/i18n/dictionaries";
@@ -30,12 +31,18 @@ export async function ProjectsPage({ locale }: ProjectsPageProps) {
             className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3"
           >
             {projects.map((project, index) => (
-              <ProjectCard
+              <Reveal
                 key={project.id}
-                project={project}
-                labels={labels}
-                priority={index === 0}
-              />
+                immediate={index < 3}
+                delay={getStaggerDelay(index)}
+                className="h-full"
+              >
+                <ProjectCard
+                  project={project}
+                  labels={labels}
+                  priority={index === 0}
+                />
+              </Reveal>
             ))}
           </section>
         </>
