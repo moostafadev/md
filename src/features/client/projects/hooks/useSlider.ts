@@ -2,18 +2,32 @@
 
 import { useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
+import {
+  animate,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
+
+import { SLIDE_TRANSITION } from "../motion";
 
 const DRAG_START = 6;
 const SWIPE_RATIO = 0.18;
 const EDGE_RESISTANCE = 0.35;
 
 export function useSlider(total: number) {
+  const shouldReduceMotion = useReducedMotion();
   const frameRef = useRef<HTMLElement>(null);
   const origin = useRef<number | null>(null);
   const rawDelta = useRef(0);
   const [index, setIndex] = useState(0);
-  const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
+
+  const position = useMotionValue(0);
+  const dragX = useMotionValue(0);
+  const dragOffset = useTransform(dragX, (value) => `${value}px`);
+
+  const transition = shouldReduceMotion ? { duration: 0 } : SLIDE_TRANSITION;
 
   const isRtl = () =>
     frameRef.current
@@ -21,7 +35,10 @@ export function useSlider(total: number) {
       : false;
 
   const goTo = (target: number) => {
-    setIndex(Math.max(0, Math.min(target, total - 1)));
+    const next = Math.max(0, Math.min(target, total - 1));
+
+    setIndex(next);
+    animate(position, next, transition);
   };
 
   const isForward = (delta: number) => (isRtl() ? delta > 0 : delta < 0);
@@ -41,6 +58,7 @@ export function useSlider(total: number) {
     if (!dragging) {
       if (Math.abs(delta) < DRAG_START) return;
 
+      dragX.stop();
       setDragging(true);
       event.currentTarget.setPointerCapture(event.pointerId);
     }
@@ -50,7 +68,7 @@ export function useSlider(total: number) {
     const forward = isForward(delta);
     const blocked = forward ? index === total - 1 : index === 0;
 
-    setDragX(blocked ? delta * EDGE_RESISTANCE : delta);
+    dragX.set(blocked ? delta * EDGE_RESISTANCE : delta);
   };
 
   const finishDrag = () => {
@@ -68,7 +86,7 @@ export function useSlider(total: number) {
     }
 
     setDragging(false);
-    setDragX(0);
+    animate(dragX, 0, transition);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -84,7 +102,8 @@ export function useSlider(total: number) {
   return {
     frameRef,
     index,
-    dragX,
+    position,
+    dragOffset,
     dragging,
     goTo,
     handleKeyDown,

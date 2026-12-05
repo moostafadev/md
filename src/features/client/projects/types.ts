@@ -33,6 +33,7 @@ export type ProjectCoverProps = {
   title: string;
   labels: ProjectsLabels;
   priority?: boolean;
+  autoReveal?: boolean;
 };
 
 export type ProjectSliderProps = ProjectCoverProps;

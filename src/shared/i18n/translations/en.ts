@@ -60,11 +60,11 @@ const en = {
     productsDescription:
       "Integrated digital products designed to simplify business management and improve operational efficiency across different industries.",
     productPreview: "Preview product",
-    featuredEyebrow: "Selected work",
-    featuredTitle: "Digital projects and experiences",
+    featuredEyebrow: "What I’ve built",
+    featuredTitle: "Projects worth seeing.",
     featuredDescription:
-      "These are starter concepts. This section will be updated with real projects and their details.",
-    viewProjects: "View all projects",
+      "Websites and digital systems with thoughtful details, fast performance, and a smooth user experience.",
+    viewProjects: "See my work",
   },
 
   about: {

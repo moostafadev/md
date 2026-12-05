@@ -1,8 +1,14 @@
+"use client";
+
 import { FolderKanban } from "lucide-react";
 import Image from "next/image";
+import { m } from "motion/react";
 
 import { COVER_FRAME, COVER_SIZES } from "../constants";
+import { getRevealProps } from "../motion";
 import type { ProjectCoverProps } from "../types";
+import { CoverMotion } from "./CoverMotion";
+import { CoverSplit } from "./CoverSplit";
 import { ProjectSlider } from "./ProjectSlider";
 
 export function ProjectCover({
@@ -10,10 +16,12 @@ export function ProjectCover({
   title,
   labels,
   priority = false,
+  autoReveal = false,
 }: ProjectCoverProps) {
-  const cover = images[0];
+  const logo = images[0];
+  const preview = images[1];
 
-  if (!cover) {
+  if (!logo) {
     return (
       <div
         aria-hidden="true"
@@ -24,27 +32,53 @@ export function ProjectCover({
     );
   }
 
-  if (images.length < 2) {
+  if (!preview) {
     return (
-      <div className={COVER_FRAME}>
+      <div className={`${COVER_FRAME} isolate bg-secondary`}>
         <Image
-          src={cover}
+          src={logo}
           alt={title}
           fill
           priority={priority}
           sizes={COVER_SIZES}
-          className="object-cover"
+          className="object-contain p-8 sm:p-10"
         />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-background/10 via-transparent to-primary/10" />
       </div>
     );
   }
 
+  if (images.length === 2) {
+    return (
+      <CoverMotion>
+        <m.div
+          {...getRevealProps(autoReveal)}
+          tabIndex={0}
+          className={`${COVER_FRAME} isolate focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring`}
+        >
+          <CoverSplit logo={logo} alt={title} priority={priority}>
+            <Image
+              src={preview}
+              alt=""
+              fill
+              sizes={COVER_SIZES}
+              className="object-cover"
+            />
+          </CoverSplit>
+        </m.div>
+      </CoverMotion>
+    );
+  }
+
   return (
-    <ProjectSlider
-      images={images}
-      title={title}
-      labels={labels}
-      priority={priority}
-    />
+    <CoverMotion>
+      <ProjectSlider
+        images={images}
+        title={title}
+        labels={labels}
+        priority={priority}
+        autoReveal={autoReveal}
+      />
+    </CoverMotion>
   );
 }
