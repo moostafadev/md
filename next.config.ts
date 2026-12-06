@@ -25,12 +25,16 @@ const apiHeaders = [
 
 const posterHeaders = [{ key: "X-Content-Type-Options", value: "nosniff" }];
 
+const THIRTY_DAYS = 60 * 60 * 24 * 30;
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
 
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: THIRTY_DAYS,
     remotePatterns: [
       {
         protocol: "https",
