@@ -16,7 +16,7 @@ export const NAV_INDICATOR_SPRING = {
 
 export const MEDIA_VARIANTS: Variants = {
   rest: { scale: 1, transition: { duration: 0.5, ease: BLOG_EASE } },
-  hover: { scale: 1.06, transition: { duration: 0.8, ease: BLOG_EASE } },
+  hover: { scale: 1, transition: { duration: 0.8, ease: BLOG_EASE } },
 };
 
 export const ARROW_VARIANTS: Variants = {
