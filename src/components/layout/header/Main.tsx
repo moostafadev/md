@@ -1,8 +1,8 @@
-import { Logo } from "@/components/custom/logo";
 import { ThemeToggle } from "@/shared/theme/components";
 import { getT } from "@/shared/i18n/dictionaries";
 import { LocaleLink } from "@/shared/i18n/navigation";
 
+import { BrandLogo } from "./BrandLogo";
 import { NAV_ITEMS } from "./constants";
 import { DesktopNav } from "./DesktopNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -27,7 +27,7 @@ export function Header({ locale }: HeaderProps) {
             aria-label={t.common.home}
             className="justify-self-start"
           >
-            <Logo size="md" />
+            <BrandLogo size="md" />
           </LocaleLink>
 
           <DesktopNav
