@@ -146,3 +146,8 @@ export type PublicPostsPage = {
 export type PublicCategoryCount = PublicTerm & {
   count: number;
 };
+
+export type PublicBlogHero = {
+  featured: PublicPostCard | null;
+  latest: PublicPostCard[];
+};

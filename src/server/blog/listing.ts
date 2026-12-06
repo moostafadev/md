@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { prisma } from "@/server/db/prisma";
@@ -9,10 +10,16 @@ import { CARD_SELECT, TERM_SELECT } from "./selects";
 import { loadCategoryTerms, publishedWhere, resolveFilter } from "./shared";
 import type {
   PostsPageQuery,
+  PublicBlogHero,
   PublicCategoryCount,
   PublicPostCard,
   PublicPostsPage,
 } from "./types";
+
+const NEWEST_FIRST = [
+  { publishedAt: "desc" },
+  { id: "desc" },
+] satisfies Prisma.PostOrderByWithRelationInput[];
 
 export async function getPublicPostsPage(
   locale: Locale,
@@ -29,7 +36,7 @@ export async function getPublicPostsPage(
 
   const records = await prisma.post.findMany({
     where: { AND: [publishedWhere(), ...clauses] },
-    orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+    orderBy: NEWEST_FIRST,
     skip: offset,
     take: limit + 1,
     select: CARD_SELECT,
@@ -43,6 +50,45 @@ export async function getPublicPostsPage(
     posts: page.map((record) => toPublicCard(record, locale, terms)),
     hasMore,
   };
+}
+
+export async function getBlogHero(
+  locale: Locale,
+  latestCount: number,
+): Promise<PublicBlogHero> {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag(BLOG_TAG);
+
+  const featuredRecord =
+    (await prisma.post.findFirst({
+      where: { AND: [publishedWhere(), { featured: true }] },
+      orderBy: NEWEST_FIRST,
+      select: CARD_SELECT,
+    })) ??
+    (await prisma.post.findFirst({
+      where: publishedWhere(),
+      orderBy: NEWEST_FIRST,
+      select: CARD_SELECT,
+    }));
+
+  if (!featuredRecord) return { featured: null, latest: [] };
+
+  const latestRecords = await prisma.post.findMany({
+    where: { AND: [publishedWhere(), { id: { not: featuredRecord.id } }] },
+    orderBy: NEWEST_FIRST,
+    take: latestCount,
+    select: CARD_SELECT,
+  });
+
+  const records = [featuredRecord, ...latestRecords];
+  const terms = await loadCategoryTerms(records);
+  const [featured, ...latest] = records.map((record) =>
+    toPublicCard(record, locale, terms),
+  );
+
+  return { featured, latest };
 }
 
 export async function getMostReadPosts(
@@ -88,7 +134,7 @@ export async function getMostReadPosts(
               { id: { notIn: top.map((record) => record.id) } },
             ],
           },
-          orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+          orderBy: NEWEST_FIRST,
           take: missing,
           select: CARD_SELECT,
         })

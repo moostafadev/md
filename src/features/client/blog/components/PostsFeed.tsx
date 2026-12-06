@@ -6,7 +6,7 @@ import { Button } from "@/components/custom/button";
 
 import { loadPostsAction } from "../actions";
 import type { PostsFeedProps } from "../types";
-import { PostGrid } from "./PostGrid";
+import { BentoGrid } from "./BentoGrid";
 
 export function PostsFeed({
   locale,
@@ -45,7 +45,7 @@ export function PostsFeed({
 
   return (
     <div className="flex flex-col gap-4 md:gap-6">
-      <PostGrid posts={posts} locale={locale} />
+      <BentoGrid posts={posts} locale={locale} />
 
       {failed && (
         <p role="alert" className="text-sm text-danger">

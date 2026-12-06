@@ -49,6 +49,9 @@ export function getBlogPostLabels(locale: Locale) {
 
 export type BlogPageLabels = {
   sectionsNavLabel: string;
+  heroLabel: string;
+  featuredBadge: string;
+  latestBadge: string;
   latestEyebrow: string;
   latestTitle: string;
   latestDescription: string;
@@ -64,6 +67,9 @@ export type BlogPageLabels = {
 const pageLabels: Record<Locale, BlogPageLabels> = {
   ar: {
     sectionsNavLabel: "تصنيفات المدونة",
+    heroLabel: "المقال المميز وأحدث المقالات",
+    featuredBadge: "مقال مميز",
+    latestBadge: "الأحدث",
     latestEyebrow: "جديدنا",
     latestTitle: "آخر المقالات",
     latestDescription: "أحدث المقالات المنشورة مرتبة من الأحدث إلى الأقدم.",
@@ -77,6 +83,9 @@ const pageLabels: Record<Locale, BlogPageLabels> = {
   },
   en: {
     sectionsNavLabel: "Blog categories",
+    heroLabel: "Featured and latest articles",
+    featuredBadge: "Featured",
+    latestBadge: "Newest",
     latestEyebrow: "What's new",
     latestTitle: "Latest articles",
     latestDescription: "The most recently published articles, newest first.",

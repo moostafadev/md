@@ -1,8 +1,7 @@
 import { Reveal, getStaggerDelay } from "@/components/custom/reveal";
-import { Tag } from "@/components/custom/tag";
 import { getMostReadPosts } from "@/server/blog/listing";
 
-import { MOST_READ_COUNT, SECTION_IDS } from "../constants";
+import { MOST_READ_COUNT, MOST_READ_STYLES, SECTION_IDS } from "../constants";
 import type { MostReadSectionProps } from "../types";
 import { BlogSection } from "./BlogSection";
 import { PostCard } from "./PostCard";
@@ -22,25 +21,27 @@ export async function MostReadSection({
       title={labels.mostReadTitle}
       description={labels.mostReadDescription}
     >
-      <ol className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
-        {posts.map((post, index) => (
-          <li key={post.id} className="h-full">
-            <Reveal delay={getStaggerDelay(index)} className="relative h-full">
-              <PostCard
-                post={post}
-                locale={locale}
-                headingAs="h3"
-                priority={index === 0}
-              />
+      <ol className={MOST_READ_STYLES.list}>
+        {posts.map((post, index) => {
+          const isTop = index === 0;
 
-              <span aria-hidden="true" className="absolute start-3 top-3">
-                <Tag color="MAIN" variant="solid" size="sm">
-                  {String(index + 1).padStart(2, "0")}
-                </Tag>
-              </span>
-            </Reveal>
-          </li>
-        ))}
+          return (
+            <li
+              key={post.id}
+              className={`h-full ${MOST_READ_STYLES.item} ${isTop ? MOST_READ_STYLES.top : ""}`}
+            >
+              <Reveal delay={getStaggerDelay(index)} className="h-full">
+                <PostCard
+                  post={post}
+                  locale={locale}
+                  headingAs="h3"
+                  size={isTop ? "wideTablet" : "default"}
+                  rank={index + 1}
+                />
+              </Reveal>
+            </li>
+          );
+        })}
       </ol>
     </BlogSection>
   );

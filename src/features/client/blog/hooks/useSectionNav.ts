@@ -47,7 +47,7 @@ export function useSectionNav(items: SectionNavItem[]) {
       window.scrollY > 0 &&
       window.innerHeight + window.scrollY >= root.scrollHeight - 2;
 
-    let current = "";
+    let current = items[0]?.id ?? "";
 
     for (const item of items) {
       const element = document.getElementById(item.id);

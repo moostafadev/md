@@ -12,11 +12,11 @@ export function SectionNav({ items, label }: SectionNavProps) {
     <nav
       ref={navRef}
       aria-label={label}
-      className="sticky top-14 z-30 w-full border-b border-border bg-background/90 py-2 backdrop-blur-md md:hidden"
+      className="sticky top-14 z-30 w-full bg-background/90 py-2 backdrop-blur-md md:top-16 md:py-3"
     >
       <div
         ref={listRef}
-        className="flex gap-2 overflow-x-auto px-4 scrollbar-none [&::-webkit-scrollbar]:hidden"
+        className="container flex gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => {
           const selected = item.id === active;
@@ -24,7 +24,7 @@ export function SectionNav({ items, label }: SectionNavProps) {
           return (
             <Button
               key={item.id}
-              size="xs"
+              size="sm"
               color={selected ? "MAIN" : "NEUTRAL"}
               variant={selected ? "solid" : "soft"}
               aria-current={selected ? "true" : undefined}

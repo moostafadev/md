@@ -20,11 +20,66 @@ export type BlogPostPageProps = {
   slug: string;
 };
 
+export type PostCardSize = "default" | "wide" | "wideTablet";
+
 export type PostCardProps = {
   post: PublicPostCard;
   locale: Locale;
   headingAs?: "h2" | "h3";
   priority?: boolean;
+  size?: PostCardSize;
+  rank?: number;
+};
+
+export type PostListItemProps = {
+  post: PublicPostCard;
+  locale: Locale;
+  headingAs?: "h2" | "h3";
+};
+
+export type CoverBadgeProps = {
+  children: ReactNode;
+};
+
+export type RankBadgeProps = {
+  rank: number;
+};
+
+export type FeaturedPostCardProps = {
+  post: PublicPostCard;
+  locale: Locale;
+  labels: BlogPageLabels;
+};
+
+export type LatestPostsListProps = {
+  posts: PublicPostCard[];
+  locale: Locale;
+  labels: BlogPageLabels;
+};
+
+export type BlogHeroProps = {
+  featured: PublicPostCard;
+  latest: PublicPostCard[];
+  locale: Locale;
+  labels: BlogPageLabels;
+};
+
+export type BentoSlot = {
+  grid: string;
+  size: PostCardSize;
+};
+
+export type BentoBlock = {
+  key: string;
+  full: boolean;
+  layout: number;
+  posts: PublicPostCard[];
+};
+
+export type BentoGridProps = {
+  posts: PublicPostCard[];
+  locale: Locale;
+  headingAs?: "h2" | "h3";
 };
 
 export type PostMetaProps = {
@@ -67,12 +122,6 @@ export type BlogSectionProps = {
   title: string;
   description: string;
   children: ReactNode;
-};
-
-export type PostGridProps = {
-  posts: PublicPostCard[];
-  locale: Locale;
-  headingAs?: "h2" | "h3";
 };
 
 export type PostsFeedProps = {
