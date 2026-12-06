@@ -1,3 +1,4 @@
+import { HighlightedText } from "@/components/custom/highlight";
 import { Tag } from "@/components/custom/tag";
 import { getT } from "@/shared/i18n/dictionaries";
 
@@ -5,7 +6,6 @@ import type { AboutSectionProps } from "../types";
 import { getExperienceSummary } from "../data";
 import { AboutActions } from "./AboutActions";
 import { FadeUp } from "./FadeUp";
-import { HighlightedText } from "./HighlightedText";
 import { ProfileWindow } from "./ProfileWindow";
 
 export function AboutHero({ locale }: AboutSectionProps) {
@@ -22,7 +22,7 @@ export function AboutHero({ locale }: AboutSectionProps) {
       <div className="container grid items-center gap-12 py-12 md:grid-cols-[1.1fr_1fr] md:py-20">
         <div className="flex flex-col items-start gap-6">
           <FadeUp delay={100}>
-            <h1 className="text-4xl font-bold leading-tight md:text-6xl md:leading-[1.15]">
+            <h1 className="text-4xl font-bold leading-snug md:text-6xl md:leading-[1.35]">
               <HighlightedText
                 text={t.about.heroTitle}
                 highlight={t.about.heroHighlight}

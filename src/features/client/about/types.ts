@@ -40,17 +40,6 @@ export type ExperienceData = {
   fullstackItems: string[];
 };
 
-export type HighlightParts = {
-  before: string;
-  match: string;
-  after: string;
-};
-
-export type HighlightedTextProps = {
-  text: string;
-  highlight: string;
-};
-
 export type SectionHeadingProps = {
   id: string;
   eyebrow: string;

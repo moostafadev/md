@@ -20,7 +20,7 @@ export function Hero({ locale }: HeroProps) {
           <HeroTitle
             text={t.home.title}
             highlight={t.home.titleHighlight}
-            className="text-4xl font-bold leading-tight md:text-6xl md:leading-[1.15]"
+            className="text-4xl font-bold leading-snug md:text-6xl md:leading-[1.35]"
           />
 
           <HeroItem delay={150}>

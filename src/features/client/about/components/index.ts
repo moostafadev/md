@@ -4,7 +4,6 @@ export { AboutHero } from "./AboutHero";
 export { CodeLine } from "./CodeLine";
 export { ExperienceSection } from "./ExperienceSection";
 export { FadeUp } from "./FadeUp";
-export { HighlightedText } from "./HighlightedText";
 export { PersonJsonLd } from "./PersonJsonLd";
 export { PrinciplesSection } from "./PrinciplesSection";
 export { ProfileWindow } from "./ProfileWindow";
