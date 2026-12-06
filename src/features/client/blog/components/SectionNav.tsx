@@ -1,12 +1,17 @@
 "use client";
 
-import { Button } from "@/components/custom/button";
+import { m } from "motion/react";
 
+import { MotionScope } from "@/components/custom/motion-scope";
+
+import { NAV_STYLES } from "../constants";
+import { useNavIndicator } from "../hooks/useNavIndicator";
 import { useSectionNav } from "../hooks/useSectionNav";
 import type { SectionNavProps } from "../types";
 
 export function SectionNav({ items, label }: SectionNavProps) {
   const { active, navRef, listRef, select } = useSectionNav(items);
+  const indicator = useNavIndicator(listRef, active);
 
   return (
     <nav
@@ -14,28 +19,33 @@ export function SectionNav({ items, label }: SectionNavProps) {
       aria-label={label}
       className="sticky top-14 z-30 w-full bg-background/90 py-2 backdrop-blur-md md:top-16 md:py-3"
     >
-      <div
-        ref={listRef}
-        className="container flex gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {items.map((item) => {
-          const selected = item.id === active;
+      <MotionScope>
+        <div ref={listRef} className={NAV_STYLES.list}>
+          <m.span
+            aria-hidden="true"
+            style={indicator}
+            className={NAV_STYLES.indicator}
+          />
 
-          return (
-            <Button
-              key={item.id}
-              size="sm"
-              color={selected ? "MAIN" : "NEUTRAL"}
-              variant={selected ? "solid" : "soft"}
-              aria-current={selected ? "true" : undefined}
-              className="shrink-0"
-              onClick={() => select(item.id)}
-            >
-              {item.label}
-            </Button>
-          );
-        })}
-      </div>
+          {items.map((item) => {
+            const selected = item.id === active;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={selected ? "true" : undefined}
+                className={`${NAV_STYLES.item} ${
+                  selected ? NAV_STYLES.itemActive : NAV_STYLES.itemIdle
+                }`}
+                onClick={() => select(item.id)}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </MotionScope>
     </nav>
   );
 }

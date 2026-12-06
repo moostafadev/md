@@ -37,6 +37,22 @@ export type PostListItemProps = {
   headingAs?: "h2" | "h3";
 };
 
+export type HoverScopeProps = {
+  as?: "div" | "article";
+  className?: string;
+  children: ReactNode;
+};
+
+export type CardMediaProps = {
+  children: ReactNode;
+};
+
+export type CardFooterProps = {
+  post: PublicPostCard;
+  locale: Locale;
+  className?: string;
+};
+
 export type CoverBadgeProps = {
   children: ReactNode;
 };

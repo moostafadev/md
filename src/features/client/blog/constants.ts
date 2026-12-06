@@ -4,6 +4,10 @@ export const BLOG_PAGE_SIZE = 6;
 
 export const HERO_LATEST_COUNT = 5;
 
+export const HERO_LIST_DELAY = 0.12;
+
+export const LIST_STAGGER_STEP = 0.07;
+
 export const MOST_READ_COUNT = 3;
 
 export const MAX_LOAD_OFFSET = 5000;
@@ -19,6 +23,15 @@ export const SECTION_IDS = {
   mostRead: "most-read",
 } as const;
 
+export const NAV_STYLES = {
+  list: "container relative flex gap-2 overflow-x-auto scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+  item: "relative z-10 inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap px-4 py-1.5 text-sm font-medium transition-colors duration-200",
+  itemActive: "text-primary-foreground",
+  itemIdle: "text-muted-foreground hover:text-foreground",
+  indicator:
+    "pointer-events-none absolute inset-y-0 left-0 border-2 border-edge bg-primary",
+} as const;
+
 export const MOST_READ_STYLES = {
   list: "flex snap-x snap-mandatory gap-4 overflow-x-auto pe-2 pb-2 [scrollbar-width:none] md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:pe-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden",
   item: "w-[85%] shrink-0 snap-start md:w-auto md:shrink",
@@ -27,12 +40,10 @@ export const MOST_READ_STYLES = {
 
 export const CARD_STYLES = {
   root: "group relative flex h-full flex-col overflow-hidden",
-  media:
-    "absolute inset-0 transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100",
   link: "after:absolute after:inset-0",
   footer: "flex items-center justify-between gap-3 border-t border-border pt-3",
   arrow:
-    "flex size-8 shrink-0 items-center justify-center border-2 border-edge bg-background text-foreground transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground",
+    "flex size-8 shrink-0 items-center justify-center border-2 border-edge bg-background text-foreground transition-colors duration-200 group-focus-within:bg-primary group-focus-within:text-primary-foreground group-hover:bg-primary group-hover:text-primary-foreground rtl:-scale-x-100",
 } as const;
 
 export const BENTO_BLOCK_SIZE = 6;

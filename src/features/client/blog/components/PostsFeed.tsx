@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { m } from "motion/react";
 
 import { Button } from "@/components/custom/button";
+import { MotionScope } from "@/components/custom/motion-scope";
 
 import { loadPostsAction } from "../actions";
+import { ERROR_MOTION } from "../motion";
 import type { PostsFeedProps } from "../types";
 import { BentoGrid } from "./BentoGrid";
 
@@ -48,9 +51,11 @@ export function PostsFeed({
       <BentoGrid posts={posts} locale={locale} />
 
       {failed && (
-        <p role="alert" className="text-sm text-danger">
-          {labels.loadFailed}
-        </p>
+        <MotionScope>
+          <m.p {...ERROR_MOTION} role="alert" className="text-sm text-danger">
+            {labels.loadFailed}
+          </m.p>
+        </MotionScope>
       )}
 
       {hasMore && (

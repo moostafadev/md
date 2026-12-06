@@ -1,5 +1,7 @@
 import { Card } from "@/components/custom/card";
+import { Reveal } from "@/components/custom/reveal";
 
+import { HERO_LIST_DELAY, LIST_STAGGER_STEP } from "../constants";
 import type { LatestPostsListProps } from "../types";
 import { PostListItem } from "./PostListItem";
 
@@ -18,9 +20,15 @@ export function LatestPostsList({
       </header>
 
       <ol className="flex flex-1 flex-col divide-y divide-border">
-        {posts.map((post) => (
+        {posts.map((post, index) => (
           <li key={post.id} className="flex flex-1 lg:max-h-40">
-            <PostListItem post={post} locale={locale} />
+            <Reveal
+              immediate
+              delay={HERO_LIST_DELAY + index * LIST_STAGGER_STEP}
+              className="flex w-full"
+            >
+              <PostListItem post={post} locale={locale} />
+            </Reveal>
           </li>
         ))}
       </ol>
