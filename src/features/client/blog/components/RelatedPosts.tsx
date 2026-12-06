@@ -3,6 +3,7 @@ import { getRelatedPosts } from "@/server/blog/queries";
 
 import { getBlogPostLabels } from "../content";
 import type { RelatedPostsProps } from "../types";
+import { BlogSection } from "./BlogSection";
 import { PostCard } from "./PostCard";
 
 export async function RelatedPosts({ locale, postId }: RelatedPostsProps) {
@@ -13,23 +14,13 @@ export async function RelatedPosts({ locale, postId }: RelatedPostsProps) {
   const labels = getBlogPostLabels(locale);
 
   return (
-    <section
-      aria-labelledby="related-heading"
-      className="flex flex-col gap-4 border-t border-border pt-6 md:gap-6 md:pt-8"
+    <BlogSection
+      id="related"
+      eyebrow={labels.relatedEyebrow}
+      title={labels.relatedTitle}
+      description={labels.relatedDescription}
     >
-      <div className="flex max-w-2xl flex-col gap-1.5">
-        <p className="text-sm font-semibold text-primary">
-          {labels.relatedEyebrow}
-        </p>
-        <h2 id="related-heading" className="text-3xl font-bold md:text-4xl">
-          {labels.relatedTitle}
-        </h2>
-        <p className="leading-7 text-muted-foreground">
-          {labels.relatedDescription}
-        </p>
-      </div>
-
-      <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
         {posts.map((post, index) => (
           <Reveal
             key={post.id}
@@ -40,6 +31,6 @@ export async function RelatedPosts({ locale, postId }: RelatedPostsProps) {
           </Reveal>
         ))}
       </div>
-    </section>
+    </BlogSection>
   );
 }

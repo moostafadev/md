@@ -2,11 +2,16 @@ import type { Locale } from "@/shared/i18n/config";
 
 export type BlogPostLabels = {
   article: string;
+  featuredBadge: string;
   tocTitle: string;
   tagsTitle: string;
   relatedEyebrow: string;
   relatedTitle: string;
   relatedDescription: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaContact: string;
+  backToBlog: string;
   shareTitle: string;
   shareOn: string;
   copyLink: string;
@@ -17,11 +22,16 @@ export type BlogPostLabels = {
 const labels: Record<Locale, BlogPostLabels> = {
   ar: {
     article: "مقال",
+    featuredBadge: "مقال مميز",
     tocTitle: "محتويات المقال",
     tagsTitle: "الوسوم",
     relatedEyebrow: "قد تعجبك",
     relatedTitle: "مقالات قد تعجبك",
     relatedDescription: "مقالات أخرى في نفس الموضوع قد تهمك.",
+    ctaTitle: "عندك فكرة أو مشروع؟",
+    ctaDescription: "احكِ لي عنه وسأرد عليك على واتساب بما يناسب طلبك.",
+    ctaContact: "تواصل معي",
+    backToBlog: "كل المقالات",
     shareTitle: "شارك المقال",
     shareOn: "مشاركة عبر",
     copyLink: "نسخ الرابط",
@@ -30,11 +40,17 @@ const labels: Record<Locale, BlogPostLabels> = {
   },
   en: {
     article: "Article",
+    featuredBadge: "Featured",
     tocTitle: "In this article",
     tagsTitle: "Tags",
     relatedEyebrow: "You may like",
     relatedTitle: "Articles you may like",
     relatedDescription: "More articles on similar topics you might enjoy.",
+    ctaTitle: "Have an idea or a project?",
+    ctaDescription:
+      "Tell me about it and I'll get back to you on WhatsApp with what fits your request.",
+    ctaContact: "Get in touch",
+    backToBlog: "All articles",
     shareTitle: "Share this article",
     shareOn: "Share on",
     copyLink: "Copy link",
