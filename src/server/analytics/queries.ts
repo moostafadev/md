@@ -5,13 +5,18 @@ import { prisma } from "@/server/db/prisma";
 import { buildBucketKeys } from "./buckets";
 import {
   ANALYTICS_TIME_ZONE,
+  HEATMAP_DAYS,
+  HEATMAP_HOURS,
   ONLINE_WINDOW_MS,
+  PAGE_VIEW_COLLECTION,
   RECENT_VISITORS_LIMIT,
   TOP_ITEMS_LIMIT,
   VISITOR_JOURNEY_LIMIT,
 } from "./constants";
 import type {
   AnalyticsRange,
+  AnalyticsWindow,
+  AudienceSplit,
   DashboardAnalytics,
   DeviceType,
   RankedItem,
@@ -19,9 +24,15 @@ import type {
   TimelinePoint,
   VisitorJourney,
   VisitorView,
+  WeeklyHeatmap,
 } from "./types";
 
 type RawRow = Record<string, unknown>;
+
+type BucketStats = {
+  views: number;
+  visitors: number;
+};
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -59,11 +70,13 @@ const toText = (value: unknown) =>
 const toDevice = (value: unknown): DeviceType =>
   value === "mobile" || value === "tablet" ? value : "desktop";
 
+const toDateValue = (date: Date) => ({ $date: date.toISOString() });
+
 function dateMatch(since: Date, until?: Date) {
   return {
     createdAt: {
-      $gte: { $date: since.toISOString() },
-      ...(until ? { $lt: { $date: until.toISOString() } } : {}),
+      $gte: toDateValue(since),
+      ...(until ? { $lt: toDateValue(until) } : {}),
     },
   };
 }
@@ -72,6 +85,29 @@ async function aggregate(pipeline: Prisma.InputJsonValue[]) {
   const result = await prisma.pageView.aggregateRaw({ pipeline });
 
   return (Array.isArray(result) ? result : []) as RawRow[];
+}
+
+function rankStages(groupKey: Prisma.InputJsonValue): Prisma.InputJsonValue[] {
+  return [
+    {
+      $group: {
+        _id: groupKey,
+        views: { $sum: 1 },
+        visitors: { $addToSet: "$visitorId" },
+      },
+    },
+    { $project: { views: 1, visitors: { $size: "$visitors" } } },
+    { $sort: { views: -1 } },
+    { $limit: TOP_ITEMS_LIMIT },
+  ];
+}
+
+function toRankedItems(rows: RawRow[]): RankedItem[] {
+  return rows.map((row) => ({
+    key: toText(row._id) ?? "",
+    views: toNumber(row.views),
+    visitors: toNumber(row.visitors),
+  }));
 }
 
 async function countDistinct(
@@ -88,13 +124,13 @@ async function countDistinct(
   return toNumber(rows[0]?.total);
 }
 
-async function getTimeline(
+async function getBucketStats(
   since: Date,
   until: Date,
   hourly: boolean,
-): Promise<TimelinePoint[]> {
+): Promise<Map<string, BucketStats>> {
   const rows = await aggregate([
-    { $match: dateMatch(since) },
+    { $match: dateMatch(since, until) },
     {
       $group: {
         _id: {
@@ -111,39 +147,137 @@ async function getTimeline(
     { $project: { views: 1, visitors: { $size: "$visitors" } } },
   ]);
 
-  const byKey = new Map(rows.map((row) => [String(row._id), row]));
+  return new Map(
+    rows.map((row) => [
+      String(row._id),
+      { views: toNumber(row.views), visitors: toNumber(row.visitors) },
+    ]),
+  );
+}
 
-  return buildBucketKeys(since, until, hourly).map((key) => {
-    const row = byKey.get(key);
+async function getTimeline(
+  window: AnalyticsWindow,
+  hourly: boolean,
+): Promise<TimelinePoint[]> {
+  const [current, previous] = await Promise.all([
+    getBucketStats(window.since, window.until, hourly),
+    getBucketStats(window.previousSince, window.since, hourly),
+  ]);
 
-    return {
-      key,
-      views: toNumber(row?.views),
-      visitors: toNumber(row?.visitors),
-    };
-  });
+  const previousKeys = buildBucketKeys(
+    window.previousSince,
+    window.since,
+    hourly,
+  );
+
+  return buildBucketKeys(window.since, window.until, hourly).map(
+    (key, index) => {
+      const previousKey = previousKeys[index] ?? null;
+      const now = current.get(key);
+      const before = previousKey ? previous.get(previousKey) : undefined;
+
+      return {
+        key,
+        views: now?.views ?? 0,
+        visitors: now?.visitors ?? 0,
+        previousKey,
+        previousViews: before?.views ?? 0,
+        previousVisitors: before?.visitors ?? 0,
+      };
+    },
+  );
 }
 
 async function getTopItems(field: string, since: Date): Promise<RankedItem[]> {
   const rows = await aggregate([
     { $match: dateMatch(since) },
-    {
-      $group: {
-        _id: { $ifNull: [`$${field}`, ""] },
-        views: { $sum: 1 },
-        visitors: { $addToSet: "$visitorId" },
-      },
-    },
-    { $project: { views: 1, visitors: { $size: "$visitors" } } },
-    { $sort: { views: -1 } },
-    { $limit: TOP_ITEMS_LIMIT },
+    ...rankStages({ $ifNull: [`$${field}`, ""] }),
   ]);
 
-  return rows.map((row) => ({
-    key: toText(row._id) ?? "",
-    views: toNumber(row.views),
-    visitors: toNumber(row.visitors),
-  }));
+  return toRankedItems(rows);
+}
+
+async function getEntryPages(since: Date): Promise<RankedItem[]> {
+  const rows = await aggregate([
+    { $match: dateMatch(since) },
+    { $sort: { createdAt: 1 } },
+    {
+      $group: {
+        _id: "$sessionId",
+        path: { $first: "$path" },
+        visitorId: { $first: "$visitorId" },
+      },
+    },
+    ...rankStages({ $ifNull: ["$path", ""] }),
+  ]);
+
+  return toRankedItems(rows);
+}
+
+async function getAudience(since: Date): Promise<AudienceSplit> {
+  const rows = await aggregate([
+    { $match: dateMatch(since) },
+    { $group: { _id: "$visitorId" } },
+    {
+      $lookup: {
+        from: PAGE_VIEW_COLLECTION,
+        localField: "_id",
+        foreignField: "visitorId",
+        pipeline: [
+          { $match: { createdAt: { $lt: toDateValue(since) } } },
+          { $limit: 1 },
+          { $project: { _id: 1 } },
+        ],
+        as: "earlier",
+      },
+    },
+    {
+      $group: {
+        _id: { $gt: [{ $size: "$earlier" }, 0] },
+        total: { $sum: 1 },
+      },
+    },
+  ]);
+
+  const count = (returning: boolean) =>
+    toNumber(rows.find((row) => row._id === returning)?.total);
+
+  return { newVisitors: count(false), returningVisitors: count(true) };
+}
+
+async function getHeatmap(since: Date): Promise<WeeklyHeatmap> {
+  const rows = await aggregate([
+    { $match: dateMatch(since) },
+    {
+      $group: {
+        _id: {
+          day: {
+            $dayOfWeek: { date: "$createdAt", timezone: ANALYTICS_TIME_ZONE },
+          },
+          hour: {
+            $hour: { date: "$createdAt", timezone: ANALYTICS_TIME_ZONE },
+          },
+        },
+        views: { $sum: 1 },
+      },
+    },
+  ]);
+
+  const matrix: WeeklyHeatmap = Array.from({ length: HEATMAP_DAYS }, () =>
+    Array.from({ length: HEATMAP_HOURS }, () => 0),
+  );
+
+  for (const row of rows) {
+    const id = row._id as RawRow | null;
+    const cells = matrix[toNumber(id?.day) - 1];
+    const hour = toNumber(id?.hour);
+
+    if (cells && hour >= 0 && hour < HEATMAP_HOURS) {
+      cells[hour] = toNumber(row.views);
+    }
+  }
+
+  return matrix;
 }
 
 async function getRecentVisitors(since: Date): Promise<RecentVisitor[]> {
@@ -198,14 +332,23 @@ async function getRecentVisitors(since: Date): Promise<RecentVisitor[]> {
   }));
 }
 
+function getWindow(range: AnalyticsRange): AnalyticsWindow {
+  const until = new Date();
+
+  return {
+    since: new Date(until.getTime() - range * DAY_MS),
+    until,
+    previousSince: new Date(until.getTime() - 2 * range * DAY_MS),
+  };
+}
+
 export async function getDashboardAnalytics(
   range: AnalyticsRange,
 ): Promise<DashboardAnalytics> {
-  const now = new Date();
+  const window = getWindow(range);
+  const { since, previousSince, until } = window;
   const hourly = range === 1;
-  const since = new Date(now.getTime() - range * DAY_MS);
-  const previousSince = new Date(now.getTime() - 2 * range * DAY_MS);
-  const onlineSince = new Date(now.getTime() - ONLINE_WINDOW_MS);
+  const onlineSince = new Date(until.getTime() - ONLINE_WINDOW_MS);
 
   const [
     views,
@@ -215,7 +358,11 @@ export async function getDashboardAnalytics(
     sessions,
     online,
     timeline,
+    audience,
+    heatmap,
     pages,
+    entryPages,
+    locales,
     countries,
     devices,
     browsers,
@@ -230,8 +377,12 @@ export async function getDashboardAnalytics(
     countDistinct("visitorId", previousSince, since),
     countDistinct("sessionId", since),
     countDistinct("visitorId", onlineSince),
-    getTimeline(since, now, hourly),
+    getTimeline(window, hourly),
+    getAudience(since),
+    getHeatmap(since),
     getTopItems("path", since),
+    getEntryPages(since),
+    getTopItems("locale", since),
     getTopItems("country", since),
     getTopItems("device", since),
     getTopItems("browser", since),
@@ -250,7 +401,11 @@ export async function getDashboardAnalytics(
     },
     hourly,
     timeline,
+    audience,
+    heatmap,
     pages,
+    entryPages,
+    locales,
     countries,
     devices,
     browsers,

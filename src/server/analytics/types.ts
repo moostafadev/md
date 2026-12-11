@@ -22,6 +22,12 @@ export type PageViewInput = UserAgentInfo &
 
 export type AnalyticsRange = 1 | 7 | 30 | 90;
 
+export type AnalyticsWindow = {
+  since: Date;
+  until: Date;
+  previousSince: Date;
+};
+
 export type AnalyticsTotals = {
   views: number;
   previousViews: number;
@@ -35,6 +41,9 @@ export type TimelinePoint = {
   key: string;
   views: number;
   visitors: number;
+  previousKey: string | null;
+  previousViews: number;
+  previousVisitors: number;
 };
 
 export type RankedItem = {
@@ -42,6 +51,13 @@ export type RankedItem = {
   views: number;
   visitors: number;
 };
+
+export type AudienceSplit = {
+  newVisitors: number;
+  returningVisitors: number;
+};
+
+export type WeeklyHeatmap = number[][];
 
 export type RecentVisitor = {
   visitorId: string;
@@ -61,7 +77,11 @@ export type DashboardAnalytics = {
   totals: AnalyticsTotals;
   hourly: boolean;
   timeline: TimelinePoint[];
+  audience: AudienceSplit;
+  heatmap: WeeklyHeatmap;
   pages: RankedItem[];
+  entryPages: RankedItem[];
+  locales: RankedItem[];
   countries: RankedItem[];
   devices: RankedItem[];
   browsers: RankedItem[];

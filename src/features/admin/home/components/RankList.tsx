@@ -5,8 +5,9 @@ import { HOME_CONTENT } from "../content";
 import { formatNumber } from "../lib";
 import type { RankListProps } from "../types";
 
-export function RankList({ title, items, emptyText }: RankListProps) {
+export function RankList({ title, items, emptyText, unit }: RankListProps) {
   const units = HOME_CONTENT.units;
+  const valueUnit = unit ?? units.views;
   const max = Math.max(1, ...items.map((item) => item.views));
 
   return (
@@ -24,7 +25,7 @@ export function RankList({ title, items, emptyText }: RankListProps) {
             <li
               key={item.key || "unknown"}
               className="flex min-w-0 flex-col gap-1.5"
-              title={`${item.label} — ${formatNumber(item.views)} ${units.views} · ${formatNumber(item.visitors)} ${units.visitors}`}
+              title={`${item.label} — ${formatNumber(item.views)} ${valueUnit} · ${formatNumber(item.visitors)} ${units.visitors}`}
             >
               <div className="flex items-center justify-between gap-3 text-sm">
                 <span className="flex min-w-0 items-center gap-2">

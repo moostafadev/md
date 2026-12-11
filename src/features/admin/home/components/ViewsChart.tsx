@@ -1,8 +1,9 @@
 import { Card } from "@/components/custom/card";
 import { Tag } from "@/components/custom/tag";
 
+import { CHANGE_COLORS } from "../constants";
 import { HOME_CONTENT } from "../content";
-import { formatBucketLabel, formatNumber } from "../lib";
+import { formatBucketLabel, formatNumber, getChange } from "../lib";
 import type { ViewsChartProps } from "../types";
 
 const LABEL_COUNT = 6;
@@ -10,8 +11,17 @@ const LABEL_COUNT = 6;
 export function ViewsChart({ points, hourly }: ViewsChartProps) {
   const content = HOME_CONTENT.chart;
   const units = HOME_CONTENT.units;
-  const max = Math.max(1, ...points.map((point) => point.views));
+  const max = Math.max(
+    1,
+    ...points.flatMap((point) => [point.views, point.previousViews]),
+  );
+  const peak = Math.max(0, ...points.map((point) => point.views));
   const total = points.reduce((sum, point) => sum + point.views, 0);
+  const previousTotal = points.reduce(
+    (sum, point) => sum + point.previousViews,
+    0,
+  );
+  const change = getChange(total, previousTotal);
   const labelEvery = Math.max(1, Math.ceil(points.length / LABEL_COUNT));
 
   return (
@@ -25,17 +35,40 @@ export function ViewsChart({ points, hourly }: ViewsChartProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Tag size="sm">{hourly ? content.hourly : content.daily}</Tag>
           <Tag size="sm" color="MAIN">
-            {content.peak}: {formatNumber(max)}
+            {content.peak}: {formatNumber(peak)}
+          </Tag>
+          <Tag size="sm" color={CHANGE_COLORS[change.tone]}>
+            {change.label}
           </Tag>
         </div>
       </header>
 
-      {total === 0 ? (
+      {total === 0 && previousTotal === 0 ? (
         <p className="py-10 text-center text-sm text-muted-foreground">
           {content.empty}
         </p>
       ) : (
         <div className="flex min-w-0 flex-col gap-2">
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            <li className="flex items-center gap-1.5">
+              <span aria-hidden="true" className="size-3 bg-primary/70" />
+              {content.current}:{" "}
+              <span className="font-semibold text-foreground tabular-nums">
+                {formatNumber(total)}
+              </span>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="w-4 border-t-2 border-dashed border-foreground/60"
+              />
+              {content.previous}:{" "}
+              <span className="font-semibold text-foreground tabular-nums">
+                {formatNumber(previousTotal)}
+              </span>
+            </li>
+          </ul>
+
           <ol
             aria-label={content.title}
             className="flex h-40 items-end gap-px border-b-2 border-edge sm:h-52 sm:gap-0.5 lg:h-64 lg:gap-1"
@@ -43,13 +76,17 @@ export function ViewsChart({ points, hourly }: ViewsChartProps) {
             {points.map((point) => {
               const label = formatBucketLabel(point.key, hourly);
               const height = (point.views / max) * 100;
-              const description = `${label}: ${formatNumber(point.views)} ${units.views} · ${formatNumber(point.visitors)} ${units.visitors}`;
+              const previousHeight = (point.previousViews / max) * 100;
+              const previousPart = point.previousKey
+                ? ` — ${content.previous} (${formatBucketLabel(point.previousKey, hourly)}): ${formatNumber(point.previousViews)} ${units.views}`
+                : "";
+              const description = `${label}: ${formatNumber(point.views)} ${units.views} · ${formatNumber(point.visitors)} ${units.visitors}${previousPart}`;
 
               return (
                 <li
                   key={point.key}
                   title={description}
-                  className="group flex h-full min-w-0 flex-1 items-end"
+                  className="group relative flex h-full min-w-0 flex-1 items-end"
                 >
                   <span
                     aria-hidden="true"
@@ -58,6 +95,13 @@ export function ViewsChart({ points, hourly }: ViewsChartProps) {
                       height: `${point.views > 0 ? Math.max(height, 2) : 0}%`,
                     }}
                   />
+                  {point.previousViews > 0 ? (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-foreground/60"
+                      style={{ bottom: `${previousHeight}%` }}
+                    />
+                  ) : null}
                   <span className="sr-only">{description}</span>
                 </li>
               );

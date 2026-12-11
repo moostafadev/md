@@ -2,9 +2,10 @@ import { Monitor, Smartphone, Tablet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import type { COLOR } from "@/constants/types";
+import { HEATMAP_HOURS } from "@/server/analytics/constants";
 import type { AnalyticsRange, DeviceType } from "@/server/analytics/types";
 
-import type { ChangeTone } from "./types";
+import type { ChangeTone, SplitTone } from "./types";
 
 export const HOME_RANGE_PARAM = "range";
 
@@ -39,6 +40,16 @@ export const LOCALE_LABELS: Record<string, string> = {
   en: "EN",
 };
 
+export const LOCALE_NAMES: Record<string, string> = {
+  ar: "العربية",
+  en: "English",
+};
+
+export const LOCALE_TONES: Record<string, SplitTone> = {
+  ar: "primary",
+  en: "info",
+};
+
 export const DEVICE_LABELS: Record<DeviceType, string> = {
   mobile: "جوال",
   tablet: "جهاز لوحي",
@@ -57,3 +68,21 @@ export const CHANGE_COLORS: Record<ChangeTone, COLOR> = {
   flat: "NEUTRAL",
   new: "INFO",
 };
+
+export const SPLIT_TONE_CLASSES: Record<SplitTone, string> = {
+  primary: "bg-primary",
+  info: "bg-info",
+  success: "bg-success",
+  warning: "bg-warning",
+};
+
+export const HEATMAP_DAY_ORDER = [6, 0, 1, 2, 3, 4, 5];
+
+export const HEATMAP_HOUR_LIST = Array.from(
+  { length: HEATMAP_HOURS },
+  (_, hour) => hour,
+);
+
+export const HEATMAP_HOUR_LABEL_STEP = 3;
+
+export const HEATMAP_LEGEND_STEPS = [0, 25, 50, 75, 100];

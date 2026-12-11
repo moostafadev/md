@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import {
+  ANALYTICS_EXCLUDE_COOKIE,
+  ANALYTICS_EXCLUDE_COOKIE_OPTIONS,
+} from "@/server/analytics/constants";
+import {
   ADMIN_BASE_PATH,
   LOGIN_PATH,
   SESSION_COOKIE,
@@ -21,6 +25,18 @@ function isPrefetch(request: NextRequest) {
   );
 }
 
+function excludeFromAnalytics(request: NextRequest, response: NextResponse) {
+  if (!request.cookies.has(ANALYTICS_EXCLUDE_COOKIE)) {
+    response.cookies.set(
+      ANALYTICS_EXCLUDE_COOKIE,
+      "1",
+      ANALYTICS_EXCLUDE_COOKIE_OPTIONS,
+    );
+  }
+
+  return response;
+}
+
 async function handleAdmin(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE)?.value;
@@ -28,7 +44,10 @@ async function handleAdmin(request: NextRequest) {
   const isLogin = pathname === LOGIN_PATH;
 
   if (isLogin && authenticated) {
-    return NextResponse.redirect(new URL(ADMIN_BASE_PATH, request.url));
+    return excludeFromAnalytics(
+      request,
+      NextResponse.redirect(new URL(ADMIN_BASE_PATH, request.url)),
+    );
   }
 
   if (!isLogin && !authenticated) {
@@ -44,7 +63,9 @@ async function handleAdmin(request: NextRequest) {
     return response;
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+
+  return authenticated ? excludeFromAnalytics(request, response) : response;
 }
 
 function trackPublicPage(request: NextRequest) {

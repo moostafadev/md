@@ -11,15 +11,19 @@ import { ContentOverview } from "./components/ContentOverview";
 import { RangeFilter } from "./components/RangeFilter";
 import { RankList } from "./components/RankList";
 import { RecentVisitors } from "./components/RecentVisitors";
+import { SplitCard } from "./components/SplitCard";
 import { StatCards } from "./components/StatCards";
+import { TrafficHeatmap } from "./components/TrafficHeatmap";
 import { ViewsChart } from "./components/ViewsChart";
 import { VisitorJourney } from "./components/VisitorJourney";
 import { HOME_CONTENT } from "./content";
 import {
   parseHomeQuery,
+  toAudienceSegments,
   toBrowserItems,
   toCountryItems,
   toDeviceItems,
+  toLocaleSegments,
   toPageItems,
   toReferrerItems,
 } from "./lib";
@@ -56,19 +60,44 @@ export async function AdminHomePage({ searchParams }: AdminHomePageProps) {
       <ViewsChart points={analytics.timeline} hourly={analytics.hourly} />
 
       <div className="grid min-w-0 gap-3 md:gap-4 lg:grid-cols-2">
+        <SplitCard
+          title={content.audience.title}
+          description={content.audience.description}
+          segments={toAudienceSegments(analytics.audience)}
+          unit={content.units.visitors}
+          emptyText={content.audience.empty}
+        />
+        <SplitCard
+          title={content.locales.title}
+          description={content.locales.description}
+          segments={toLocaleSegments(analytics.locales)}
+          unit={content.units.views}
+          emptyText={content.locales.empty}
+        />
+      </div>
+
+      <TrafficHeatmap heatmap={analytics.heatmap} />
+
+      <div className="grid min-w-0 gap-3 md:gap-4 lg:grid-cols-2">
         <RankList
           title={content.pages.title}
           items={toPageItems(analytics.pages)}
           emptyText={content.pages.empty}
         />
         <RankList
+          title={content.entryPages.title}
+          items={toPageItems(analytics.entryPages)}
+          emptyText={content.entryPages.empty}
+          unit={content.units.sessions}
+        />
+      </div>
+
+      <div className="grid min-w-0 gap-3 md:grid-cols-2 md:gap-4 2xl:grid-cols-4">
+        <RankList
           title={content.countries.title}
           items={toCountryItems(analytics.countries)}
           emptyText={content.countries.empty}
         />
-      </div>
-
-      <div className="grid min-w-0 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
         <RankList
           title={content.devices.title}
           items={toDeviceItems(analytics.devices)}

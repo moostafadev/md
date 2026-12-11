@@ -7,6 +7,7 @@ import type {
   RecentVisitor,
   TimelinePoint,
   VisitorJourney,
+  WeeklyHeatmap,
 } from "@/server/analytics/types";
 
 export type HomeSearchParams = Record<string, string | string[] | undefined>;
@@ -32,6 +33,23 @@ export type PageInfo = {
   locale: string;
 };
 
+export type SplitTone = "primary" | "info" | "success" | "warning";
+
+export type SplitSegment = {
+  key: string;
+  label: string;
+  hint?: string;
+  detail?: string;
+  value: number;
+  tone: SplitTone;
+};
+
+export type HeatmapPeak = {
+  day: number;
+  hour: number;
+  views: number;
+};
+
 export type RangeFilterProps = {
   active: AnalyticsRange;
   visitorId: string | null;
@@ -44,6 +62,18 @@ export type StatCardsProps = {
 export type ViewsChartProps = {
   points: TimelinePoint[];
   hourly: boolean;
+};
+
+export type SplitCardProps = {
+  title: string;
+  description?: string;
+  segments: SplitSegment[];
+  unit: string;
+  emptyText: string;
+};
+
+export type TrafficHeatmapProps = {
+  heatmap: WeeklyHeatmap;
 };
 
 export type RankListItem = {
@@ -59,6 +89,7 @@ export type RankListProps = {
   title: string;
   items: RankListItem[];
   emptyText: string;
+  unit?: string;
 };
 
 export type RecentVisitorsProps = {

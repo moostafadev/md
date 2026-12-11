@@ -1,8 +1,10 @@
 import { ANALYTICS_TIME_ZONE, ID_PATTERN } from "@/server/analytics/constants";
 import type {
   AnalyticsRange,
+  AudienceSplit,
   DeviceType,
   RankedItem,
+  WeeklyHeatmap,
 } from "@/server/analytics/types";
 
 import { ADMIN_HOME_PATH } from "../shell/constants";
@@ -12,16 +14,20 @@ import {
   HOME_RANGE_PARAM,
   HOME_VISITOR_PARAM,
   LOCALE_LABELS,
+  LOCALE_NAMES,
+  LOCALE_TONES,
   PAGE_LABELS,
   RANGES,
 } from "./constants";
 import { HOME_CONTENT } from "./content";
 import type {
   Change,
+  HeatmapPeak,
   HomeQuery,
   HomeSearchParams,
   PageInfo,
   RankListItem,
+  SplitSegment,
 } from "./types";
 
 const numberFormatter = new Intl.NumberFormat("ar-EG");
@@ -36,6 +42,11 @@ const percentFormatter = new Intl.NumberFormat("ar-EG", {
   signDisplay: "exceptZero",
 });
 
+const shareFormatter = new Intl.NumberFormat("ar-EG", {
+  style: "percent",
+  maximumFractionDigits: 0,
+});
+
 const dateTimeFormatter = new Intl.DateTimeFormat("ar-EG", {
   dateStyle: "medium",
   timeStyle: "short",
@@ -45,6 +56,11 @@ const dateTimeFormatter = new Intl.DateTimeFormat("ar-EG", {
 const dayFormatter = new Intl.DateTimeFormat("ar-EG", {
   day: "numeric",
   month: "short",
+  timeZone: "UTC",
+});
+
+const weekdayFormatter = new Intl.DateTimeFormat("ar-EG", {
+  weekday: "long",
   timeZone: "UTC",
 });
 
@@ -63,12 +79,23 @@ const RELATIVE_UNITS: [number, Intl.RelativeTimeFormatUnit][] = [
   [Number.POSITIVE_INFINITY, "year"],
 ];
 
+const FIRST_SUNDAY_UTC = Date.UTC(2023, 0, 1);
+
 export const formatNumber = (value: number) => numberFormatter.format(value);
 
 export const formatDecimal = (value: number) => decimalFormatter.format(value);
 
+export const formatShare = (value: number) => shareFormatter.format(value);
+
 export const formatDateTime = (value: string) =>
   dateTimeFormatter.format(new Date(value));
+
+export const padHour = (hour: number) => String(hour).padStart(2, "0");
+
+export const formatHour = (hour: number) => `${padHour(hour)}:00`;
+
+export const getWeekdayLabel = (day: number) =>
+  weekdayFormatter.format(new Date(FIRST_SUNDAY_UTC + day * 86_400_000));
 
 export function formatRelative(value: string) {
   let delta = (new Date(value).getTime() - Date.now()) / 1000;
@@ -152,6 +179,26 @@ export const getLocaleLabel = (locale: string) =>
 
 export const getDeviceLabel = (device: DeviceType) => DEVICE_LABELS[device];
 
+export function getHeatColor(value: number, max: number) {
+  if (value <= 0 || max <= 0) return "var(--secondary)";
+
+  const strength = Math.round(15 + (value / max) * 85);
+
+  return `color-mix(in oklab, var(--primary) ${strength}%, var(--secondary))`;
+}
+
+export function getPeakCell(heatmap: WeeklyHeatmap): HeatmapPeak | null {
+  let peak: HeatmapPeak | null = null;
+
+  for (const [day, hours] of heatmap.entries()) {
+    for (const [hour, views] of hours.entries()) {
+      if (views > (peak?.views ?? 0)) peak = { day, hour, views };
+    }
+  }
+
+  return peak;
+}
+
 const first = (value: string | string[] | undefined) =>
   Array.isArray(value) ? value[0] : value;
 
@@ -218,4 +265,34 @@ export function toReferrerItems(items: RankedItem[]): RankListItem[] {
     ...item,
     label: item.key || HOME_CONTENT.referrers.direct,
   }));
+}
+
+export function toLocaleSegments(items: RankedItem[]): SplitSegment[] {
+  return items.map((item) => ({
+    key: item.key || "unknown",
+    label: LOCALE_NAMES[item.key] ?? HOME_CONTENT.locales.unknown,
+    hint: item.key ? getLocaleLabel(item.key) : undefined,
+    detail: `${formatNumber(item.visitors)} ${HOME_CONTENT.units.visitors}`,
+    value: item.views,
+    tone: LOCALE_TONES[item.key] ?? "warning",
+  }));
+}
+
+export function toAudienceSegments(audience: AudienceSplit): SplitSegment[] {
+  const content = HOME_CONTENT.audience;
+
+  return [
+    {
+      key: "new",
+      label: content.new,
+      value: audience.newVisitors,
+      tone: "success",
+    },
+    {
+      key: "returning",
+      label: content.returning,
+      value: audience.returningVisitors,
+      tone: "primary",
+    },
+  ];
 }

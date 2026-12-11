@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import {
+  ANALYTICS_EXCLUDE_COOKIE,
   ANALYTICS_SESSION_COOKIE,
   ANALYTICS_SESSION_MAX_AGE,
   VISITOR_COOKIE,
@@ -29,6 +30,10 @@ export async function POST(request: NextRequest) {
 
   if (fetchSite && fetchSite !== "same-origin") {
     return new NextResponse(null, { status: 403 });
+  }
+
+  if (request.cookies.has(ANALYTICS_EXCLUDE_COOKIE)) {
+    return new NextResponse(null, { status: 204 });
   }
 
   const userAgent = request.headers.get("user-agent") ?? "";

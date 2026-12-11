@@ -2,9 +2,21 @@ export const VISITOR_COOKIE = "md_vid";
 
 export const ANALYTICS_SESSION_COOKIE = "md_sid";
 
+export const ANALYTICS_EXCLUDE_COOKIE = "md_no_track";
+
 export const VISITOR_MAX_AGE = 60 * 60 * 24 * 365;
 
 export const ANALYTICS_SESSION_MAX_AGE = 60 * 30;
+
+export const ANALYTICS_EXCLUDE_COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+  path: "/",
+  maxAge: VISITOR_MAX_AGE,
+};
+
+export const PAGE_VIEW_COLLECTION = "PageView";
 
 export const DUPLICATE_WINDOW_MS = 10_000;
 
@@ -17,6 +29,10 @@ export const TOP_ITEMS_LIMIT = 8;
 export const RECENT_VISITORS_LIMIT = 12;
 
 export const VISITOR_JOURNEY_LIMIT = 50;
+
+export const HEATMAP_DAYS = 7;
+
+export const HEATMAP_HOURS = 24;
 
 export const GEO_LOOKUP_TIMEOUT_MS = 2500;
 
