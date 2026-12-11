@@ -288,3 +288,22 @@ model BlogTrendResearch {
 
   @@index([completedAt, lockedAt])
 }
+
+model PageView {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  visitorId String
+  sessionId String
+  path      String
+  locale    String
+  country   String?
+  city      String?
+  referrer  String?
+  device    String   @default("desktop")
+  browser   String?
+  os        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+  @@index([visitorId, path, createdAt])
+}

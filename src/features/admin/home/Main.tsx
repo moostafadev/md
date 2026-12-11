@@ -1,60 +1,98 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { connection } from "next/server";
 
-import { getButtonClassName } from "@/components/custom/button";
-import { Card } from "@/components/custom/card";
 import { PageHeading } from "@/features/client/PageHeading";
+import { getContentOverview } from "@/server/analytics/overview";
+import {
+  getDashboardAnalytics,
+  getVisitorJourney,
+} from "@/server/analytics/queries";
 
-import { ADMIN_CONTENT } from "../content";
-import { ADMIN_NAV_ITEMS } from "../shell/constants";
+import { ContentOverview } from "./components/ContentOverview";
+import { RangeFilter } from "./components/RangeFilter";
+import { RankList } from "./components/RankList";
+import { RecentVisitors } from "./components/RecentVisitors";
+import { StatCards } from "./components/StatCards";
+import { ViewsChart } from "./components/ViewsChart";
+import { VisitorJourney } from "./components/VisitorJourney";
+import { HOME_CONTENT } from "./content";
+import {
+  parseHomeQuery,
+  toBrowserItems,
+  toCountryItems,
+  toDeviceItems,
+  toPageItems,
+  toReferrerItems,
+} from "./lib";
+import type { AdminHomePageProps } from "./types";
 
-export function AdminHomePage() {
-  const content = ADMIN_CONTENT.home;
-  const sections = ADMIN_NAV_ITEMS.filter((item) => item.key !== "home");
+export async function AdminHomePage({ searchParams }: AdminHomePageProps) {
+  await connection();
+
+  const content = HOME_CONTENT;
+  const query = parseHomeQuery(await searchParams);
+
+  const [analytics, overview, journey] = await Promise.all([
+    getDashboardAnalytics(query.range),
+    getContentOverview(),
+    query.visitorId ? getVisitorJourney(query.visitorId) : null,
+  ]);
 
   return (
-    <main className="flex flex-1 flex-col gap-3 md:gap-4">
+    <main className="flex w-full min-w-0 flex-1 flex-col gap-3 md:gap-4">
       <PageHeading
         eyebrow={content.eyebrow}
         title={content.title}
         description={content.description}
       />
 
-      <section className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
-        {sections.map(({ key, href, label, description, Icon }) => (
-          <Card
-            key={key}
-            as="article"
-            className="flex h-full flex-col gap-3 p-3 md:gap-4 md:p-4"
-          >
-            <span className="flex size-11 items-center justify-center border-2 border-edge bg-accent text-primary">
-              <Icon aria-hidden="true" className="size-5" />
-            </span>
+      <RangeFilter active={query.range} visitorId={query.visitorId} />
 
-            <h2 className="text-xl font-semibold">{label}</h2>
+      <StatCards totals={analytics.totals} />
 
-            <p className="text-sm leading-7 text-muted-foreground">
-              {description}
-            </p>
+      {query.visitorId ? (
+        <VisitorJourney journey={journey} range={query.range} />
+      ) : null}
 
-            <Link
-              href={href}
-              className={getButtonClassName({
-                color: "MAIN",
-                variant: "link",
-                size: "md",
-                className: "mt-auto w-fit",
-              })}
-            >
-              {content.openSection}
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 rtl:rotate-180"
-              />
-            </Link>
-          </Card>
-        ))}
-      </section>
+      <ViewsChart points={analytics.timeline} hourly={analytics.hourly} />
+
+      <div className="grid min-w-0 gap-3 md:gap-4 lg:grid-cols-2">
+        <RankList
+          title={content.pages.title}
+          items={toPageItems(analytics.pages)}
+          emptyText={content.pages.empty}
+        />
+        <RankList
+          title={content.countries.title}
+          items={toCountryItems(analytics.countries)}
+          emptyText={content.countries.empty}
+        />
+      </div>
+
+      <div className="grid min-w-0 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+        <RankList
+          title={content.devices.title}
+          items={toDeviceItems(analytics.devices)}
+          emptyText={content.devices.empty}
+        />
+        <RankList
+          title={content.browsers.title}
+          items={toBrowserItems(analytics.browsers)}
+          emptyText={content.browsers.empty}
+        />
+        <RankList
+          title={content.referrers.title}
+          items={toReferrerItems(analytics.referrers)}
+          emptyText={content.referrers.empty}
+        />
+      </div>
+
+      <RecentVisitors
+        visitors={analytics.recentVisitors}
+        range={query.range}
+        activeId={query.visitorId}
+      />
+
+      <ContentOverview overview={overview} />
     </main>
   );
 }

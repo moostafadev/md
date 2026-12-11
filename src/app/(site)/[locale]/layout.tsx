@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 
@@ -12,6 +13,7 @@ import { ThemeInit, ThemeProvider } from "@/shared/theme/components";
 import { DialogProvider } from "@/providers/dialog";
 import { ToastProvider } from "@/providers/toast";
 import { FaqChat } from "@/features/client/faq-chat";
+import { PageViewTracker } from "@/features/client/analytics";
 
 type Props = {
   children: React.ReactNode;
@@ -49,6 +51,10 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
 
       <body className={`${arabicFont.variable} ${englishFont.variable}`}>
+        <Suspense fallback={null}>
+          <PageViewTracker />
+        </Suspense>
+
         <ThemeProvider>
           <ToastProvider>
             <DialogProvider>
