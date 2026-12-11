@@ -20,12 +20,12 @@ export function Footer({ locale }: FooterProps) {
     },
     {
       platform: "linkedin",
-      url: "https://www.linkedin.com/in/moostafadev",
+      url: "https://www.linkedin.com/in/mostafa4dev",
       label: "LinkedIn",
     },
     {
       platform: "x",
-      url: "https://x.com/moostafadev",
+      url: "https://x.com/moostafa4dev",
       label: "X",
     },
   ];
