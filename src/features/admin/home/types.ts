@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 
 import type {
+  FaqClicks,
+  PipelineSummary,
+  ReadPostStat,
+  TicketStats,
+} from "@/server/analytics/content-types";
+import type {
   AnalyticsRange,
   AnalyticsTotals,
   ContentOverview,
@@ -9,6 +15,7 @@ import type {
   VisitorJourney,
   WeeklyHeatmap,
 } from "@/server/analytics/types";
+import type { AdminTicket } from "@/server/tickets/types";
 
 export type HomeSearchParams = Record<string, string | string[] | undefined>;
 
@@ -55,8 +62,16 @@ export type RangeFilterProps = {
   visitorId: string | null;
 };
 
+export type ExportButtonProps = {
+  range: AnalyticsRange;
+};
+
 export type StatCardsProps = {
   totals: AnalyticsTotals;
+};
+
+export type OnlineStatCardProps = {
+  initial: number;
 };
 
 export type ViewsChartProps = {
@@ -105,4 +120,30 @@ export type VisitorJourneyProps = {
 
 export type ContentOverviewProps = {
   overview: ContentOverview;
+};
+
+export type TopReadPostsProps = {
+  posts: ReadPostStat[];
+};
+
+export type TopFaqsProps = {
+  faqs: FaqClicks;
+};
+
+export type ContentPipelineProps = {
+  pipeline: PipelineSummary;
+};
+
+export type ConversionCardProps = {
+  tickets: TicketStats;
+  visitors: number;
+  previousVisitors: number;
+};
+
+export type RecentTicketsProps = {
+  tickets: AdminTicket[];
+};
+
+export type OpenTicketButtonProps = {
+  ticket: AdminTicket;
 };

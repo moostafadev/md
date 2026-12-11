@@ -2,17 +2,24 @@ import { connection } from "next/server";
 
 import { PageHeading } from "@/features/client/PageHeading";
 import { getContentOverview } from "@/server/analytics/overview";
+import { getDashboardContent } from "@/server/analytics/content-stats";
 import {
   getDashboardAnalytics,
   getVisitorJourney,
 } from "@/server/analytics/queries";
 
 import { ContentOverview } from "./components/ContentOverview";
+import { ContentPipeline } from "./components/ContentPipeline";
+import { ConversionCard } from "./components/ConversionCard";
+import { ExportButton } from "./components/ExportButton";
 import { RangeFilter } from "./components/RangeFilter";
 import { RankList } from "./components/RankList";
+import { RecentTickets } from "./components/RecentTickets";
 import { RecentVisitors } from "./components/RecentVisitors";
 import { SplitCard } from "./components/SplitCard";
 import { StatCards } from "./components/StatCards";
+import { TopFaqs } from "./components/TopFaqs";
+import { TopReadPosts } from "./components/TopReadPosts";
 import { TrafficHeatmap } from "./components/TrafficHeatmap";
 import { ViewsChart } from "./components/ViewsChart";
 import { VisitorJourney } from "./components/VisitorJourney";
@@ -26,6 +33,8 @@ import {
   toLocaleSegments,
   toPageItems,
   toReferrerItems,
+  toTicketClientSegments,
+  toTicketInterestSegments,
 } from "./lib";
 import type { AdminHomePageProps } from "./types";
 
@@ -35,9 +44,10 @@ export async function AdminHomePage({ searchParams }: AdminHomePageProps) {
   const content = HOME_CONTENT;
   const query = parseHomeQuery(await searchParams);
 
-  const [analytics, overview, journey] = await Promise.all([
+  const [analytics, overview, dashboard, journey] = await Promise.all([
     getDashboardAnalytics(query.range),
     getContentOverview(),
+    getDashboardContent(query.range),
     query.visitorId ? getVisitorJourney(query.visitorId) : null,
   ]);
 
@@ -49,7 +59,13 @@ export async function AdminHomePage({ searchParams }: AdminHomePageProps) {
         description={content.description}
       />
 
-      <RangeFilter active={query.range} visitorId={query.visitorId} />
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1">
+          <RangeFilter active={query.range} visitorId={query.visitorId} />
+        </div>
+
+        <ExportButton range={query.range} />
+      </div>
 
       <StatCards totals={analytics.totals} />
 
@@ -120,6 +136,43 @@ export async function AdminHomePage({ searchParams }: AdminHomePageProps) {
         range={query.range}
         activeId={query.visitorId}
       />
+
+      <div className="grid min-w-0 gap-3 md:gap-4 lg:grid-cols-2">
+        <TopReadPosts posts={dashboard.topPosts} />
+        <TopFaqs faqs={dashboard.topFaqs} />
+      </div>
+
+      <ContentPipeline pipeline={dashboard.pipeline} />
+
+      <section className="flex min-w-0 flex-col gap-3 md:gap-4">
+        <h2 className="text-lg font-semibold sm:text-xl">
+          {content.tickets.title}
+        </h2>
+
+        <div className="grid min-w-0 gap-3 md:gap-4 lg:grid-cols-3">
+          <ConversionCard
+            tickets={dashboard.tickets}
+            visitors={analytics.totals.visitors}
+            previousVisitors={analytics.totals.previousVisitors}
+          />
+          <SplitCard
+            title={content.tickets.clients.title}
+            description={content.tickets.clients.description}
+            segments={toTicketClientSegments(dashboard.tickets)}
+            unit={content.units.tickets}
+            emptyText={content.tickets.clients.empty}
+          />
+          <SplitCard
+            title={content.tickets.interests.title}
+            description={content.tickets.interests.description}
+            segments={toTicketInterestSegments(dashboard.tickets)}
+            unit={content.units.tickets}
+            emptyText={content.tickets.interests.empty}
+          />
+        </div>
+
+        <RecentTickets tickets={dashboard.recentTickets} />
+      </section>
 
       <ContentOverview overview={overview} />
     </main>

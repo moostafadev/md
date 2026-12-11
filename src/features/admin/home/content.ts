@@ -12,6 +12,8 @@ export const HOME_CONTENT = {
     sessions: "الجلسات",
     online: "متصلون الآن",
     onlineHint: "خلال آخر 5 دقائق",
+    onlineLive: "مباشر",
+    onlineFailed: "تعذر التحديث، سنعيد المحاولة تلقائيًا",
     pagesPerSession: "صفحة لكل جلسة",
     vsPrevious: "مقارنة بالفترة السابقة",
     noChange: "بدون تغيير",
@@ -32,6 +34,12 @@ export const HOME_CONTENT = {
     views: "مشاهدة",
     visitors: "زائر",
     sessions: "جلسة",
+    tickets: "تذكرة",
+    readSessions: "جلسة قراءة",
+    clicks: "نقرة",
+    second: "ث",
+    minute: "د",
+    hour: "س",
   },
 
   audience: {
@@ -116,6 +124,66 @@ export const HOME_CONTENT = {
     notFound: "لم يتم العثور على مشاهدات لهذا الزائر.",
   },
 
+  readers: {
+    title: "أكثر المقالات قراءة",
+    description:
+      "ترتيب حسب إجمالي وقت القراءة منذ بدء التتبع، مع متوسط وقت القراءة في كل جلسة.",
+    average: "المتوسط",
+    empty: "لا توجد بيانات قراءة بعد.",
+  },
+
+  faqs: {
+    title: "أكثر الأسئلة الشائعة نقرًا",
+    description:
+      "إجمالي النقرات منذ البداية. هذه هي الأسئلة التي يجب أن يجيب عنها الشات بوت أولًا.",
+    hidden: "مخفي",
+    empty: "لم يتم النقر على أي سؤال بعد.",
+  },
+
+  pipeline: {
+    title: "المقالات المجدولة والمسودات",
+    newPost: "مقال جديد",
+    scheduled: "مجدولة",
+    drafts: "مسودات",
+    publishAt: "موعد النشر",
+    updated: "آخر تعديل",
+    noDate: "بدون موعد",
+    emptyScheduled: "لا توجد مقالات مجدولة.",
+    emptyDrafts: "لا توجد مسودات.",
+    more: "و{count} أخرى",
+  },
+
+  tickets: {
+    title: "التذاكر والتحويل",
+
+    conversion: {
+      title: "معدل التحويل",
+      description: "عدد التذاكر الواردة مقابل عدد الزوار في الفترة المحددة.",
+      of: "من أصل",
+    },
+
+    clients: {
+      title: "التذاكر حسب نوع المرسل",
+      description: "نسبة تذاكر العملاء مقابل تذاكر الشركات.",
+      empty: "لا توجد تذاكر في هذه الفترة.",
+    },
+
+    interests: {
+      title: "التذاكر حسب الخدمة والمنتج",
+      description:
+        "تذاكر العملاء فقط، لأن الشركات لا تحدد خدمة أو منتجًا في طلبها.",
+      empty: "لا توجد تذاكر عملاء في هذه الفترة.",
+    },
+
+    recent: {
+      title: "آخر التذاكر",
+      description: "آخر 5 تذاكر وصلت من الموقع، افتح أي تذكرة مباشرة من هنا.",
+      open: "فتح",
+      all: "كل التذاكر",
+      empty: "لا توجد تذاكر بعد.",
+    },
+  },
+
   overview: {
     title: "المحتوى والطلبات",
     services: "خدمات نشطة",
@@ -124,5 +192,31 @@ export const HOME_CONTENT = {
     posts: "مقالات منشورة",
     newTickets: "تذاكر جديدة",
     totalTickets: "إجمالي التذاكر",
+  },
+
+  export: {
+    label: "تصدير CSV",
+    title: "تصدير إحصائيات الفترة المحددة بصيغة CSV",
+    filePrefix: "analytics",
+    period: "الفترة",
+    generatedAt: "تاريخ التصدير",
+    summary: "ملخص الفترة",
+    metric: "المؤشر",
+    value: "القيمة",
+    previousValue: "الفترة السابقة",
+    item: "البند",
+    key: "المفتاح",
+    date: "التاريخ",
+    previousDate: "تاريخ الفترة السابقة",
+    day: "اليوم",
+    post: "المقال",
+    question: "السؤال",
+    clicks: "النقرات",
+    seconds: "إجمالي ثواني القراءة",
+    averageSeconds: "متوسط الثواني لكل جلسة",
+    conversion: "معدل التحويل (%)",
+    ticketsTotal: "إجمالي التذاكر",
+    heatmap: "المشاهدات حسب اليوم والساعة",
+    timeline: "المشاهدات عبر الزمن",
   },
 } as const;

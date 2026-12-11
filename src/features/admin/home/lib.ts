@@ -1,4 +1,5 @@
 import { ANALYTICS_TIME_ZONE, ID_PATTERN } from "@/server/analytics/constants";
+import type { TicketStats } from "@/server/analytics/content-types";
 import type {
   AnalyticsRange,
   AudienceSplit,
@@ -6,11 +7,14 @@ import type {
   RankedItem,
   WeeklyHeatmap,
 } from "@/server/analytics/types";
+import type { AdminTicket } from "@/server/tickets/types";
 
-import { ADMIN_HOME_PATH } from "../shell/constants";
+import { ADMIN_HOME_PATH, ADMIN_NAV } from "../shell/constants";
+import { TICKETS_CONTENT } from "../tickets/content";
 import {
   DEFAULT_RANGE,
   DEVICE_LABELS,
+  EXPORT_ENDPOINT,
   HOME_RANGE_PARAM,
   HOME_VISITOR_PARAM,
   LOCALE_LABELS,
@@ -45,6 +49,12 @@ const percentFormatter = new Intl.NumberFormat("ar-EG", {
 const shareFormatter = new Intl.NumberFormat("ar-EG", {
   style: "percent",
   maximumFractionDigits: 0,
+});
+
+const rateFormatter = new Intl.NumberFormat("ar-EG", {
+  style: "percent",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
 });
 
 const dateTimeFormatter = new Intl.DateTimeFormat("ar-EG", {
@@ -87,6 +97,8 @@ export const formatDecimal = (value: number) => decimalFormatter.format(value);
 
 export const formatShare = (value: number) => shareFormatter.format(value);
 
+export const formatRate = (value: number) => rateFormatter.format(value);
+
 export const formatDateTime = (value: string) =>
   dateTimeFormatter.format(new Date(value));
 
@@ -96,6 +108,30 @@ export const formatHour = (hour: number) => `${padHour(hour)}:00`;
 
 export const getWeekdayLabel = (day: number) =>
   weekdayFormatter.format(new Date(FIRST_SUNDAY_UTC + day * 86_400_000));
+
+export function formatDuration(totalSeconds: number) {
+  const units = HOME_CONTENT.units;
+  const seconds = Math.max(0, Math.round(totalSeconds));
+
+  if (seconds < 60) return `${formatNumber(seconds)} ${units.second}`;
+
+  const minutes = Math.floor(seconds / 60);
+
+  if (minutes < 60) {
+    const rest = seconds % 60;
+
+    return rest > 0
+      ? `${formatNumber(minutes)} ${units.minute} ${formatNumber(rest)} ${units.second}`
+      : `${formatNumber(minutes)} ${units.minute}`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const restMinutes = minutes % 60;
+
+  return restMinutes > 0
+    ? `${formatNumber(hours)} ${units.hour} ${formatNumber(restMinutes)} ${units.minute}`
+    : `${formatNumber(hours)} ${units.hour}`;
+}
 
 export function formatRelative(value: string) {
   let delta = (new Date(value).getTime() - Date.now()) / 1000;
@@ -139,6 +175,9 @@ export function getChange(current: number, previous: number): Change {
     tone: ratio > 0 ? "up" : "down",
   };
 }
+
+export const getConversionRate = (tickets: number, visitors: number) =>
+  visitors > 0 ? tickets / visitors : 0;
 
 export function getCountryName(code: string | null) {
   if (!code) return HOME_CONTENT.countries.unknown;
@@ -228,6 +267,28 @@ export function getHomeHref(
   return hash ? `${base}#${hash}` : base;
 }
 
+export const getExportHref = (range: AnalyticsRange) =>
+  `${EXPORT_ENDPOINT}?range=${range}`;
+
+export const getPostEditHref = (id: string) =>
+  `${ADMIN_NAV.blog.href}/${id}/edit`;
+
+export const getNewPostHref = () => `${ADMIN_NAV.blog.href}/new`;
+
+export function getTicketSummary(ticket: AdminTicket) {
+  const parts =
+    ticket.clientType === "COMPANY"
+      ? [ticket.companyName, ticket.offerTitle]
+      : [
+          ticket.interest ? TICKETS_CONTENT.interests[ticket.interest] : null,
+          ticket.choiceTitle,
+        ];
+
+  const text = parts.filter(Boolean).join(" · ");
+
+  return text || null;
+}
+
 export function toPageItems(items: RankedItem[]): RankListItem[] {
   return items.map((item) => {
     const info = getPageInfo(item.key);
@@ -293,6 +354,44 @@ export function toAudienceSegments(audience: AudienceSplit): SplitSegment[] {
       label: content.returning,
       value: audience.returningVisitors,
       tone: "primary",
+    },
+  ];
+}
+
+export function toTicketClientSegments(stats: TicketStats): SplitSegment[] {
+  const labels = TICKETS_CONTENT.clientTypes;
+
+  return [
+    {
+      key: "customers",
+      label: labels.CUSTOMER,
+      value: stats.customers,
+      tone: "primary",
+    },
+    {
+      key: "companies",
+      label: labels.COMPANY,
+      value: stats.companies,
+      tone: "info",
+    },
+  ];
+}
+
+export function toTicketInterestSegments(stats: TicketStats): SplitSegment[] {
+  const labels = TICKETS_CONTENT.interests;
+
+  return [
+    {
+      key: "services",
+      label: labels.SERVICE,
+      value: stats.services,
+      tone: "success",
+    },
+    {
+      key: "products",
+      label: labels.PRODUCT,
+      value: stats.products,
+      tone: "warning",
     },
   ];
 }

@@ -1,4 +1,4 @@
-import { Activity, Eye, Radio, Users } from "lucide-react";
+import { Activity, Eye, Users } from "lucide-react";
 
 import { Card } from "@/components/custom/card";
 import { Tag } from "@/components/custom/tag";
@@ -7,6 +7,7 @@ import { CHANGE_COLORS } from "../constants";
 import { HOME_CONTENT } from "../content";
 import { formatDecimal, formatNumber, getChange } from "../lib";
 import type { StatCardsProps } from "../types";
+import { OnlineStatCard } from "./OnlineStatCard";
 
 export function StatCards({ totals }: StatCardsProps) {
   const content = HOME_CONTENT.stats;
@@ -38,14 +39,6 @@ export function StatCards({ totals }: StatCardsProps) {
       change: null,
       hint: `${formatDecimal(pagesPerSession)} ${content.pagesPerSession}`,
     },
-    {
-      key: "online",
-      label: content.online,
-      value: totals.online,
-      Icon: Radio,
-      change: null,
-      hint: content.onlineHint,
-    },
   ];
 
   return (
@@ -75,6 +68,8 @@ export function StatCards({ totals }: StatCardsProps) {
           </dd>
         </Card>
       ))}
+
+      <OnlineStatCard initial={totals.online} />
     </dl>
   );
 }

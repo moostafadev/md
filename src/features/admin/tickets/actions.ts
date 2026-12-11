@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { ADMIN_HOME_PATH } from "@/features/admin/shell/constants";
 import { requireSession } from "@/server/auth/session";
 import { isObjectId } from "@/server/db/object-id";
 import { TICKETS_PATH } from "@/server/tickets/constants";
@@ -37,6 +38,7 @@ async function execute(
   }
 
   revalidatePath(TICKETS_PATH);
+  revalidatePath(ADMIN_HOME_PATH);
 
   return success;
 }

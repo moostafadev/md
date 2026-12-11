@@ -86,3 +86,9 @@ export const HEATMAP_HOUR_LIST = Array.from(
 export const HEATMAP_HOUR_LABEL_STEP = 3;
 
 export const HEATMAP_LEGEND_STEPS = [0, 25, 50, 75, 100];
+
+export const ONLINE_ENDPOINT = "/api/admin/online";
+
+export const ONLINE_POLL_MS = 15_000;
+
+export const EXPORT_ENDPOINT = "/api/admin/analytics-export";
