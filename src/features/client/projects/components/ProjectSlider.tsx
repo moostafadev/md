@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { m } from "motion/react";
 import type { MotionStyle } from "motion/react";
 
-import { COVER_FRAME, COVER_SIZES } from "../constants";
+import { COVER_FRAME, COVER_SIZES, PREVIEW_QUALITY } from "../constants";
 import { useSlider } from "../hooks/useSlider";
 import { formatTemplate } from "../lib";
 import { getRevealProps } from "../motion";
@@ -70,7 +70,7 @@ export function ProjectSlider({
               aria-roledescription="slide"
               aria-hidden={slidePosition !== index}
               style={{ "--p": slidePosition } as CSSProperties}
-              className="absolute inset-0 translate-x-[calc((var(--p)-var(--i))*(100%+2px)+var(--d))] will-change-transform rtl:translate-x-[calc((var(--i)-var(--p))*(100%+2px)+var(--d))]"
+              className="absolute inset-0 translate-x-[calc((var(--p)-var(--i))*(100%+2px)+var(--d))] rtl:translate-x-[calc((var(--i)-var(--p))*(100%+2px)+var(--d))]"
             >
               <Image
                 src={src}
@@ -80,6 +80,7 @@ export function ProjectSlider({
                 })}
                 fill
                 priority={priority && slidePosition === 0}
+                quality={PREVIEW_QUALITY}
                 sizes={COVER_SIZES}
                 draggable={false}
                 className="object-cover"

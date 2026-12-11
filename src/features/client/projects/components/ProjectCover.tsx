@@ -4,7 +4,7 @@ import { FolderKanban } from "lucide-react";
 import Image from "next/image";
 import { m } from "motion/react";
 
-import { COVER_FRAME, COVER_SIZES } from "../constants";
+import { COVER_FRAME, COVER_SIZES, PREVIEW_QUALITY } from "../constants";
 import { getRevealProps } from "../motion";
 import type { ProjectCoverProps } from "../types";
 import { CoverMotion } from "./CoverMotion";
@@ -61,6 +61,7 @@ export function ProjectCover({
               src={preview}
               alt=""
               fill
+              quality={PREVIEW_QUALITY}
               sizes={COVER_SIZES}
               className="object-cover"
             />
