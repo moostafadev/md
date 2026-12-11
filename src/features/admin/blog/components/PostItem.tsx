@@ -9,7 +9,7 @@ import { Card } from "@/components/custom/card";
 import { Switch } from "@/components/custom/switch";
 import { Tag } from "@/components/custom/tag";
 import { useDialog } from "@/providers/dialog";
-import { formatPostDate } from "@/shared/blog/format";
+import { formatPostDate, formatPostDateTime } from "@/shared/blog/format";
 import { formatPosterDate } from "@/shared/blog/poster";
 import { useTheme } from "@/shared/theme/context";
 
@@ -102,7 +102,12 @@ export function PostItem({
 
           <p className="text-xs text-muted-foreground">
             {post.categoryTitle ?? content.noCategory}
-            {post.publishedAt && ` · ${formatPostDate(post.publishedAt, "ar")}`}
+            {post.publishedAt &&
+              ` · ${
+                post.status === "SCHEDULED"
+                  ? formatPostDateTime(post.publishedAt, "ar")
+                  : formatPostDate(post.publishedAt, "ar")
+              }`}
           </p>
         </div>
       </div>

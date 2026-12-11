@@ -8,3 +8,11 @@ export function formatPostDate(iso: string, locale: Locale) {
     timeZone: BLOG_TIME_ZONE,
   }).format(new Date(iso));
 }
+
+export function formatPostDateTime(iso: string, locale: Locale) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: BLOG_TIME_ZONE,
+  }).format(new Date(iso));
+}

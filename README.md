@@ -22,6 +22,20 @@ the same job from an external scheduler, set a private `CRON_SECRET` and send a
 Trend discovery uses Gemini Google Search grounding and public web results; it
 does not read private social feeds or bypass platform access restrictions.
 
+## Scheduled post publishing
+
+Scheduled posts are published by `GET /api/cron/publish-scheduled`. The route
+checks `Authorization: Bearer <CRON_SECRET>`, publishes posts whose scheduled
+time has arrived, and revalidates the blog cache.
+
+This project does not configure a Vercel Cron because the Hobby plan only allows
+one run per day. Configure an external cron service to call the route every five
+minutes and include the authorization header. Generate a long random secret
+(for example, with `node -p "require('node:crypto').randomBytes(32).toString('base64url')"`),
+then set it as `CRON_SECRET` in the Vercel project's environment variables and
+use the same value in the cron service's header. For local development, set it
+in `.env.local`. Do not commit the secret.
+
 ## Project Structure
 
 ```text
